@@ -1,0 +1,422 @@
+{
+  "stage": "lookup",
+  "status": "scored",
+  "passing_arms": [
+    "content"
+  ],
+  "joint_eligible_arms": [],
+  "prerequisites": {},
+  "training": {
+    "source_stage": "lookup",
+    "new_models": 12,
+    "available_checkpoints": [
+      "Models/lookup-vocab-s17.pt",
+      "Models/lookup-vocab-s41.pt",
+      "Models/lookup-vocab-s73.pt",
+      "Models/lookup-digits-s17.pt",
+      "Models/lookup-digits-s41.pt",
+      "Models/lookup-digits-s73.pt",
+      "Models/lookup-content-s17.pt",
+      "Models/lookup-content-s41.pt",
+      "Models/lookup-content-s73.pt",
+      "Models/lookup-position-s17.pt",
+      "Models/lookup-position-s41.pt",
+      "Models/lookup-position-s73.pt"
+    ]
+  },
+  "evaluation": {
+    "runs_scored": 12,
+    "public_rows_per_run": 600,
+    "public_rows_scored": 7200
+  },
+  "primary_by_run": {
+    "vocab-s17": {
+      "panel": "lookup",
+      "metric": "lookup_correct",
+      "correct": 50,
+      "total": 200,
+      "required": 180,
+      "passed": false
+    },
+    "vocab-s41": {
+      "panel": "lookup",
+      "metric": "lookup_correct",
+      "correct": 50,
+      "total": 200,
+      "required": 180,
+      "passed": false
+    },
+    "vocab-s73": {
+      "panel": "lookup",
+      "metric": "lookup_correct",
+      "correct": 50,
+      "total": 200,
+      "required": 180,
+      "passed": false
+    },
+    "digits-s17": {
+      "panel": "lookup",
+      "metric": "lookup_correct",
+      "correct": 50,
+      "total": 200,
+      "required": 180,
+      "passed": false
+    },
+    "digits-s41": {
+      "panel": "lookup",
+      "metric": "lookup_correct",
+      "correct": 49,
+      "total": 200,
+      "required": 180,
+      "passed": false
+    },
+    "digits-s73": {
+      "panel": "lookup",
+      "metric": "lookup_correct",
+      "correct": 45,
+      "total": 200,
+      "required": 180,
+      "passed": false
+    },
+    "content-s17": {
+      "panel": "lookup",
+      "metric": "lookup_correct",
+      "correct": 200,
+      "total": 200,
+      "required": 180,
+      "passed": true
+    },
+    "content-s41": {
+      "panel": "lookup",
+      "metric": "lookup_correct",
+      "correct": 200,
+      "total": 200,
+      "required": 180,
+      "passed": true
+    },
+    "content-s73": {
+      "panel": "lookup",
+      "metric": "lookup_correct",
+      "correct": 200,
+      "total": 200,
+      "required": 180,
+      "passed": true
+    },
+    "position-s17": {
+      "panel": "lookup",
+      "metric": "lookup_correct",
+      "correct": 96,
+      "total": 200,
+      "required": 180,
+      "passed": false
+    },
+    "position-s41": {
+      "panel": "lookup",
+      "metric": "lookup_correct",
+      "correct": 96,
+      "total": 200,
+      "required": 180,
+      "passed": false
+    },
+    "position-s73": {
+      "panel": "lookup",
+      "metric": "lookup_correct",
+      "correct": 83,
+      "total": 200,
+      "required": 180,
+      "passed": false
+    }
+  },
+  "data_checks": {
+    "independently_parsed_questions": 600,
+    "cases_per_panel": 200,
+    "target_balance": {
+      "lookup/0/lookup": {
+        "digits": {
+          "0": 50,
+          "1": 50,
+          "2": 50,
+          "3": 50
+        },
+        "display_positions": {
+          "0": 50,
+          "1": 50,
+          "2": 50,
+          "3": 50
+        },
+        "digit_by_display_position": [
+          [
+            13,
+            12,
+            13,
+            12
+          ],
+          [
+            12,
+            13,
+            12,
+            13
+          ],
+          [
+            12,
+            13,
+            12,
+            13
+          ],
+          [
+            13,
+            12,
+            13,
+            12
+          ]
+        ]
+      },
+      "permuted/0/lookup": {
+        "digits": {
+          "0": 50,
+          "1": 50,
+          "2": 50,
+          "3": 50
+        },
+        "display_positions": {
+          "0": 50,
+          "1": 50,
+          "2": 50,
+          "3": 50
+        },
+        "digit_by_display_position": [
+          [
+            13,
+            12,
+            12,
+            13
+          ],
+          [
+            12,
+            13,
+            13,
+            12
+          ],
+          [
+            12,
+            13,
+            13,
+            12
+          ],
+          [
+            13,
+            12,
+            12,
+            13
+          ]
+        ]
+      },
+      "remapped/0/lookup": {
+        "digits": {
+          "0": 50,
+          "1": 50,
+          "2": 50,
+          "3": 50
+        },
+        "display_positions": {
+          "0": 50,
+          "1": 50,
+          "2": 50,
+          "3": 50
+        },
+        "digit_by_display_position": [
+          [
+            12,
+            13,
+            12,
+            13
+          ],
+          [
+            13,
+            12,
+            13,
+            12
+          ],
+          [
+            12,
+            13,
+            12,
+            13
+          ],
+          [
+            13,
+            12,
+            13,
+            12
+          ]
+        ]
+      }
+    },
+    "old_to_new_name_map": {}
+  },
+  "paired_case_comparisons": {
+    "unit": "case_id, retaining every paired seed in both arms; percentile interval conditional on these seeds",
+    "measure": "lookup correctness or all four event-role fields correct; differences in percentage points",
+    "rng_seed": 20261203,
+    "draws": 10000,
+    "seeds": [
+      17,
+      41,
+      73
+    ],
+    "panels": {
+      "lookup": {
+        "cases": 200,
+        "comparisons": {
+          "content_minus_vocab": {
+            "estimate_pp": 75.0,
+            "percentile95_pp": [
+              71.16666666666666,
+              78.83333333333334
+            ],
+            "seed_difference_pp": {
+              "17": 75.0,
+              "41": 75.0,
+              "73": 75.0
+            }
+          },
+          "content_minus_digits": {
+            "estimate_pp": 76.0,
+            "percentile95_pp": [
+              72.66666666666666,
+              79.16666666666666
+            ],
+            "seed_difference_pp": {
+              "17": 75.0,
+              "41": 75.5,
+              "73": 77.5
+            }
+          },
+          "content_minus_position": {
+            "estimate_pp": 54.166666666666664,
+            "percentile95_pp": [
+              49.5,
+              58.83333333333333
+            ],
+            "seed_difference_pp": {
+              "17": 52.0,
+              "41": 52.0,
+              "73": 58.5
+            }
+          }
+        }
+      },
+      "permuted": {
+        "cases": 200,
+        "comparisons": {
+          "content_minus_vocab": {
+            "estimate_pp": 75.0,
+            "percentile95_pp": [
+              71.16666666666666,
+              78.83333333333334
+            ],
+            "seed_difference_pp": {
+              "17": 75.0,
+              "41": 75.0,
+              "73": 75.0
+            }
+          },
+          "content_minus_digits": {
+            "estimate_pp": 75.5,
+            "percentile95_pp": [
+              72.33333333333333,
+              78.66666666666666
+            ],
+            "seed_difference_pp": {
+              "17": 75.0,
+              "41": 75.0,
+              "73": 76.5
+            }
+          },
+          "content_minus_position": {
+            "estimate_pp": 56.833333333333336,
+            "percentile95_pp": [
+              52.5,
+              61.16666666666667
+            ],
+            "seed_difference_pp": {
+              "17": 56.49999999999999,
+              "41": 54.0,
+              "73": 60.0
+            }
+          }
+        }
+      },
+      "remapped": {
+        "cases": 200,
+        "comparisons": {
+          "content_minus_vocab": {
+            "estimate_pp": 75.0,
+            "percentile95_pp": [
+              71.16666666666666,
+              78.66666666666667
+            ],
+            "seed_difference_pp": {
+              "17": 75.0,
+              "41": 75.0,
+              "73": 75.0
+            }
+          },
+          "content_minus_digits": {
+            "estimate_pp": 75.16666666666667,
+            "percentile95_pp": [
+              71.83333333333334,
+              78.33333333333334
+            ],
+            "seed_difference_pp": {
+              "17": 75.0,
+              "41": 77.5,
+              "73": 73.0
+            }
+          },
+          "content_minus_position": {
+            "estimate_pp": 52.83333333333333,
+            "percentile95_pp": [
+              48.166666666666664,
+              57.49999999999999
+            ],
+            "seed_difference_pp": {
+              "17": 52.0,
+              "41": 51.5,
+              "73": 55.00000000000001
+            }
+          }
+        }
+      }
+    }
+  },
+  "tokenizer_sha256": "f510b0215d67b078c08e5c55aa95e059e6987d37aa17a2a82acede57db62cbf0",
+  "seal_sha256": "72e805a83c8f09365382a148af16d4fe07025b51f5fe9bad726d64422a5a0145",
+  "predictor_sha256": "d3b558a0117034ed88d226ffda5b46f741b0e216cd0816eace52ba733eb821fd",
+  "inputs_sha256": "1bc7dca947c2a345f58599bae6d079a968007008c638c19471f06cd3f30b0a60",
+  "key_sha256": "a43e61b68d0d0a3bd450506a086a8d53d4eabbc6066fca6a4f3a5af51c949cf3",
+  "scorer_sha256": "afffe8ee3b8f9b8935791e487474a715928d9caae7aef0558fe4484db2ede6a4",
+  "csv_sha256": "232862f831ada56917d071c95e208c3988a72d83920e169d3b7883e24ebf9788",
+  "summary_sha256": {
+    "vocab-s17": "a92245f1e3e0d1d5005488b4997de6798ceaf16045f70c713fd0e898c86bfce5",
+    "vocab-s41": "ab6f9731bef2d78f9d8c1088970ba5788ab6efe01f104ef2e71bddc163fb72dd",
+    "vocab-s73": "099603101ea3347bc437c24ae013b0e8727ee1fdb8c28d6419a89c31068ed962",
+    "digits-s17": "8cab10de2a92dca58d5a2e9de50f56a3da28db4bc4b5474d3c52c7dbe5be4d8c",
+    "digits-s41": "c20284446cec97133c1d9b39373600a0f0cd534e823da0836d084c68d4b10a24",
+    "digits-s73": "97d1527041972ffac428e24f6db5c7fffb8f016374640d6af341833b13b686c5",
+    "content-s17": "99a8aef272bbab2303b31a36a179d934b3dbeec97e3183327064d6a0dacb706b",
+    "content-s41": "0284bbbf61d516f30321c9c124edc0a578053157523a81a98824f2609235bc70",
+    "content-s73": "e434dfa99da57c9d72c02c10bce3032c46bcc1b3530234fc1d7d5dfd10b81e39",
+    "position-s17": "2946ebde25ee2359d20efccbb98826295aacd356e3c23b6ace1a3220ec610313",
+    "position-s41": "7e7290c80ac55edaa5d581a9bf350ba40ae90682e5d208630b70ea879a6f93e7",
+    "position-s73": "06d9a1e813f72166a71efef88cb49457b05b087c636a8c72bb9e68803652a50b"
+  },
+  "definitions": {
+    "lookup": "Four printed numbers ranked by their conditional probability. Ties favor the smallest printed digit.",
+    "event": "One case succeeds when actor and patient are correct in both counterfactual members.",
+    "lookup_interventions": "Tracks the printed mapping when the selected identity remains the same after the intervention; this includes stable incorrect choices.",
+    "calibration": "Conditional four-digit NLL (nats), unscaled multiclass Brier sum, top-label ECE in ten equal-width bins, upper endpoint inclusive only for confidence 1. Uniform NLL=ln(4), Brier=0.75. A missing NLL with zero gold probabilities denotes positive infinity.",
+    "near_uniform": "Every option probability is within 0.05 of 0.25.",
+    "examples": "Smallest SHA-256(case_id) per outcome class within each panel; all other cases remain in the case file."
+  }
+}

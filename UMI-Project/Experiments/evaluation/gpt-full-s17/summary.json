@@ -1,0 +1,7537 @@
+{
+  "schema": "umi-structure-scores-v1",
+  "mode": "blind_predictions",
+  "definitions": {
+    "entities": "Micro TP/FP/FN over each world's union of predicted or gold actor/patient names, including predicted names in absent slots. Excludes none and unknown.",
+    "roles": "Actor and patient of existing gold events in narrative order. roles_known excludes gold none/unknown. roles_all counts them.",
+    "structure": "Exact equality on both ordered slots and all four fields, including every absent-slot sentinel.",
+    "pair_both": "Both end answers correct for the two members sharing quadrant and pair_id. Each quadrant realization counts once.",
+    "answer": "Natural-log NLL and summed multiclass Brier over normalized legal-choice probabilities. Zero gold probability makes NLL infinite, encoded as null with its count.",
+    "ece": "Top-choice confidence, ten equal-width bins, left closed; the last bin includes 1. Empty-bin means are null.",
+    "tie_break": "Smallest numerical choice digit among equal probabilities.",
+    "failures": "For each quadrant, phenomenon and listed error type, choose lowest SHA-256 of world_id. A chosen world can cover several conditions."
+  },
+  "all": {
+    "worlds": 640,
+    "base_worlds": 160,
+    "item_rows": 5760,
+    "base_pairs": 80,
+    "entities": {
+      "tp": 408,
+      "fp": 232,
+      "fn": 1192,
+      "precision": 0.6375,
+      "recall": 0.255,
+      "micro_f1": 0.36428571428571427
+    },
+    "structure": {
+      "correct": 0,
+      "total": 640,
+      "accuracy": 0.0
+    },
+    "pair_both": {
+      "correct": 6,
+      "total": 320,
+      "accuracy": 0.01875
+    },
+    "answer": {
+      "correct": 291,
+      "total": 640,
+      "accuracy": 0.4546875,
+      "nll": 1.0372049310216558,
+      "zero_gold_probability_count": 0,
+      "brier": 0.6277696693437663,
+      "ece": 0.07580613791545095,
+      "mean_confidence": 0.37888136208454914,
+      "mean_valid_mass": 0.8271065401379019,
+      "reliability": [
+        {
+          "lower": 0.0,
+          "upper": 0.1,
+          "count": 0,
+          "correct": 0,
+          "accuracy": null,
+          "mean_confidence": null
+        },
+        {
+          "lower": 0.1,
+          "upper": 0.2,
+          "count": 0,
+          "correct": 0,
+          "accuracy": null,
+          "mean_confidence": null
+        },
+        {
+          "lower": 0.2,
+          "upper": 0.3,
+          "count": 0,
+          "correct": 0,
+          "accuracy": null,
+          "mean_confidence": null
+        },
+        {
+          "lower": 0.3,
+          "upper": 0.4,
+          "count": 607,
+          "correct": 275,
+          "accuracy": 0.45304777594728174,
+          "mean_confidence": 0.3775446871836923
+        },
+        {
+          "lower": 0.4,
+          "upper": 0.5,
+          "count": 33,
+          "correct": 16,
+          "accuracy": 0.48484848484848486,
+          "mean_confidence": 0.4034680792003091
+        },
+        {
+          "lower": 0.5,
+          "upper": 0.6,
+          "count": 0,
+          "correct": 0,
+          "accuracy": null,
+          "mean_confidence": null
+        },
+        {
+          "lower": 0.6,
+          "upper": 0.7,
+          "count": 0,
+          "correct": 0,
+          "accuracy": null,
+          "mean_confidence": null
+        },
+        {
+          "lower": 0.7,
+          "upper": 0.8,
+          "count": 0,
+          "correct": 0,
+          "accuracy": null,
+          "mean_confidence": null
+        },
+        {
+          "lower": 0.8,
+          "upper": 0.9,
+          "count": 0,
+          "correct": 0,
+          "accuracy": null,
+          "mean_confidence": null
+        },
+        {
+          "lower": 0.9,
+          "upper": 1.0,
+          "count": 0,
+          "correct": 0,
+          "accuracy": null,
+          "mean_confidence": null
+        }
+      ],
+      "confusion": {
+        "no": {
+          "no": 163,
+          "yes": 125
+        },
+        "unknown": {
+          "no": 32,
+          "yes": 32
+        },
+        "yes": {
+          "no": 160,
+          "yes": 128
+        }
+      }
+    },
+    "roles_all": {
+      "correct": 640,
+      "total": 2432,
+      "accuracy": 0.2631578947368421
+    },
+    "roles_known": {
+      "correct": 640,
+      "total": 2432,
+      "accuracy": 0.2631578947368421
+    }
+  },
+  "by_quadrant": {
+    "familiar_name_familiar_syntax": {
+      "worlds": 160,
+      "base_worlds": 160,
+      "item_rows": 1440,
+      "base_pairs": 80,
+      "entities": {
+        "tp": 102,
+        "fp": 58,
+        "fn": 298,
+        "precision": 0.6375,
+        "recall": 0.255,
+        "micro_f1": 0.36428571428571427
+      },
+      "structure": {
+        "correct": 0,
+        "total": 160,
+        "accuracy": 0.0
+      },
+      "pair_both": {
+        "correct": 3,
+        "total": 80,
+        "accuracy": 0.0375
+      },
+      "answer": {
+        "correct": 74,
+        "total": 160,
+        "accuracy": 0.4625,
+        "nll": 1.0436765385523408,
+        "zero_gold_probability_count": 0,
+        "brier": 0.6316694044024889,
+        "ece": 0.09926867721225097,
+        "mean_confidence": 0.36323132278774906,
+        "mean_valid_mass": 0.8619463861919939,
+        "reliability": [
+          {
+            "lower": 0.0,
+            "upper": 0.1,
+            "count": 0,
+            "correct": 0,
+            "accuracy": null,
+            "mean_confidence": null
+          },
+          {
+            "lower": 0.1,
+            "upper": 0.2,
+            "count": 0,
+            "correct": 0,
+            "accuracy": null,
+            "mean_confidence": null
+          },
+          {
+            "lower": 0.2,
+            "upper": 0.3,
+            "count": 0,
+            "correct": 0,
+            "accuracy": null,
+            "mean_confidence": null
+          },
+          {
+            "lower": 0.3,
+            "upper": 0.4,
+            "count": 160,
+            "correct": 74,
+            "accuracy": 0.4625,
+            "mean_confidence": 0.36323132278774906
+          },
+          {
+            "lower": 0.4,
+            "upper": 0.5,
+            "count": 0,
+            "correct": 0,
+            "accuracy": null,
+            "mean_confidence": null
+          },
+          {
+            "lower": 0.5,
+            "upper": 0.6,
+            "count": 0,
+            "correct": 0,
+            "accuracy": null,
+            "mean_confidence": null
+          },
+          {
+            "lower": 0.6,
+            "upper": 0.7,
+            "count": 0,
+            "correct": 0,
+            "accuracy": null,
+            "mean_confidence": null
+          },
+          {
+            "lower": 0.7,
+            "upper": 0.8,
+            "count": 0,
+            "correct": 0,
+            "accuracy": null,
+            "mean_confidence": null
+          },
+          {
+            "lower": 0.8,
+            "upper": 0.9,
+            "count": 0,
+            "correct": 0,
+            "accuracy": null,
+            "mean_confidence": null
+          },
+          {
+            "lower": 0.9,
+            "upper": 1.0,
+            "count": 0,
+            "correct": 0,
+            "accuracy": null,
+            "mean_confidence": null
+          }
+        ],
+        "confusion": {
+          "no": {
+            "no": 6,
+            "yes": 66
+          },
+          "unknown": {
+            "yes": 16
+          },
+          "yes": {
+            "no": 4,
+            "yes": 68
+          }
+        }
+      },
+      "roles_all": {
+        "correct": 166,
+        "total": 608,
+        "accuracy": 0.2730263157894737
+      },
+      "roles_known": {
+        "correct": 166,
+        "total": 608,
+        "accuracy": 0.2730263157894737
+      }
+    },
+    "familiar_name_new_syntax": {
+      "worlds": 160,
+      "base_worlds": 160,
+      "item_rows": 1440,
+      "base_pairs": 80,
+      "entities": {
+        "tp": 102,
+        "fp": 58,
+        "fn": 298,
+        "precision": 0.6375,
+        "recall": 0.255,
+        "micro_f1": 0.36428571428571427
+      },
+      "structure": {
+        "correct": 0,
+        "total": 160,
+        "accuracy": 0.0
+      },
+      "pair_both": {
+        "correct": 3,
+        "total": 80,
+        "accuracy": 0.0375
+      },
+      "answer": {
+        "correct": 73,
+        "total": 160,
+        "accuracy": 0.45625,
+        "nll": 1.0411362849774846,
+        "zero_gold_probability_count": 0,
+        "brier": 0.6300166219823812,
+        "ece": 0.08777612106519345,
+        "mean_confidence": 0.36847387893480654,
+        "mean_valid_mass": 0.8628697988577188,
+        "reliability": [
+          {
+            "lower": 0.0,
+            "upper": 0.1,
+            "count": 0,
+            "correct": 0,
+            "accuracy": null,
+            "mean_confidence": null
+          },
+          {
+            "lower": 0.1,
+            "upper": 0.2,
+            "count": 0,
+            "correct": 0,
+            "accuracy": null,
+            "mean_confidence": null
+          },
+          {
+            "lower": 0.2,
+            "upper": 0.3,
+            "count": 0,
+            "correct": 0,
+            "accuracy": null,
+            "mean_confidence": null
+          },
+          {
+            "lower": 0.3,
+            "upper": 0.4,
+            "count": 160,
+            "correct": 73,
+            "accuracy": 0.45625,
+            "mean_confidence": 0.36847387893480654
+          },
+          {
+            "lower": 0.4,
+            "upper": 0.5,
+            "count": 0,
+            "correct": 0,
+            "accuracy": null,
+            "mean_confidence": null
+          },
+          {
+            "lower": 0.5,
+            "upper": 0.6,
+            "count": 0,
+            "correct": 0,
+            "accuracy": null,
+            "mean_confidence": null
+          },
+          {
+            "lower": 0.6,
+            "upper": 0.7,
+            "count": 0,
+            "correct": 0,
+            "accuracy": null,
+            "mean_confidence": null
+          },
+          {
+            "lower": 0.7,
+            "upper": 0.8,
+            "count": 0,
+            "correct": 0,
+            "accuracy": null,
+            "mean_confidence": null
+          },
+          {
+            "lower": 0.8,
+            "upper": 0.9,
+            "count": 0,
+            "correct": 0,
+            "accuracy": null,
+            "mean_confidence": null
+          },
+          {
+            "lower": 0.9,
+            "upper": 1.0,
+            "count": 0,
+            "correct": 0,
+            "accuracy": null,
+            "mean_confidence": null
+          }
+        ],
+        "confusion": {
+          "no": {
+            "no": 13,
+            "yes": 59
+          },
+          "unknown": {
+            "yes": 16
+          },
+          "yes": {
+            "no": 12,
+            "yes": 60
+          }
+        }
+      },
+      "roles_all": {
+        "correct": 166,
+        "total": 608,
+        "accuracy": 0.2730263157894737
+      },
+      "roles_known": {
+        "correct": 166,
+        "total": 608,
+        "accuracy": 0.2730263157894737
+      }
+    },
+    "new_name_familiar_syntax": {
+      "worlds": 160,
+      "base_worlds": 160,
+      "item_rows": 1440,
+      "base_pairs": 80,
+      "entities": {
+        "tp": 102,
+        "fp": 58,
+        "fn": 298,
+        "precision": 0.6375,
+        "recall": 0.255,
+        "micro_f1": 0.36428571428571427
+      },
+      "structure": {
+        "correct": 0,
+        "total": 160,
+        "accuracy": 0.0
+      },
+      "pair_both": {
+        "correct": 0,
+        "total": 80,
+        "accuracy": 0.0
+      },
+      "answer": {
+        "correct": 72,
+        "total": 160,
+        "accuracy": 0.45,
+        "nll": 1.0319099117352304,
+        "zero_gold_probability_count": 0,
+        "brier": 0.6245285369558496,
+        "ece": 0.057742469131669555,
+        "mean_confidence": 0.39225753086833043,
+        "mean_valid_mass": 0.7971961926668882,
+        "reliability": [
+          {
+            "lower": 0.0,
+            "upper": 0.1,
+            "count": 0,
+            "correct": 0,
+            "accuracy": null,
+            "mean_confidence": null
+          },
+          {
+            "lower": 0.1,
+            "upper": 0.2,
+            "count": 0,
+            "correct": 0,
+            "accuracy": null,
+            "mean_confidence": null
+          },
+          {
+            "lower": 0.2,
+            "upper": 0.3,
+            "count": 0,
+            "correct": 0,
+            "accuracy": null,
+            "mean_confidence": null
+          },
+          {
+            "lower": 0.3,
+            "upper": 0.4,
+            "count": 142,
+            "correct": 62,
+            "accuracy": 0.43661971830985913,
+            "mean_confidence": 0.39086835440106005
+          },
+          {
+            "lower": 0.4,
+            "upper": 0.5,
+            "count": 18,
+            "correct": 10,
+            "accuracy": 0.5555555555555556,
+            "mean_confidence": 0.40321658966568563
+          },
+          {
+            "lower": 0.5,
+            "upper": 0.6,
+            "count": 0,
+            "correct": 0,
+            "accuracy": null,
+            "mean_confidence": null
+          },
+          {
+            "lower": 0.6,
+            "upper": 0.7,
+            "count": 0,
+            "correct": 0,
+            "accuracy": null,
+            "mean_confidence": null
+          },
+          {
+            "lower": 0.7,
+            "upper": 0.8,
+            "count": 0,
+            "correct": 0,
+            "accuracy": null,
+            "mean_confidence": null
+          },
+          {
+            "lower": 0.8,
+            "upper": 0.9,
+            "count": 0,
+            "correct": 0,
+            "accuracy": null,
+            "mean_confidence": null
+          },
+          {
+            "lower": 0.9,
+            "upper": 1.0,
+            "count": 0,
+            "correct": 0,
+            "accuracy": null,
+            "mean_confidence": null
+          }
+        ],
+        "confusion": {
+          "no": {
+            "no": 72
+          },
+          "unknown": {
+            "no": 16
+          },
+          "yes": {
+            "no": 72
+          }
+        }
+      },
+      "roles_all": {
+        "correct": 154,
+        "total": 608,
+        "accuracy": 0.2532894736842105
+      },
+      "roles_known": {
+        "correct": 154,
+        "total": 608,
+        "accuracy": 0.2532894736842105
+      }
+    },
+    "new_name_new_syntax": {
+      "worlds": 160,
+      "base_worlds": 160,
+      "item_rows": 1440,
+      "base_pairs": 80,
+      "entities": {
+        "tp": 102,
+        "fp": 58,
+        "fn": 298,
+        "precision": 0.6375,
+        "recall": 0.255,
+        "micro_f1": 0.36428571428571427
+      },
+      "structure": {
+        "correct": 0,
+        "total": 160,
+        "accuracy": 0.0
+      },
+      "pair_both": {
+        "correct": 0,
+        "total": 80,
+        "accuracy": 0.0
+      },
+      "answer": {
+        "correct": 72,
+        "total": 160,
+        "accuracy": 0.45,
+        "nll": 1.0320969888215676,
+        "zero_gold_probability_count": 0,
+        "brier": 0.6248641140343457,
+        "ece": 0.059144134248037966,
+        "mean_confidence": 0.39156271574731033,
+        "mean_valid_mass": 0.7864137828350067,
+        "reliability": [
+          {
+            "lower": 0.0,
+            "upper": 0.1,
+            "count": 0,
+            "correct": 0,
+            "accuracy": null,
+            "mean_confidence": null
+          },
+          {
+            "lower": 0.1,
+            "upper": 0.2,
+            "count": 0,
+            "correct": 0,
+            "accuracy": null,
+            "mean_confidence": null
+          },
+          {
+            "lower": 0.2,
+            "upper": 0.3,
+            "count": 0,
+            "correct": 0,
+            "accuracy": null,
+            "mean_confidence": null
+          },
+          {
+            "lower": 0.3,
+            "upper": 0.4,
+            "count": 145,
+            "correct": 66,
+            "accuracy": 0.45517241379310347,
+            "mean_confidence": 0.3902999070340813
+          },
+          {
+            "lower": 0.4,
+            "upper": 0.5,
+            "count": 15,
+            "correct": 6,
+            "accuracy": 0.4,
+            "mean_confidence": 0.40376986664185727
+          },
+          {
+            "lower": 0.5,
+            "upper": 0.6,
+            "count": 0,
+            "correct": 0,
+            "accuracy": null,
+            "mean_confidence": null
+          },
+          {
+            "lower": 0.6,
+            "upper": 0.7,
+            "count": 0,
+            "correct": 0,
+            "accuracy": null,
+            "mean_confidence": null
+          },
+          {
+            "lower": 0.7,
+            "upper": 0.8,
+            "count": 0,
+            "correct": 0,
+            "accuracy": null,
+            "mean_confidence": null
+          },
+          {
+            "lower": 0.8,
+            "upper": 0.9,
+            "count": 0,
+            "correct": 0,
+            "accuracy": null,
+            "mean_confidence": null
+          },
+          {
+            "lower": 0.9,
+            "upper": 1.0,
+            "count": 0,
+            "correct": 0,
+            "accuracy": null,
+            "mean_confidence": null
+          }
+        ],
+        "confusion": {
+          "no": {
+            "no": 72
+          },
+          "unknown": {
+            "no": 16
+          },
+          "yes": {
+            "no": 72
+          }
+        }
+      },
+      "roles_all": {
+        "correct": 154,
+        "total": 608,
+        "accuracy": 0.2532894736842105
+      },
+      "roles_known": {
+        "correct": 154,
+        "total": 608,
+        "accuracy": 0.2532894736842105
+      }
+    }
+  },
+  "by_phenomenon": {
+    "active_passive": {
+      "worlds": 64,
+      "base_worlds": 16,
+      "item_rows": 576,
+      "base_pairs": 8,
+      "entities": {
+        "tp": 32,
+        "fp": 32,
+        "fn": 96,
+        "precision": 0.5,
+        "recall": 0.25,
+        "micro_f1": 0.3333333333333333
+      },
+      "structure": {
+        "correct": 0,
+        "total": 64,
+        "accuracy": 0.0
+      },
+      "pair_both": {
+        "correct": 0,
+        "total": 32,
+        "accuracy": 0.0
+      },
+      "answer": {
+        "correct": 31,
+        "total": 64,
+        "accuracy": 0.484375,
+        "nll": 1.0107328530414217,
+        "zero_gold_probability_count": 0,
+        "brier": 0.6112386809407456,
+        "ece": 0.10357228161909905,
+        "mean_confidence": 0.3808027183809009,
+        "mean_valid_mass": 0.8213028192985803,
+        "reliability": [
+          {
+            "lower": 0.0,
+            "upper": 0.1,
+            "count": 0,
+            "correct": 0,
+            "accuracy": null,
+            "mean_confidence": null
+          },
+          {
+            "lower": 0.1,
+            "upper": 0.2,
+            "count": 0,
+            "correct": 0,
+            "accuracy": null,
+            "mean_confidence": null
+          },
+          {
+            "lower": 0.2,
+            "upper": 0.3,
+            "count": 0,
+            "correct": 0,
+            "accuracy": null,
+            "mean_confidence": null
+          },
+          {
+            "lower": 0.3,
+            "upper": 0.4,
+            "count": 57,
+            "correct": 28,
+            "accuracy": 0.49122807017543857,
+            "mean_confidence": 0.3780073846209797
+          },
+          {
+            "lower": 0.4,
+            "upper": 0.5,
+            "count": 7,
+            "correct": 3,
+            "accuracy": 0.42857142857142855,
+            "mean_confidence": 0.40356472185454495
+          },
+          {
+            "lower": 0.5,
+            "upper": 0.6,
+            "count": 0,
+            "correct": 0,
+            "accuracy": null,
+            "mean_confidence": null
+          },
+          {
+            "lower": 0.6,
+            "upper": 0.7,
+            "count": 0,
+            "correct": 0,
+            "accuracy": null,
+            "mean_confidence": null
+          },
+          {
+            "lower": 0.7,
+            "upper": 0.8,
+            "count": 0,
+            "correct": 0,
+            "accuracy": null,
+            "mean_confidence": null
+          },
+          {
+            "lower": 0.8,
+            "upper": 0.9,
+            "count": 0,
+            "correct": 0,
+            "accuracy": null,
+            "mean_confidence": null
+          },
+          {
+            "lower": 0.9,
+            "upper": 1.0,
+            "count": 0,
+            "correct": 0,
+            "accuracy": null,
+            "mean_confidence": null
+          }
+        ],
+        "confusion": {
+          "no": {
+            "no": 19,
+            "yes": 13
+          },
+          "yes": {
+            "no": 20,
+            "yes": 12
+          }
+        }
+      },
+      "roles_all": {
+        "correct": 64,
+        "total": 256,
+        "accuracy": 0.25
+      },
+      "roles_known": {
+        "correct": 64,
+        "total": 256,
+        "accuracy": 0.25
+      }
+    },
+    "multi_event": {
+      "worlds": 64,
+      "base_worlds": 16,
+      "item_rows": 576,
+      "base_pairs": 8,
+      "entities": {
+        "tp": 52,
+        "fp": 12,
+        "fn": 140,
+        "precision": 0.8125,
+        "recall": 0.2708333333333333,
+        "micro_f1": 0.40625
+      },
+      "structure": {
+        "correct": 0,
+        "total": 64,
+        "accuracy": 0.0
+      },
+      "pair_both": {
+        "correct": 0,
+        "total": 32,
+        "accuracy": 0.0
+      },
+      "answer": {
+        "correct": 16,
+        "total": 64,
+        "accuracy": 0.25,
+        "nll": 1.1548595180202157,
+        "zero_gold_probability_count": 0,
+        "brier": 0.7021071861483188,
+        "ece": 0.12759975821445502,
+        "mean_confidence": 0.377599758214455,
+        "mean_valid_mass": 0.8297849285881966,
+        "reliability": [
+          {
+            "lower": 0.0,
+            "upper": 0.1,
+            "count": 0,
+            "correct": 0,
+            "accuracy": null,
+            "mean_confidence": null
+          },
+          {
+            "lower": 0.1,
+            "upper": 0.2,
+            "count": 0,
+            "correct": 0,
+            "accuracy": null,
+            "mean_confidence": null
+          },
+          {
+            "lower": 0.2,
+            "upper": 0.3,
+            "count": 0,
+            "correct": 0,
+            "accuracy": null,
+            "mean_confidence": null
+          },
+          {
+            "lower": 0.3,
+            "upper": 0.4,
+            "count": 64,
+            "correct": 16,
+            "accuracy": 0.25,
+            "mean_confidence": 0.377599758214455
+          },
+          {
+            "lower": 0.4,
+            "upper": 0.5,
+            "count": 0,
+            "correct": 0,
+            "accuracy": null,
+            "mean_confidence": null
+          },
+          {
+            "lower": 0.5,
+            "upper": 0.6,
+            "count": 0,
+            "correct": 0,
+            "accuracy": null,
+            "mean_confidence": null
+          },
+          {
+            "lower": 0.6,
+            "upper": 0.7,
+            "count": 0,
+            "correct": 0,
+            "accuracy": null,
+            "mean_confidence": null
+          },
+          {
+            "lower": 0.7,
+            "upper": 0.8,
+            "count": 0,
+            "correct": 0,
+            "accuracy": null,
+            "mean_confidence": null
+          },
+          {
+            "lower": 0.8,
+            "upper": 0.9,
+            "count": 0,
+            "correct": 0,
+            "accuracy": null,
+            "mean_confidence": null
+          },
+          {
+            "lower": 0.9,
+            "upper": 1.0,
+            "count": 0,
+            "correct": 0,
+            "accuracy": null,
+            "mean_confidence": null
+          }
+        ],
+        "confusion": {
+          "no": {
+            "no": 8,
+            "yes": 8
+          },
+          "unknown": {
+            "no": 16,
+            "yes": 16
+          },
+          "yes": {
+            "no": 8,
+            "yes": 8
+          }
+        }
+      },
+      "roles_all": {
+        "correct": 68,
+        "total": 256,
+        "accuracy": 0.265625
+      },
+      "roles_known": {
+        "correct": 68,
+        "total": 256,
+        "accuracy": 0.265625
+      }
+    },
+    "negation": {
+      "worlds": 64,
+      "base_worlds": 16,
+      "item_rows": 576,
+      "base_pairs": 8,
+      "entities": {
+        "tp": 52,
+        "fp": 12,
+        "fn": 140,
+        "precision": 0.8125,
+        "recall": 0.2708333333333333,
+        "micro_f1": 0.40625
+      },
+      "structure": {
+        "correct": 0,
+        "total": 64,
+        "accuracy": 0.0
+      },
+      "pair_both": {
+        "correct": 0,
+        "total": 32,
+        "accuracy": 0.0
+      },
+      "answer": {
+        "correct": 32,
+        "total": 64,
+        "accuracy": 0.5,
+        "nll": 1.0056717780370854,
+        "zero_gold_probability_count": 0,
+        "brier": 0.6079728974234979,
+        "ece": 0.11994321838009886,
+        "mean_confidence": 0.38059259306145077,
+        "mean_valid_mass": 0.8196270645130426,
+        "reliability": [
+          {
+            "lower": 0.0,
+            "upper": 0.1,
+            "count": 0,
+            "correct": 0,
+            "accuracy": null,
+            "mean_confidence": null
+          },
+          {
+            "lower": 0.1,
+            "upper": 0.2,
+            "count": 0,
+            "correct": 0,
+            "accuracy": null,
+            "mean_confidence": null
+          },
+          {
+            "lower": 0.2,
+            "upper": 0.3,
+            "count": 0,
+            "correct": 0,
+            "accuracy": null,
+            "mean_confidence": null
+          },
+          {
+            "lower": 0.3,
+            "upper": 0.4,
+            "count": 59,
+            "correct": 30,
+            "accuracy": 0.5084745762711864,
+            "mean_confidence": 0.3786572879627671
+          },
+          {
+            "lower": 0.4,
+            "upper": 0.5,
+            "count": 5,
+            "correct": 2,
+            "accuracy": 0.4,
+            "mean_confidence": 0.4034291932259174
+          },
+          {
+            "lower": 0.5,
+            "upper": 0.6,
+            "count": 0,
+            "correct": 0,
+            "accuracy": null,
+            "mean_confidence": null
+          },
+          {
+            "lower": 0.6,
+            "upper": 0.7,
+            "count": 0,
+            "correct": 0,
+            "accuracy": null,
+            "mean_confidence": null
+          },
+          {
+            "lower": 0.7,
+            "upper": 0.8,
+            "count": 0,
+            "correct": 0,
+            "accuracy": null,
+            "mean_confidence": null
+          },
+          {
+            "lower": 0.8,
+            "upper": 0.9,
+            "count": 0,
+            "correct": 0,
+            "accuracy": null,
+            "mean_confidence": null
+          },
+          {
+            "lower": 0.9,
+            "upper": 1.0,
+            "count": 0,
+            "correct": 0,
+            "accuracy": null,
+            "mean_confidence": null
+          }
+        ],
+        "confusion": {
+          "no": {
+            "no": 16,
+            "yes": 16
+          },
+          "yes": {
+            "no": 16,
+            "yes": 16
+          }
+        }
+      },
+      "roles_all": {
+        "correct": 84,
+        "total": 256,
+        "accuracy": 0.328125
+      },
+      "roles_known": {
+        "correct": 84,
+        "total": 256,
+        "accuracy": 0.328125
+      }
+    },
+    "nested_clause": {
+      "worlds": 64,
+      "base_worlds": 16,
+      "item_rows": 576,
+      "base_pairs": 8,
+      "entities": {
+        "tp": 44,
+        "fp": 20,
+        "fn": 148,
+        "precision": 0.6875,
+        "recall": 0.22916666666666666,
+        "micro_f1": 0.34375
+      },
+      "structure": {
+        "correct": 0,
+        "total": 64,
+        "accuracy": 0.0
+      },
+      "pair_both": {
+        "correct": 0,
+        "total": 32,
+        "accuracy": 0.0
+      },
+      "answer": {
+        "correct": 32,
+        "total": 64,
+        "accuracy": 0.5,
+        "nll": 1.0046072843459273,
+        "zero_gold_probability_count": 0,
+        "brier": 0.6072838346143625,
+        "ece": 0.13341331827958752,
+        "mean_confidence": 0.3791108645849253,
+        "mean_valid_mass": 0.826037832070142,
+        "reliability": [
+          {
+            "lower": 0.0,
+            "upper": 0.1,
+            "count": 0,
+            "correct": 0,
+            "accuracy": null,
+            "mean_confidence": null
+          },
+          {
+            "lower": 0.1,
+            "upper": 0.2,
+            "count": 0,
+            "correct": 0,
+            "accuracy": null,
+            "mean_confidence": null
+          },
+          {
+            "lower": 0.2,
+            "upper": 0.3,
+            "count": 0,
+            "correct": 0,
+            "accuracy": null,
+            "mean_confidence": null
+          },
+          {
+            "lower": 0.3,
+            "upper": 0.4,
+            "count": 63,
+            "correct": 32,
+            "accuracy": 0.5079365079365079,
+            "mean_confidence": 0.3787670076471557
+          },
+          {
+            "lower": 0.4,
+            "upper": 0.5,
+            "count": 1,
+            "correct": 0,
+            "accuracy": 0.0,
+            "mean_confidence": 0.40077385166441193
+          },
+          {
+            "lower": 0.5,
+            "upper": 0.6,
+            "count": 0,
+            "correct": 0,
+            "accuracy": null,
+            "mean_confidence": null
+          },
+          {
+            "lower": 0.6,
+            "upper": 0.7,
+            "count": 0,
+            "correct": 0,
+            "accuracy": null,
+            "mean_confidence": null
+          },
+          {
+            "lower": 0.7,
+            "upper": 0.8,
+            "count": 0,
+            "correct": 0,
+            "accuracy": null,
+            "mean_confidence": null
+          },
+          {
+            "lower": 0.8,
+            "upper": 0.9,
+            "count": 0,
+            "correct": 0,
+            "accuracy": null,
+            "mean_confidence": null
+          },
+          {
+            "lower": 0.9,
+            "upper": 1.0,
+            "count": 0,
+            "correct": 0,
+            "accuracy": null,
+            "mean_confidence": null
+          }
+        ],
+        "confusion": {
+          "no": {
+            "no": 16,
+            "yes": 16
+          },
+          "yes": {
+            "no": 16,
+            "yes": 16
+          }
+        }
+      },
+      "roles_all": {
+        "correct": 60,
+        "total": 256,
+        "accuracy": 0.234375
+      },
+      "roles_known": {
+        "correct": 60,
+        "total": 256,
+        "accuracy": 0.234375
+      }
+    },
+    "object_focus": {
+      "worlds": 64,
+      "base_worlds": 16,
+      "item_rows": 576,
+      "base_pairs": 8,
+      "entities": {
+        "tp": 32,
+        "fp": 32,
+        "fn": 96,
+        "precision": 0.5,
+        "recall": 0.25,
+        "micro_f1": 0.3333333333333333
+      },
+      "structure": {
+        "correct": 0,
+        "total": 64,
+        "accuracy": 0.0
+      },
+      "pair_both": {
+        "correct": 0,
+        "total": 32,
+        "accuracy": 0.0
+      },
+      "answer": {
+        "correct": 32,
+        "total": 64,
+        "accuracy": 0.5,
+        "nll": 1.0081973554468542,
+        "zero_gold_probability_count": 0,
+        "brier": 0.6094489690196321,
+        "ece": 0.12162119174908204,
+        "mean_confidence": 0.37837880825091796,
+        "mean_valid_mass": 0.8214072287082672,
+        "reliability": [
+          {
+            "lower": 0.0,
+            "upper": 0.1,
+            "count": 0,
+            "correct": 0,
+            "accuracy": null,
+            "mean_confidence": null
+          },
+          {
+            "lower": 0.1,
+            "upper": 0.2,
+            "count": 0,
+            "correct": 0,
+            "accuracy": null,
+            "mean_confidence": null
+          },
+          {
+            "lower": 0.2,
+            "upper": 0.3,
+            "count": 0,
+            "correct": 0,
+            "accuracy": null,
+            "mean_confidence": null
+          },
+          {
+            "lower": 0.3,
+            "upper": 0.4,
+            "count": 64,
+            "correct": 32,
+            "accuracy": 0.5,
+            "mean_confidence": 0.37837880825091796
+          },
+          {
+            "lower": 0.4,
+            "upper": 0.5,
+            "count": 0,
+            "correct": 0,
+            "accuracy": null,
+            "mean_confidence": null
+          },
+          {
+            "lower": 0.5,
+            "upper": 0.6,
+            "count": 0,
+            "correct": 0,
+            "accuracy": null,
+            "mean_confidence": null
+          },
+          {
+            "lower": 0.6,
+            "upper": 0.7,
+            "count": 0,
+            "correct": 0,
+            "accuracy": null,
+            "mean_confidence": null
+          },
+          {
+            "lower": 0.7,
+            "upper": 0.8,
+            "count": 0,
+            "correct": 0,
+            "accuracy": null,
+            "mean_confidence": null
+          },
+          {
+            "lower": 0.8,
+            "upper": 0.9,
+            "count": 0,
+            "correct": 0,
+            "accuracy": null,
+            "mean_confidence": null
+          },
+          {
+            "lower": 0.9,
+            "upper": 1.0,
+            "count": 0,
+            "correct": 0,
+            "accuracy": null,
+            "mean_confidence": null
+          }
+        ],
+        "confusion": {
+          "no": {
+            "no": 16,
+            "yes": 16
+          },
+          "yes": {
+            "no": 16,
+            "yes": 16
+          }
+        }
+      },
+      "roles_all": {
+        "correct": 64,
+        "total": 256,
+        "accuracy": 0.25
+      },
+      "roles_known": {
+        "correct": 64,
+        "total": 256,
+        "accuracy": 0.25
+      }
+    },
+    "relative_clause": {
+      "worlds": 64,
+      "base_worlds": 16,
+      "item_rows": 576,
+      "base_pairs": 8,
+      "entities": {
+        "tp": 44,
+        "fp": 20,
+        "fn": 148,
+        "precision": 0.6875,
+        "recall": 0.22916666666666666,
+        "micro_f1": 0.34375
+      },
+      "structure": {
+        "correct": 0,
+        "total": 64,
+        "accuracy": 0.0
+      },
+      "pair_both": {
+        "correct": 3,
+        "total": 32,
+        "accuracy": 0.09375
+      },
+      "answer": {
+        "correct": 34,
+        "total": 64,
+        "accuracy": 0.53125,
+        "nll": 1.0066995837956263,
+        "zero_gold_probability_count": 0,
+        "brier": 0.6083803112406233,
+        "ece": 0.1531339536010826,
+        "mean_confidence": 0.37811604639891744,
+        "mean_valid_mass": 0.825569084379822,
+        "reliability": [
+          {
+            "lower": 0.0,
+            "upper": 0.1,
+            "count": 0,
+            "correct": 0,
+            "accuracy": null,
+            "mean_confidence": null
+          },
+          {
+            "lower": 0.1,
+            "upper": 0.2,
+            "count": 0,
+            "correct": 0,
+            "accuracy": null,
+            "mean_confidence": null
+          },
+          {
+            "lower": 0.2,
+            "upper": 0.3,
+            "count": 0,
+            "correct": 0,
+            "accuracy": null,
+            "mean_confidence": null
+          },
+          {
+            "lower": 0.3,
+            "upper": 0.4,
+            "count": 61,
+            "correct": 32,
+            "accuracy": 0.5245901639344263,
+            "mean_confidence": 0.37683848963592387
+          },
+          {
+            "lower": 0.4,
+            "upper": 0.5,
+            "count": 3,
+            "correct": 2,
+            "accuracy": 0.6666666666666666,
+            "mean_confidence": 0.4040930339131202
+          },
+          {
+            "lower": 0.5,
+            "upper": 0.6,
+            "count": 0,
+            "correct": 0,
+            "accuracy": null,
+            "mean_confidence": null
+          },
+          {
+            "lower": 0.6,
+            "upper": 0.7,
+            "count": 0,
+            "correct": 0,
+            "accuracy": null,
+            "mean_confidence": null
+          },
+          {
+            "lower": 0.7,
+            "upper": 0.8,
+            "count": 0,
+            "correct": 0,
+            "accuracy": null,
+            "mean_confidence": null
+          },
+          {
+            "lower": 0.8,
+            "upper": 0.9,
+            "count": 0,
+            "correct": 0,
+            "accuracy": null,
+            "mean_confidence": null
+          },
+          {
+            "lower": 0.9,
+            "upper": 1.0,
+            "count": 0,
+            "correct": 0,
+            "accuracy": null,
+            "mean_confidence": null
+          }
+        ],
+        "confusion": {
+          "no": {
+            "no": 20,
+            "yes": 12
+          },
+          "yes": {
+            "no": 18,
+            "yes": 14
+          }
+        }
+      },
+      "roles_all": {
+        "correct": 64,
+        "total": 256,
+        "accuracy": 0.25
+      },
+      "roles_known": {
+        "correct": 64,
+        "total": 256,
+        "accuracy": 0.25
+      }
+    },
+    "same_bag": {
+      "worlds": 64,
+      "base_worlds": 16,
+      "item_rows": 576,
+      "base_pairs": 8,
+      "entities": {
+        "tp": 56,
+        "fp": 8,
+        "fn": 136,
+        "precision": 0.875,
+        "recall": 0.2916666666666667,
+        "micro_f1": 0.4375
+      },
+      "structure": {
+        "correct": 0,
+        "total": 64,
+        "accuracy": 0.0
+      },
+      "pair_both": {
+        "correct": 2,
+        "total": 32,
+        "accuracy": 0.0625
+      },
+      "answer": {
+        "correct": 34,
+        "total": 64,
+        "accuracy": 0.53125,
+        "nll": 1.0091419090286255,
+        "zero_gold_probability_count": 0,
+        "brier": 0.6099714030608105,
+        "ece": 0.15106212242549866,
+        "mean_confidence": 0.3801878775745014,
+        "mean_valid_mass": 0.8189867977052927,
+        "reliability": [
+          {
+            "lower": 0.0,
+            "upper": 0.1,
+            "count": 0,
+            "correct": 0,
+            "accuracy": null,
+            "mean_confidence": null
+          },
+          {
+            "lower": 0.1,
+            "upper": 0.2,
+            "count": 0,
+            "correct": 0,
+            "accuracy": null,
+            "mean_confidence": null
+          },
+          {
+            "lower": 0.2,
+            "upper": 0.3,
+            "count": 0,
+            "correct": 0,
+            "accuracy": null,
+            "mean_confidence": null
+          },
+          {
+            "lower": 0.3,
+            "upper": 0.4,
+            "count": 56,
+            "correct": 29,
+            "accuracy": 0.5178571428571429,
+            "mean_confidence": 0.37673410725231893
+          },
+          {
+            "lower": 0.4,
+            "upper": 0.5,
+            "count": 8,
+            "correct": 5,
+            "accuracy": 0.625,
+            "mean_confidence": 0.4043642698297785
+          },
+          {
+            "lower": 0.5,
+            "upper": 0.6,
+            "count": 0,
+            "correct": 0,
+            "accuracy": null,
+            "mean_confidence": null
+          },
+          {
+            "lower": 0.6,
+            "upper": 0.7,
+            "count": 0,
+            "correct": 0,
+            "accuracy": null,
+            "mean_confidence": null
+          },
+          {
+            "lower": 0.7,
+            "upper": 0.8,
+            "count": 0,
+            "correct": 0,
+            "accuracy": null,
+            "mean_confidence": null
+          },
+          {
+            "lower": 0.8,
+            "upper": 0.9,
+            "count": 0,
+            "correct": 0,
+            "accuracy": null,
+            "mean_confidence": null
+          },
+          {
+            "lower": 0.9,
+            "upper": 1.0,
+            "count": 0,
+            "correct": 0,
+            "accuracy": null,
+            "mean_confidence": null
+          }
+        ],
+        "confusion": {
+          "no": {
+            "no": 18,
+            "yes": 14
+          },
+          "yes": {
+            "no": 16,
+            "yes": 16
+          }
+        }
+      },
+      "roles_all": {
+        "correct": 80,
+        "total": 256,
+        "accuracy": 0.3125
+      },
+      "roles_known": {
+        "correct": 80,
+        "total": 256,
+        "accuracy": 0.3125
+      }
+    },
+    "swap": {
+      "worlds": 64,
+      "base_worlds": 16,
+      "item_rows": 576,
+      "base_pairs": 8,
+      "entities": {
+        "tp": 32,
+        "fp": 32,
+        "fn": 96,
+        "precision": 0.5,
+        "recall": 0.25,
+        "micro_f1": 0.3333333333333333
+      },
+      "structure": {
+        "correct": 0,
+        "total": 64,
+        "accuracy": 0.0
+      },
+      "pair_both": {
+        "correct": 0,
+        "total": 32,
+        "accuracy": 0.0
+      },
+      "answer": {
+        "correct": 32,
+        "total": 64,
+        "accuracy": 0.5,
+        "nll": 1.0086006531975995,
+        "zero_gold_probability_count": 0,
+        "brier": 0.6096025517462499,
+        "ece": 0.12056401600899114,
+        "mean_confidence": 0.37943598399100886,
+        "mean_valid_mass": 0.8232766021974385,
+        "reliability": [
+          {
+            "lower": 0.0,
+            "upper": 0.1,
+            "count": 0,
+            "correct": 0,
+            "accuracy": null,
+            "mean_confidence": null
+          },
+          {
+            "lower": 0.1,
+            "upper": 0.2,
+            "count": 0,
+            "correct": 0,
+            "accuracy": null,
+            "mean_confidence": null
+          },
+          {
+            "lower": 0.2,
+            "upper": 0.3,
+            "count": 0,
+            "correct": 0,
+            "accuracy": null,
+            "mean_confidence": null
+          },
+          {
+            "lower": 0.3,
+            "upper": 0.4,
+            "count": 57,
+            "correct": 29,
+            "accuracy": 0.5087719298245614,
+            "mean_confidence": 0.376510002965262
+          },
+          {
+            "lower": 0.4,
+            "upper": 0.5,
+            "count": 7,
+            "correct": 3,
+            "accuracy": 0.42857142857142855,
+            "mean_confidence": 0.40326182948637646
+          },
+          {
+            "lower": 0.5,
+            "upper": 0.6,
+            "count": 0,
+            "correct": 0,
+            "accuracy": null,
+            "mean_confidence": null
+          },
+          {
+            "lower": 0.6,
+            "upper": 0.7,
+            "count": 0,
+            "correct": 0,
+            "accuracy": null,
+            "mean_confidence": null
+          },
+          {
+            "lower": 0.7,
+            "upper": 0.8,
+            "count": 0,
+            "correct": 0,
+            "accuracy": null,
+            "mean_confidence": null
+          },
+          {
+            "lower": 0.8,
+            "upper": 0.9,
+            "count": 0,
+            "correct": 0,
+            "accuracy": null,
+            "mean_confidence": null
+          },
+          {
+            "lower": 0.9,
+            "upper": 1.0,
+            "count": 0,
+            "correct": 0,
+            "accuracy": null,
+            "mean_confidence": null
+          }
+        ],
+        "confusion": {
+          "no": {
+            "no": 16,
+            "yes": 16
+          },
+          "yes": {
+            "no": 16,
+            "yes": 16
+          }
+        }
+      },
+      "roles_all": {
+        "correct": 64,
+        "total": 256,
+        "accuracy": 0.25
+      },
+      "roles_known": {
+        "correct": 64,
+        "total": 256,
+        "accuracy": 0.25
+      }
+    },
+    "underdetermined": {
+      "worlds": 64,
+      "base_worlds": 16,
+      "item_rows": 576,
+      "base_pairs": 8,
+      "entities": {
+        "tp": 36,
+        "fp": 28,
+        "fn": 92,
+        "precision": 0.5625,
+        "recall": 0.28125,
+        "micro_f1": 0.375
+      },
+      "structure": {
+        "correct": 0,
+        "total": 64,
+        "accuracy": 0.0
+      },
+      "pair_both": {
+        "correct": 0,
+        "total": 32,
+        "accuracy": 0.0
+      },
+      "answer": {
+        "correct": 16,
+        "total": 64,
+        "accuracy": 0.25,
+        "nll": 1.152749379405489,
+        "zero_gold_probability_count": 0,
+        "brier": 0.7005948367601733,
+        "ece": 0.12519610516379165,
+        "mean_confidence": 0.37519610516379165,
+        "mean_valid_mass": 0.8365099832881242,
+        "reliability": [
+          {
+            "lower": 0.0,
+            "upper": 0.1,
+            "count": 0,
+            "correct": 0,
+            "accuracy": null,
+            "mean_confidence": null
+          },
+          {
+            "lower": 0.1,
+            "upper": 0.2,
+            "count": 0,
+            "correct": 0,
+            "accuracy": null,
+            "mean_confidence": null
+          },
+          {
+            "lower": 0.2,
+            "upper": 0.3,
+            "count": 0,
+            "correct": 0,
+            "accuracy": null,
+            "mean_confidence": null
+          },
+          {
+            "lower": 0.3,
+            "upper": 0.4,
+            "count": 64,
+            "correct": 16,
+            "accuracy": 0.25,
+            "mean_confidence": 0.37519610516379165
+          },
+          {
+            "lower": 0.4,
+            "upper": 0.5,
+            "count": 0,
+            "correct": 0,
+            "accuracy": null,
+            "mean_confidence": null
+          },
+          {
+            "lower": 0.5,
+            "upper": 0.6,
+            "count": 0,
+            "correct": 0,
+            "accuracy": null,
+            "mean_confidence": null
+          },
+          {
+            "lower": 0.6,
+            "upper": 0.7,
+            "count": 0,
+            "correct": 0,
+            "accuracy": null,
+            "mean_confidence": null
+          },
+          {
+            "lower": 0.7,
+            "upper": 0.8,
+            "count": 0,
+            "correct": 0,
+            "accuracy": null,
+            "mean_confidence": null
+          },
+          {
+            "lower": 0.8,
+            "upper": 0.9,
+            "count": 0,
+            "correct": 0,
+            "accuracy": null,
+            "mean_confidence": null
+          },
+          {
+            "lower": 0.9,
+            "upper": 1.0,
+            "count": 0,
+            "correct": 0,
+            "accuracy": null,
+            "mean_confidence": null
+          }
+        ],
+        "confusion": {
+          "no": {
+            "no": 8,
+            "yes": 8
+          },
+          "unknown": {
+            "no": 16,
+            "yes": 16
+          },
+          "yes": {
+            "no": 8,
+            "yes": 8
+          }
+        }
+      },
+      "roles_all": {
+        "correct": 36,
+        "total": 128,
+        "accuracy": 0.28125
+      },
+      "roles_known": {
+        "correct": 36,
+        "total": 128,
+        "accuracy": 0.28125
+      }
+    },
+    "word_shift": {
+      "worlds": 64,
+      "base_worlds": 16,
+      "item_rows": 576,
+      "base_pairs": 8,
+      "entities": {
+        "tp": 28,
+        "fp": 36,
+        "fn": 100,
+        "precision": 0.4375,
+        "recall": 0.21875,
+        "micro_f1": 0.2916666666666667
+      },
+      "structure": {
+        "correct": 0,
+        "total": 64,
+        "accuracy": 0.0
+      },
+      "pair_both": {
+        "correct": 1,
+        "total": 32,
+        "accuracy": 0.03125
+      },
+      "answer": {
+        "correct": 32,
+        "total": 64,
+        "accuracy": 0.5,
+        "nll": 1.010788995897714,
+        "zero_gold_probability_count": 0,
+        "brier": 0.6110960224832492,
+        "ece": 0.12060713477537832,
+        "mean_confidence": 0.3793928652246217,
+        "mean_valid_mass": 0.8485630606301129,
+        "reliability": [
+          {
+            "lower": 0.0,
+            "upper": 0.1,
+            "count": 0,
+            "correct": 0,
+            "accuracy": null,
+            "mean_confidence": null
+          },
+          {
+            "lower": 0.1,
+            "upper": 0.2,
+            "count": 0,
+            "correct": 0,
+            "accuracy": null,
+            "mean_confidence": null
+          },
+          {
+            "lower": 0.2,
+            "upper": 0.3,
+            "count": 0,
+            "correct": 0,
+            "accuracy": null,
+            "mean_confidence": null
+          },
+          {
+            "lower": 0.3,
+            "upper": 0.4,
+            "count": 62,
+            "correct": 31,
+            "accuracy": 0.5,
+            "mean_confidence": 0.3787031564245746
+          },
+          {
+            "lower": 0.4,
+            "upper": 0.5,
+            "count": 2,
+            "correct": 1,
+            "accuracy": 0.5,
+            "mean_confidence": 0.40077383802608124
+          },
+          {
+            "lower": 0.5,
+            "upper": 0.6,
+            "count": 0,
+            "correct": 0,
+            "accuracy": null,
+            "mean_confidence": null
+          },
+          {
+            "lower": 0.6,
+            "upper": 0.7,
+            "count": 0,
+            "correct": 0,
+            "accuracy": null,
+            "mean_confidence": null
+          },
+          {
+            "lower": 0.7,
+            "upper": 0.8,
+            "count": 0,
+            "correct": 0,
+            "accuracy": null,
+            "mean_confidence": null
+          },
+          {
+            "lower": 0.8,
+            "upper": 0.9,
+            "count": 0,
+            "correct": 0,
+            "accuracy": null,
+            "mean_confidence": null
+          },
+          {
+            "lower": 0.9,
+            "upper": 1.0,
+            "count": 0,
+            "correct": 0,
+            "accuracy": null,
+            "mean_confidence": null
+          }
+        ],
+        "confusion": {
+          "no": {
+            "no": 26,
+            "yes": 6
+          },
+          "yes": {
+            "no": 26,
+            "yes": 6
+          }
+        }
+      },
+      "roles_all": {
+        "correct": 56,
+        "total": 256,
+        "accuracy": 0.21875
+      },
+      "roles_known": {
+        "correct": 56,
+        "total": 256,
+        "accuracy": 0.21875
+      }
+    }
+  },
+  "by_quadrant_phenomenon": {
+    "familiar_name_familiar_syntax": {
+      "active_passive": {
+        "worlds": 16,
+        "base_worlds": 16,
+        "item_rows": 144,
+        "base_pairs": 8,
+        "entities": {
+          "tp": 8,
+          "fp": 8,
+          "fn": 24,
+          "precision": 0.5,
+          "recall": 0.25,
+          "micro_f1": 0.3333333333333333
+        },
+        "structure": {
+          "correct": 0,
+          "total": 16,
+          "accuracy": 0.0
+        },
+        "pair_both": {
+          "correct": 0,
+          "total": 8,
+          "accuracy": 0.0
+        },
+        "answer": {
+          "correct": 8,
+          "total": 16,
+          "accuracy": 0.5,
+          "nll": 1.0203950251609322,
+          "zero_gold_probability_count": 0,
+          "brier": 0.6170496525011225,
+          "ece": 0.1323711473971494,
+          "mean_confidence": 0.3676288526028506,
+          "mean_valid_mass": 0.8573096580803394,
+          "reliability": [
+            {
+              "lower": 0.0,
+              "upper": 0.1,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            },
+            {
+              "lower": 0.1,
+              "upper": 0.2,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            },
+            {
+              "lower": 0.2,
+              "upper": 0.3,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            },
+            {
+              "lower": 0.3,
+              "upper": 0.4,
+              "count": 16,
+              "correct": 8,
+              "accuracy": 0.5,
+              "mean_confidence": 0.3676288526028506
+            },
+            {
+              "lower": 0.4,
+              "upper": 0.5,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            },
+            {
+              "lower": 0.5,
+              "upper": 0.6,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            },
+            {
+              "lower": 0.6,
+              "upper": 0.7,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            },
+            {
+              "lower": 0.7,
+              "upper": 0.8,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            },
+            {
+              "lower": 0.8,
+              "upper": 0.9,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            },
+            {
+              "lower": 0.9,
+              "upper": 1.0,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            }
+          ],
+          "confusion": {
+            "no": {
+              "yes": 8
+            },
+            "yes": {
+              "yes": 8
+            }
+          }
+        },
+        "roles_all": {
+          "correct": 16,
+          "total": 64,
+          "accuracy": 0.25
+        },
+        "roles_known": {
+          "correct": 16,
+          "total": 64,
+          "accuracy": 0.25
+        }
+      },
+      "multi_event": {
+        "worlds": 16,
+        "base_worlds": 16,
+        "item_rows": 144,
+        "base_pairs": 8,
+        "entities": {
+          "tp": 12,
+          "fp": 4,
+          "fn": 36,
+          "precision": 0.75,
+          "recall": 0.25,
+          "micro_f1": 0.375
+        },
+        "structure": {
+          "correct": 0,
+          "total": 16,
+          "accuracy": 0.0
+        },
+        "pair_both": {
+          "correct": 0,
+          "total": 8,
+          "accuracy": 0.0
+        },
+        "answer": {
+          "correct": 4,
+          "total": 16,
+          "accuracy": 0.25,
+          "nll": 1.145949068420345,
+          "zero_gold_probability_count": 0,
+          "brier": 0.6967863262892744,
+          "ece": 0.11025598267568987,
+          "mean_confidence": 0.36025598267568987,
+          "mean_valid_mass": 0.8673289576545358,
+          "reliability": [
+            {
+              "lower": 0.0,
+              "upper": 0.1,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            },
+            {
+              "lower": 0.1,
+              "upper": 0.2,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            },
+            {
+              "lower": 0.2,
+              "upper": 0.3,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            },
+            {
+              "lower": 0.3,
+              "upper": 0.4,
+              "count": 16,
+              "correct": 4,
+              "accuracy": 0.25,
+              "mean_confidence": 0.36025598267568987
+            },
+            {
+              "lower": 0.4,
+              "upper": 0.5,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            },
+            {
+              "lower": 0.5,
+              "upper": 0.6,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            },
+            {
+              "lower": 0.6,
+              "upper": 0.7,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            },
+            {
+              "lower": 0.7,
+              "upper": 0.8,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            },
+            {
+              "lower": 0.8,
+              "upper": 0.9,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            },
+            {
+              "lower": 0.9,
+              "upper": 1.0,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            }
+          ],
+          "confusion": {
+            "no": {
+              "yes": 4
+            },
+            "unknown": {
+              "yes": 8
+            },
+            "yes": {
+              "yes": 4
+            }
+          }
+        },
+        "roles_all": {
+          "correct": 16,
+          "total": 64,
+          "accuracy": 0.25
+        },
+        "roles_known": {
+          "correct": 16,
+          "total": 64,
+          "accuracy": 0.25
+        }
+      },
+      "negation": {
+        "worlds": 16,
+        "base_worlds": 16,
+        "item_rows": 144,
+        "base_pairs": 8,
+        "entities": {
+          "tp": 14,
+          "fp": 2,
+          "fn": 34,
+          "precision": 0.875,
+          "recall": 0.2916666666666667,
+          "micro_f1": 0.4375
+        },
+        "structure": {
+          "correct": 0,
+          "total": 16,
+          "accuracy": 0.0
+        },
+        "pair_both": {
+          "correct": 0,
+          "total": 8,
+          "accuracy": 0.0
+        },
+        "answer": {
+          "correct": 8,
+          "total": 16,
+          "accuracy": 0.5,
+          "nll": 1.0124181167768336,
+          "zero_gold_probability_count": 0,
+          "brier": 0.6120836789292838,
+          "ece": 0.13520938957569584,
+          "mean_confidence": 0.36479061042430416,
+          "mean_valid_mass": 0.8504892494529486,
+          "reliability": [
+            {
+              "lower": 0.0,
+              "upper": 0.1,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            },
+            {
+              "lower": 0.1,
+              "upper": 0.2,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            },
+            {
+              "lower": 0.2,
+              "upper": 0.3,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            },
+            {
+              "lower": 0.3,
+              "upper": 0.4,
+              "count": 16,
+              "correct": 8,
+              "accuracy": 0.5,
+              "mean_confidence": 0.36479061042430416
+            },
+            {
+              "lower": 0.4,
+              "upper": 0.5,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            },
+            {
+              "lower": 0.5,
+              "upper": 0.6,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            },
+            {
+              "lower": 0.6,
+              "upper": 0.7,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            },
+            {
+              "lower": 0.7,
+              "upper": 0.8,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            },
+            {
+              "lower": 0.8,
+              "upper": 0.9,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            },
+            {
+              "lower": 0.9,
+              "upper": 1.0,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            }
+          ],
+          "confusion": {
+            "no": {
+              "yes": 8
+            },
+            "yes": {
+              "yes": 8
+            }
+          }
+        },
+        "roles_all": {
+          "correct": 24,
+          "total": 64,
+          "accuracy": 0.375
+        },
+        "roles_known": {
+          "correct": 24,
+          "total": 64,
+          "accuracy": 0.375
+        }
+      },
+      "nested_clause": {
+        "worlds": 16,
+        "base_worlds": 16,
+        "item_rows": 144,
+        "base_pairs": 8,
+        "entities": {
+          "tp": 12,
+          "fp": 4,
+          "fn": 36,
+          "precision": 0.75,
+          "recall": 0.25,
+          "micro_f1": 0.375
+        },
+        "structure": {
+          "correct": 0,
+          "total": 16,
+          "accuracy": 0.0
+        },
+        "pair_both": {
+          "correct": 0,
+          "total": 8,
+          "accuracy": 0.0
+        },
+        "answer": {
+          "correct": 8,
+          "total": 16,
+          "accuracy": 0.5,
+          "nll": 1.0092712831704047,
+          "zero_gold_probability_count": 0,
+          "brier": 0.6101880301692826,
+          "ece": 0.13119084193650987,
+          "mean_confidence": 0.36880915806349013,
+          "mean_valid_mass": 0.8572177430614829,
+          "reliability": [
+            {
+              "lower": 0.0,
+              "upper": 0.1,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            },
+            {
+              "lower": 0.1,
+              "upper": 0.2,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            },
+            {
+              "lower": 0.2,
+              "upper": 0.3,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            },
+            {
+              "lower": 0.3,
+              "upper": 0.4,
+              "count": 16,
+              "correct": 8,
+              "accuracy": 0.5,
+              "mean_confidence": 0.36880915806349013
+            },
+            {
+              "lower": 0.4,
+              "upper": 0.5,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            },
+            {
+              "lower": 0.5,
+              "upper": 0.6,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            },
+            {
+              "lower": 0.6,
+              "upper": 0.7,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            },
+            {
+              "lower": 0.7,
+              "upper": 0.8,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            },
+            {
+              "lower": 0.8,
+              "upper": 0.9,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            },
+            {
+              "lower": 0.9,
+              "upper": 1.0,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            }
+          ],
+          "confusion": {
+            "no": {
+              "yes": 8
+            },
+            "yes": {
+              "yes": 8
+            }
+          }
+        },
+        "roles_all": {
+          "correct": 18,
+          "total": 64,
+          "accuracy": 0.28125
+        },
+        "roles_known": {
+          "correct": 18,
+          "total": 64,
+          "accuracy": 0.28125
+        }
+      },
+      "object_focus": {
+        "worlds": 16,
+        "base_worlds": 16,
+        "item_rows": 144,
+        "base_pairs": 8,
+        "entities": {
+          "tp": 10,
+          "fp": 6,
+          "fn": 22,
+          "precision": 0.625,
+          "recall": 0.3125,
+          "micro_f1": 0.4166666666666667
+        },
+        "structure": {
+          "correct": 0,
+          "total": 16,
+          "accuracy": 0.0
+        },
+        "pair_both": {
+          "correct": 0,
+          "total": 8,
+          "accuracy": 0.0
+        },
+        "answer": {
+          "correct": 8,
+          "total": 16,
+          "accuracy": 0.5,
+          "nll": 1.022019465437568,
+          "zero_gold_probability_count": 0,
+          "brier": 0.6178227625852369,
+          "ece": 0.1401325340438097,
+          "mean_confidence": 0.3598674659561903,
+          "mean_valid_mass": 0.8610956687480211,
+          "reliability": [
+            {
+              "lower": 0.0,
+              "upper": 0.1,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            },
+            {
+              "lower": 0.1,
+              "upper": 0.2,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            },
+            {
+              "lower": 0.2,
+              "upper": 0.3,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            },
+            {
+              "lower": 0.3,
+              "upper": 0.4,
+              "count": 16,
+              "correct": 8,
+              "accuracy": 0.5,
+              "mean_confidence": 0.3598674659561903
+            },
+            {
+              "lower": 0.4,
+              "upper": 0.5,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            },
+            {
+              "lower": 0.5,
+              "upper": 0.6,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            },
+            {
+              "lower": 0.6,
+              "upper": 0.7,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            },
+            {
+              "lower": 0.7,
+              "upper": 0.8,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            },
+            {
+              "lower": 0.8,
+              "upper": 0.9,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            },
+            {
+              "lower": 0.9,
+              "upper": 1.0,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            }
+          ],
+          "confusion": {
+            "no": {
+              "yes": 8
+            },
+            "yes": {
+              "yes": 8
+            }
+          }
+        },
+        "roles_all": {
+          "correct": 20,
+          "total": 64,
+          "accuracy": 0.3125
+        },
+        "roles_known": {
+          "correct": 20,
+          "total": 64,
+          "accuracy": 0.3125
+        }
+      },
+      "relative_clause": {
+        "worlds": 16,
+        "base_worlds": 16,
+        "item_rows": 144,
+        "base_pairs": 8,
+        "entities": {
+          "tp": 10,
+          "fp": 6,
+          "fn": 38,
+          "precision": 0.625,
+          "recall": 0.20833333333333334,
+          "micro_f1": 0.3125
+        },
+        "structure": {
+          "correct": 0,
+          "total": 16,
+          "accuracy": 0.0
+        },
+        "pair_both": {
+          "correct": 1,
+          "total": 8,
+          "accuracy": 0.125
+        },
+        "answer": {
+          "correct": 9,
+          "total": 16,
+          "accuracy": 0.5625,
+          "nll": 1.0152978354403588,
+          "zero_gold_probability_count": 0,
+          "brier": 0.613545960636963,
+          "ece": 0.1987444625912138,
+          "mean_confidence": 0.3637555374087862,
+          "mean_valid_mass": 0.8665577340871096,
+          "reliability": [
+            {
+              "lower": 0.0,
+              "upper": 0.1,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            },
+            {
+              "lower": 0.1,
+              "upper": 0.2,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            },
+            {
+              "lower": 0.2,
+              "upper": 0.3,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            },
+            {
+              "lower": 0.3,
+              "upper": 0.4,
+              "count": 16,
+              "correct": 9,
+              "accuracy": 0.5625,
+              "mean_confidence": 0.3637555374087862
+            },
+            {
+              "lower": 0.4,
+              "upper": 0.5,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            },
+            {
+              "lower": 0.5,
+              "upper": 0.6,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            },
+            {
+              "lower": 0.6,
+              "upper": 0.7,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            },
+            {
+              "lower": 0.7,
+              "upper": 0.8,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            },
+            {
+              "lower": 0.8,
+              "upper": 0.9,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            },
+            {
+              "lower": 0.9,
+              "upper": 1.0,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            }
+          ],
+          "confusion": {
+            "no": {
+              "no": 2,
+              "yes": 6
+            },
+            "yes": {
+              "no": 1,
+              "yes": 7
+            }
+          }
+        },
+        "roles_all": {
+          "correct": 12,
+          "total": 64,
+          "accuracy": 0.1875
+        },
+        "roles_known": {
+          "correct": 12,
+          "total": 64,
+          "accuracy": 0.1875
+        }
+      },
+      "same_bag": {
+        "worlds": 16,
+        "base_worlds": 16,
+        "item_rows": 144,
+        "base_pairs": 8,
+        "entities": {
+          "tp": 12,
+          "fp": 4,
+          "fn": 36,
+          "precision": 0.75,
+          "recall": 0.25,
+          "micro_f1": 0.375
+        },
+        "structure": {
+          "correct": 0,
+          "total": 16,
+          "accuracy": 0.0
+        },
+        "pair_both": {
+          "correct": 2,
+          "total": 8,
+          "accuracy": 0.25
+        },
+        "answer": {
+          "correct": 10,
+          "total": 16,
+          "accuracy": 0.625,
+          "nll": 1.0192639049674677,
+          "zero_gold_probability_count": 0,
+          "brier": 0.6157315186010848,
+          "ece": 0.264129886668897,
+          "mean_confidence": 0.360870113331103,
+          "mean_valid_mass": 0.8681820835918188,
+          "reliability": [
+            {
+              "lower": 0.0,
+              "upper": 0.1,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            },
+            {
+              "lower": 0.1,
+              "upper": 0.2,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            },
+            {
+              "lower": 0.2,
+              "upper": 0.3,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            },
+            {
+              "lower": 0.3,
+              "upper": 0.4,
+              "count": 16,
+              "correct": 10,
+              "accuracy": 0.625,
+              "mean_confidence": 0.360870113331103
+            },
+            {
+              "lower": 0.4,
+              "upper": 0.5,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            },
+            {
+              "lower": 0.5,
+              "upper": 0.6,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            },
+            {
+              "lower": 0.6,
+              "upper": 0.7,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            },
+            {
+              "lower": 0.7,
+              "upper": 0.8,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            },
+            {
+              "lower": 0.8,
+              "upper": 0.9,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            },
+            {
+              "lower": 0.9,
+              "upper": 1.0,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            }
+          ],
+          "confusion": {
+            "no": {
+              "no": 2,
+              "yes": 6
+            },
+            "yes": {
+              "yes": 8
+            }
+          }
+        },
+        "roles_all": {
+          "correct": 22,
+          "total": 64,
+          "accuracy": 0.34375
+        },
+        "roles_known": {
+          "correct": 22,
+          "total": 64,
+          "accuracy": 0.34375
+        }
+      },
+      "swap": {
+        "worlds": 16,
+        "base_worlds": 16,
+        "item_rows": 144,
+        "base_pairs": 8,
+        "entities": {
+          "tp": 8,
+          "fp": 8,
+          "fn": 24,
+          "precision": 0.5,
+          "recall": 0.25,
+          "micro_f1": 0.3333333333333333
+        },
+        "structure": {
+          "correct": 0,
+          "total": 16,
+          "accuracy": 0.0
+        },
+        "pair_both": {
+          "correct": 0,
+          "total": 8,
+          "accuracy": 0.0
+        },
+        "answer": {
+          "correct": 8,
+          "total": 16,
+          "accuracy": 0.5,
+          "nll": 1.0231701518076401,
+          "zero_gold_probability_count": 0,
+          "brier": 0.6185176724525103,
+          "ece": 0.13912988601511966,
+          "mean_confidence": 0.36087011398488034,
+          "mean_valid_mass": 0.8648050846531987,
+          "reliability": [
+            {
+              "lower": 0.0,
+              "upper": 0.1,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            },
+            {
+              "lower": 0.1,
+              "upper": 0.2,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            },
+            {
+              "lower": 0.2,
+              "upper": 0.3,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            },
+            {
+              "lower": 0.3,
+              "upper": 0.4,
+              "count": 16,
+              "correct": 8,
+              "accuracy": 0.5,
+              "mean_confidence": 0.36087011398488034
+            },
+            {
+              "lower": 0.4,
+              "upper": 0.5,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            },
+            {
+              "lower": 0.5,
+              "upper": 0.6,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            },
+            {
+              "lower": 0.6,
+              "upper": 0.7,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            },
+            {
+              "lower": 0.7,
+              "upper": 0.8,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            },
+            {
+              "lower": 0.8,
+              "upper": 0.9,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            },
+            {
+              "lower": 0.9,
+              "upper": 1.0,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            }
+          ],
+          "confusion": {
+            "no": {
+              "yes": 8
+            },
+            "yes": {
+              "yes": 8
+            }
+          }
+        },
+        "roles_all": {
+          "correct": 16,
+          "total": 64,
+          "accuracy": 0.25
+        },
+        "roles_known": {
+          "correct": 16,
+          "total": 64,
+          "accuracy": 0.25
+        }
+      },
+      "underdetermined": {
+        "worlds": 16,
+        "base_worlds": 16,
+        "item_rows": 144,
+        "base_pairs": 8,
+        "entities": {
+          "tp": 10,
+          "fp": 6,
+          "fn": 22,
+          "precision": 0.625,
+          "recall": 0.3125,
+          "micro_f1": 0.4166666666666667
+        },
+        "structure": {
+          "correct": 0,
+          "total": 16,
+          "accuracy": 0.0
+        },
+        "pair_both": {
+          "correct": 0,
+          "total": 8,
+          "accuracy": 0.0
+        },
+        "answer": {
+          "correct": 4,
+          "total": 16,
+          "accuracy": 0.25,
+          "nll": 1.1421312196935733,
+          "zero_gold_probability_count": 0,
+          "brier": 0.6940153217219008,
+          "ece": 0.11309131312652271,
+          "mean_confidence": 0.3630913131265227,
+          "mean_valid_mass": 0.861017151735723,
+          "reliability": [
+            {
+              "lower": 0.0,
+              "upper": 0.1,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            },
+            {
+              "lower": 0.1,
+              "upper": 0.2,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            },
+            {
+              "lower": 0.2,
+              "upper": 0.3,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            },
+            {
+              "lower": 0.3,
+              "upper": 0.4,
+              "count": 16,
+              "correct": 4,
+              "accuracy": 0.25,
+              "mean_confidence": 0.3630913131265227
+            },
+            {
+              "lower": 0.4,
+              "upper": 0.5,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            },
+            {
+              "lower": 0.5,
+              "upper": 0.6,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            },
+            {
+              "lower": 0.6,
+              "upper": 0.7,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            },
+            {
+              "lower": 0.7,
+              "upper": 0.8,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            },
+            {
+              "lower": 0.8,
+              "upper": 0.9,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            },
+            {
+              "lower": 0.9,
+              "upper": 1.0,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            }
+          ],
+          "confusion": {
+            "no": {
+              "yes": 4
+            },
+            "unknown": {
+              "yes": 8
+            },
+            "yes": {
+              "yes": 4
+            }
+          }
+        },
+        "roles_all": {
+          "correct": 10,
+          "total": 32,
+          "accuracy": 0.3125
+        },
+        "roles_known": {
+          "correct": 10,
+          "total": 32,
+          "accuracy": 0.3125
+        }
+      },
+      "word_shift": {
+        "worlds": 16,
+        "base_worlds": 16,
+        "item_rows": 144,
+        "base_pairs": 8,
+        "entities": {
+          "tp": 6,
+          "fp": 10,
+          "fn": 26,
+          "precision": 0.375,
+          "recall": 0.1875,
+          "micro_f1": 0.25
+        },
+        "structure": {
+          "correct": 0,
+          "total": 16,
+          "accuracy": 0.0
+        },
+        "pair_both": {
+          "correct": 0,
+          "total": 8,
+          "accuracy": 0.0
+        },
+        "answer": {
+          "correct": 7,
+          "total": 16,
+          "accuracy": 0.4375,
+          "nll": 1.0268493146482847,
+          "zero_gold_probability_count": 0,
+          "brier": 0.6209531201382297,
+          "ece": 0.07512591969632659,
+          "mean_confidence": 0.3623740803036734,
+          "mean_valid_mass": 0.8654605308547616,
+          "reliability": [
+            {
+              "lower": 0.0,
+              "upper": 0.1,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            },
+            {
+              "lower": 0.1,
+              "upper": 0.2,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            },
+            {
+              "lower": 0.2,
+              "upper": 0.3,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            },
+            {
+              "lower": 0.3,
+              "upper": 0.4,
+              "count": 16,
+              "correct": 7,
+              "accuracy": 0.4375,
+              "mean_confidence": 0.3623740803036734
+            },
+            {
+              "lower": 0.4,
+              "upper": 0.5,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            },
+            {
+              "lower": 0.5,
+              "upper": 0.6,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            },
+            {
+              "lower": 0.6,
+              "upper": 0.7,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            },
+            {
+              "lower": 0.7,
+              "upper": 0.8,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            },
+            {
+              "lower": 0.8,
+              "upper": 0.9,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            },
+            {
+              "lower": 0.9,
+              "upper": 1.0,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            }
+          ],
+          "confusion": {
+            "no": {
+              "no": 2,
+              "yes": 6
+            },
+            "yes": {
+              "no": 3,
+              "yes": 5
+            }
+          }
+        },
+        "roles_all": {
+          "correct": 12,
+          "total": 64,
+          "accuracy": 0.1875
+        },
+        "roles_known": {
+          "correct": 12,
+          "total": 64,
+          "accuracy": 0.1875
+        }
+      }
+    },
+    "familiar_name_new_syntax": {
+      "active_passive": {
+        "worlds": 16,
+        "base_worlds": 16,
+        "item_rows": 144,
+        "base_pairs": 8,
+        "entities": {
+          "tp": 8,
+          "fp": 8,
+          "fn": 24,
+          "precision": 0.5,
+          "recall": 0.25,
+          "micro_f1": 0.3333333333333333
+        },
+        "structure": {
+          "correct": 0,
+          "total": 16,
+          "accuracy": 0.0
+        },
+        "pair_both": {
+          "correct": 0,
+          "total": 8,
+          "accuracy": 0.0
+        },
+        "answer": {
+          "correct": 7,
+          "total": 16,
+          "accuracy": 0.4375,
+          "nll": 1.0203387998924534,
+          "zero_gold_probability_count": 0,
+          "brier": 0.6170410153791542,
+          "ece": 0.07127997525334345,
+          "mean_confidence": 0.36622002474665655,
+          "mean_valid_mass": 0.8617601785808802,
+          "reliability": [
+            {
+              "lower": 0.0,
+              "upper": 0.1,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            },
+            {
+              "lower": 0.1,
+              "upper": 0.2,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            },
+            {
+              "lower": 0.2,
+              "upper": 0.3,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            },
+            {
+              "lower": 0.3,
+              "upper": 0.4,
+              "count": 16,
+              "correct": 7,
+              "accuracy": 0.4375,
+              "mean_confidence": 0.36622002474665655
+            },
+            {
+              "lower": 0.4,
+              "upper": 0.5,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            },
+            {
+              "lower": 0.5,
+              "upper": 0.6,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            },
+            {
+              "lower": 0.6,
+              "upper": 0.7,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            },
+            {
+              "lower": 0.7,
+              "upper": 0.8,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            },
+            {
+              "lower": 0.8,
+              "upper": 0.9,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            },
+            {
+              "lower": 0.9,
+              "upper": 1.0,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            }
+          ],
+          "confusion": {
+            "no": {
+              "no": 3,
+              "yes": 5
+            },
+            "yes": {
+              "no": 4,
+              "yes": 4
+            }
+          }
+        },
+        "roles_all": {
+          "correct": 16,
+          "total": 64,
+          "accuracy": 0.25
+        },
+        "roles_known": {
+          "correct": 16,
+          "total": 64,
+          "accuracy": 0.25
+        }
+      },
+      "multi_event": {
+        "worlds": 16,
+        "base_worlds": 16,
+        "item_rows": 144,
+        "base_pairs": 8,
+        "entities": {
+          "tp": 12,
+          "fp": 4,
+          "fn": 36,
+          "precision": 0.75,
+          "recall": 0.25,
+          "micro_f1": 0.375
+        },
+        "structure": {
+          "correct": 0,
+          "total": 16,
+          "accuracy": 0.0
+        },
+        "pair_both": {
+          "correct": 0,
+          "total": 8,
+          "accuracy": 0.0
+        },
+        "answer": {
+          "correct": 4,
+          "total": 16,
+          "accuracy": 0.25,
+          "nll": 1.1517056178629044,
+          "zero_gold_probability_count": 0,
+          "brier": 0.7002697115553059,
+          "ece": 0.11816260323066391,
+          "mean_confidence": 0.3681626032306639,
+          "mean_valid_mass": 0.8713929057121277,
+          "reliability": [
+            {
+              "lower": 0.0,
+              "upper": 0.1,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            },
+            {
+              "lower": 0.1,
+              "upper": 0.2,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            },
+            {
+              "lower": 0.2,
+              "upper": 0.3,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            },
+            {
+              "lower": 0.3,
+              "upper": 0.4,
+              "count": 16,
+              "correct": 4,
+              "accuracy": 0.25,
+              "mean_confidence": 0.3681626032306639
+            },
+            {
+              "lower": 0.4,
+              "upper": 0.5,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            },
+            {
+              "lower": 0.5,
+              "upper": 0.6,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            },
+            {
+              "lower": 0.6,
+              "upper": 0.7,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            },
+            {
+              "lower": 0.7,
+              "upper": 0.8,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            },
+            {
+              "lower": 0.8,
+              "upper": 0.9,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            },
+            {
+              "lower": 0.9,
+              "upper": 1.0,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            }
+          ],
+          "confusion": {
+            "no": {
+              "yes": 4
+            },
+            "unknown": {
+              "yes": 8
+            },
+            "yes": {
+              "yes": 4
+            }
+          }
+        },
+        "roles_all": {
+          "correct": 16,
+          "total": 64,
+          "accuracy": 0.25
+        },
+        "roles_known": {
+          "correct": 16,
+          "total": 64,
+          "accuracy": 0.25
+        }
+      },
+      "negation": {
+        "worlds": 16,
+        "base_worlds": 16,
+        "item_rows": 144,
+        "base_pairs": 8,
+        "entities": {
+          "tp": 14,
+          "fp": 2,
+          "fn": 34,
+          "precision": 0.875,
+          "recall": 0.2916666666666667,
+          "micro_f1": 0.4375
+        },
+        "structure": {
+          "correct": 0,
+          "total": 16,
+          "accuracy": 0.0
+        },
+        "pair_both": {
+          "correct": 0,
+          "total": 8,
+          "accuracy": 0.0
+        },
+        "answer": {
+          "correct": 8,
+          "total": 16,
+          "accuracy": 0.5,
+          "nll": 1.0070256479477022,
+          "zero_gold_probability_count": 0,
+          "brier": 0.6085945176819846,
+          "ece": 0.12455192494828171,
+          "mean_confidence": 0.3754480750517183,
+          "mean_valid_mass": 0.8665090659633279,
+          "reliability": [
+            {
+              "lower": 0.0,
+              "upper": 0.1,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            },
+            {
+              "lower": 0.1,
+              "upper": 0.2,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            },
+            {
+              "lower": 0.2,
+              "upper": 0.3,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            },
+            {
+              "lower": 0.3,
+              "upper": 0.4,
+              "count": 16,
+              "correct": 8,
+              "accuracy": 0.5,
+              "mean_confidence": 0.3754480750517183
+            },
+            {
+              "lower": 0.4,
+              "upper": 0.5,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            },
+            {
+              "lower": 0.5,
+              "upper": 0.6,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            },
+            {
+              "lower": 0.6,
+              "upper": 0.7,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            },
+            {
+              "lower": 0.7,
+              "upper": 0.8,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            },
+            {
+              "lower": 0.8,
+              "upper": 0.9,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            },
+            {
+              "lower": 0.9,
+              "upper": 1.0,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            }
+          ],
+          "confusion": {
+            "no": {
+              "yes": 8
+            },
+            "yes": {
+              "yes": 8
+            }
+          }
+        },
+        "roles_all": {
+          "correct": 24,
+          "total": 64,
+          "accuracy": 0.375
+        },
+        "roles_known": {
+          "correct": 24,
+          "total": 64,
+          "accuracy": 0.375
+        }
+      },
+      "nested_clause": {
+        "worlds": 16,
+        "base_worlds": 16,
+        "item_rows": 144,
+        "base_pairs": 8,
+        "entities": {
+          "tp": 12,
+          "fp": 4,
+          "fn": 36,
+          "precision": 0.75,
+          "recall": 0.25,
+          "micro_f1": 0.375
+        },
+        "structure": {
+          "correct": 0,
+          "total": 16,
+          "accuracy": 0.0
+        },
+        "pair_both": {
+          "correct": 0,
+          "total": 8,
+          "accuracy": 0.0
+        },
+        "answer": {
+          "correct": 8,
+          "total": 16,
+          "accuracy": 0.5,
+          "nll": 1.014655394945664,
+          "zero_gold_probability_count": 0,
+          "brier": 0.6133926229452727,
+          "ece": 0.13170692363839687,
+          "mean_confidence": 0.36829307636160313,
+          "mean_valid_mass": 0.8607974201440811,
+          "reliability": [
+            {
+              "lower": 0.0,
+              "upper": 0.1,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            },
+            {
+              "lower": 0.1,
+              "upper": 0.2,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            },
+            {
+              "lower": 0.2,
+              "upper": 0.3,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            },
+            {
+              "lower": 0.3,
+              "upper": 0.4,
+              "count": 16,
+              "correct": 8,
+              "accuracy": 0.5,
+              "mean_confidence": 0.36829307636160313
+            },
+            {
+              "lower": 0.4,
+              "upper": 0.5,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            },
+            {
+              "lower": 0.5,
+              "upper": 0.6,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            },
+            {
+              "lower": 0.6,
+              "upper": 0.7,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            },
+            {
+              "lower": 0.7,
+              "upper": 0.8,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            },
+            {
+              "lower": 0.8,
+              "upper": 0.9,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            },
+            {
+              "lower": 0.9,
+              "upper": 1.0,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            }
+          ],
+          "confusion": {
+            "no": {
+              "yes": 8
+            },
+            "yes": {
+              "yes": 8
+            }
+          }
+        },
+        "roles_all": {
+          "correct": 18,
+          "total": 64,
+          "accuracy": 0.28125
+        },
+        "roles_known": {
+          "correct": 18,
+          "total": 64,
+          "accuracy": 0.28125
+        }
+      },
+      "object_focus": {
+        "worlds": 16,
+        "base_worlds": 16,
+        "item_rows": 144,
+        "base_pairs": 8,
+        "entities": {
+          "tp": 10,
+          "fp": 6,
+          "fn": 22,
+          "precision": 0.625,
+          "recall": 0.3125,
+          "micro_f1": 0.4166666666666667
+        },
+        "structure": {
+          "correct": 0,
+          "total": 16,
+          "accuracy": 0.0
+        },
+        "pair_both": {
+          "correct": 0,
+          "total": 8,
+          "accuracy": 0.0
+        },
+        "answer": {
+          "correct": 8,
+          "total": 16,
+          "accuracy": 0.5,
+          "nll": 1.0114763896253423,
+          "zero_gold_probability_count": 0,
+          "brier": 0.6114865454530457,
+          "ece": 0.12911487269495764,
+          "mean_confidence": 0.37088512730504236,
+          "mean_valid_mass": 0.8601889051496983,
+          "reliability": [
+            {
+              "lower": 0.0,
+              "upper": 0.1,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            },
+            {
+              "lower": 0.1,
+              "upper": 0.2,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            },
+            {
+              "lower": 0.2,
+              "upper": 0.3,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            },
+            {
+              "lower": 0.3,
+              "upper": 0.4,
+              "count": 16,
+              "correct": 8,
+              "accuracy": 0.5,
+              "mean_confidence": 0.37088512730504236
+            },
+            {
+              "lower": 0.4,
+              "upper": 0.5,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            },
+            {
+              "lower": 0.5,
+              "upper": 0.6,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            },
+            {
+              "lower": 0.6,
+              "upper": 0.7,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            },
+            {
+              "lower": 0.7,
+              "upper": 0.8,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            },
+            {
+              "lower": 0.8,
+              "upper": 0.9,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            },
+            {
+              "lower": 0.9,
+              "upper": 1.0,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            }
+          ],
+          "confusion": {
+            "no": {
+              "yes": 8
+            },
+            "yes": {
+              "yes": 8
+            }
+          }
+        },
+        "roles_all": {
+          "correct": 20,
+          "total": 64,
+          "accuracy": 0.3125
+        },
+        "roles_known": {
+          "correct": 20,
+          "total": 64,
+          "accuracy": 0.3125
+        }
+      },
+      "relative_clause": {
+        "worlds": 16,
+        "base_worlds": 16,
+        "item_rows": 144,
+        "base_pairs": 8,
+        "entities": {
+          "tp": 10,
+          "fp": 6,
+          "fn": 38,
+          "precision": 0.625,
+          "recall": 0.20833333333333334,
+          "micro_f1": 0.3125
+        },
+        "structure": {
+          "correct": 0,
+          "total": 16,
+          "accuracy": 0.0
+        },
+        "pair_both": {
+          "correct": 2,
+          "total": 8,
+          "accuracy": 0.25
+        },
+        "answer": {
+          "correct": 9,
+          "total": 16,
+          "accuracy": 0.5625,
+          "nll": 1.0206979142526484,
+          "zero_gold_probability_count": 0,
+          "brier": 0.6168349993287916,
+          "ece": 0.20072237800275572,
+          "mean_confidence": 0.3617776219972443,
+          "mean_valid_mass": 0.8612045552581549,
+          "reliability": [
+            {
+              "lower": 0.0,
+              "upper": 0.1,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            },
+            {
+              "lower": 0.1,
+              "upper": 0.2,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            },
+            {
+              "lower": 0.2,
+              "upper": 0.3,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            },
+            {
+              "lower": 0.3,
+              "upper": 0.4,
+              "count": 16,
+              "correct": 9,
+              "accuracy": 0.5625,
+              "mean_confidence": 0.3617776219972443
+            },
+            {
+              "lower": 0.4,
+              "upper": 0.5,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            },
+            {
+              "lower": 0.5,
+              "upper": 0.6,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            },
+            {
+              "lower": 0.6,
+              "upper": 0.7,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            },
+            {
+              "lower": 0.7,
+              "upper": 0.8,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            },
+            {
+              "lower": 0.8,
+              "upper": 0.9,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            },
+            {
+              "lower": 0.9,
+              "upper": 1.0,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            }
+          ],
+          "confusion": {
+            "no": {
+              "no": 2,
+              "yes": 6
+            },
+            "yes": {
+              "no": 1,
+              "yes": 7
+            }
+          }
+        },
+        "roles_all": {
+          "correct": 12,
+          "total": 64,
+          "accuracy": 0.1875
+        },
+        "roles_known": {
+          "correct": 12,
+          "total": 64,
+          "accuracy": 0.1875
+        }
+      },
+      "same_bag": {
+        "worlds": 16,
+        "base_worlds": 16,
+        "item_rows": 144,
+        "base_pairs": 8,
+        "entities": {
+          "tp": 12,
+          "fp": 4,
+          "fn": 36,
+          "precision": 0.75,
+          "recall": 0.25,
+          "micro_f1": 0.375
+        },
+        "structure": {
+          "correct": 0,
+          "total": 16,
+          "accuracy": 0.0
+        },
+        "pair_both": {
+          "correct": 0,
+          "total": 8,
+          "accuracy": 0.0
+        },
+        "answer": {
+          "correct": 8,
+          "total": 16,
+          "accuracy": 0.5,
+          "nll": 1.0153943279771205,
+          "zero_gold_probability_count": 0,
+          "brier": 0.6135772339068368,
+          "ece": 0.13196495917431134,
+          "mean_confidence": 0.36803504082568866,
+          "mean_valid_mass": 0.848278203047812,
+          "reliability": [
+            {
+              "lower": 0.0,
+              "upper": 0.1,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            },
+            {
+              "lower": 0.1,
+              "upper": 0.2,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            },
+            {
+              "lower": 0.2,
+              "upper": 0.3,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            },
+            {
+              "lower": 0.3,
+              "upper": 0.4,
+              "count": 16,
+              "correct": 8,
+              "accuracy": 0.5,
+              "mean_confidence": 0.36803504082568866
+            },
+            {
+              "lower": 0.4,
+              "upper": 0.5,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            },
+            {
+              "lower": 0.5,
+              "upper": 0.6,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            },
+            {
+              "lower": 0.6,
+              "upper": 0.7,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            },
+            {
+              "lower": 0.7,
+              "upper": 0.8,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            },
+            {
+              "lower": 0.8,
+              "upper": 0.9,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            },
+            {
+              "lower": 0.9,
+              "upper": 1.0,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            }
+          ],
+          "confusion": {
+            "no": {
+              "yes": 8
+            },
+            "yes": {
+              "yes": 8
+            }
+          }
+        },
+        "roles_all": {
+          "correct": 22,
+          "total": 64,
+          "accuracy": 0.34375
+        },
+        "roles_known": {
+          "correct": 22,
+          "total": 64,
+          "accuracy": 0.34375
+        }
+      },
+      "swap": {
+        "worlds": 16,
+        "base_worlds": 16,
+        "item_rows": 144,
+        "base_pairs": 8,
+        "entities": {
+          "tp": 8,
+          "fp": 8,
+          "fn": 24,
+          "precision": 0.5,
+          "recall": 0.25,
+          "micro_f1": 0.3333333333333333
+        },
+        "structure": {
+          "correct": 0,
+          "total": 16,
+          "accuracy": 0.0
+        },
+        "pair_both": {
+          "correct": 0,
+          "total": 8,
+          "accuracy": 0.0
+        },
+        "answer": {
+          "correct": 8,
+          "total": 16,
+          "accuracy": 0.5,
+          "nll": 1.0103855285165497,
+          "zero_gold_probability_count": 0,
+          "brier": 0.6100926044206986,
+          "ece": 0.13300294557988773,
+          "mean_confidence": 0.36699705442011227,
+          "mean_valid_mass": 0.8528343997895718,
+          "reliability": [
+            {
+              "lower": 0.0,
+              "upper": 0.1,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            },
+            {
+              "lower": 0.1,
+              "upper": 0.2,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            },
+            {
+              "lower": 0.2,
+              "upper": 0.3,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            },
+            {
+              "lower": 0.3,
+              "upper": 0.4,
+              "count": 16,
+              "correct": 8,
+              "accuracy": 0.5,
+              "mean_confidence": 0.36699705442011227
+            },
+            {
+              "lower": 0.4,
+              "upper": 0.5,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            },
+            {
+              "lower": 0.5,
+              "upper": 0.6,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            },
+            {
+              "lower": 0.6,
+              "upper": 0.7,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            },
+            {
+              "lower": 0.7,
+              "upper": 0.8,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            },
+            {
+              "lower": 0.8,
+              "upper": 0.9,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            },
+            {
+              "lower": 0.9,
+              "upper": 1.0,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            }
+          ],
+          "confusion": {
+            "no": {
+              "yes": 8
+            },
+            "yes": {
+              "yes": 8
+            }
+          }
+        },
+        "roles_all": {
+          "correct": 16,
+          "total": 64,
+          "accuracy": 0.25
+        },
+        "roles_known": {
+          "correct": 16,
+          "total": 64,
+          "accuracy": 0.25
+        }
+      },
+      "underdetermined": {
+        "worlds": 16,
+        "base_worlds": 16,
+        "item_rows": 144,
+        "base_pairs": 8,
+        "entities": {
+          "tp": 10,
+          "fp": 6,
+          "fn": 22,
+          "precision": 0.625,
+          "recall": 0.3125,
+          "micro_f1": 0.4166666666666667
+        },
+        "structure": {
+          "correct": 0,
+          "total": 16,
+          "accuracy": 0.0
+        },
+        "pair_both": {
+          "correct": 0,
+          "total": 8,
+          "accuracy": 0.0
+        },
+        "answer": {
+          "correct": 4,
+          "total": 16,
+          "accuracy": 0.25,
+          "nll": 1.1484739664321677,
+          "zero_gold_probability_count": 0,
+          "brier": 0.6978237979982223,
+          "ece": 0.11505156070086525,
+          "mean_confidence": 0.36505156070086525,
+          "mean_valid_mass": 0.8654086906462908,
+          "reliability": [
+            {
+              "lower": 0.0,
+              "upper": 0.1,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            },
+            {
+              "lower": 0.1,
+              "upper": 0.2,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            },
+            {
+              "lower": 0.2,
+              "upper": 0.3,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            },
+            {
+              "lower": 0.3,
+              "upper": 0.4,
+              "count": 16,
+              "correct": 4,
+              "accuracy": 0.25,
+              "mean_confidence": 0.36505156070086525
+            },
+            {
+              "lower": 0.4,
+              "upper": 0.5,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            },
+            {
+              "lower": 0.5,
+              "upper": 0.6,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            },
+            {
+              "lower": 0.6,
+              "upper": 0.7,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            },
+            {
+              "lower": 0.7,
+              "upper": 0.8,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            },
+            {
+              "lower": 0.8,
+              "upper": 0.9,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            },
+            {
+              "lower": 0.9,
+              "upper": 1.0,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            }
+          ],
+          "confusion": {
+            "no": {
+              "yes": 4
+            },
+            "unknown": {
+              "yes": 8
+            },
+            "yes": {
+              "yes": 4
+            }
+          }
+        },
+        "roles_all": {
+          "correct": 10,
+          "total": 32,
+          "accuracy": 0.3125
+        },
+        "roles_known": {
+          "correct": 10,
+          "total": 32,
+          "accuracy": 0.3125
+        }
+      },
+      "word_shift": {
+        "worlds": 16,
+        "base_worlds": 16,
+        "item_rows": 144,
+        "base_pairs": 8,
+        "entities": {
+          "tp": 6,
+          "fp": 10,
+          "fn": 26,
+          "precision": 0.375,
+          "recall": 0.1875,
+          "micro_f1": 0.25
+        },
+        "structure": {
+          "correct": 0,
+          "total": 16,
+          "accuracy": 0.0
+        },
+        "pair_both": {
+          "correct": 1,
+          "total": 8,
+          "accuracy": 0.125
+        },
+        "answer": {
+          "correct": 9,
+          "total": 16,
+          "accuracy": 0.5625,
+          "nll": 1.0112092623222935,
+          "zero_gold_probability_count": 0,
+          "brier": 0.6110531711544986,
+          "ece": 0.1886313952915291,
+          "mean_confidence": 0.3738686047084709,
+          "mean_valid_mass": 0.8803236642852426,
+          "reliability": [
+            {
+              "lower": 0.0,
+              "upper": 0.1,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            },
+            {
+              "lower": 0.1,
+              "upper": 0.2,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            },
+            {
+              "lower": 0.2,
+              "upper": 0.3,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            },
+            {
+              "lower": 0.3,
+              "upper": 0.4,
+              "count": 16,
+              "correct": 9,
+              "accuracy": 0.5625,
+              "mean_confidence": 0.3738686047084709
+            },
+            {
+              "lower": 0.4,
+              "upper": 0.5,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            },
+            {
+              "lower": 0.5,
+              "upper": 0.6,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            },
+            {
+              "lower": 0.6,
+              "upper": 0.7,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            },
+            {
+              "lower": 0.7,
+              "upper": 0.8,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            },
+            {
+              "lower": 0.8,
+              "upper": 0.9,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            },
+            {
+              "lower": 0.9,
+              "upper": 1.0,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            }
+          ],
+          "confusion": {
+            "no": {
+              "no": 8
+            },
+            "yes": {
+              "no": 7,
+              "yes": 1
+            }
+          }
+        },
+        "roles_all": {
+          "correct": 12,
+          "total": 64,
+          "accuracy": 0.1875
+        },
+        "roles_known": {
+          "correct": 12,
+          "total": 64,
+          "accuracy": 0.1875
+        }
+      }
+    },
+    "new_name_familiar_syntax": {
+      "active_passive": {
+        "worlds": 16,
+        "base_worlds": 16,
+        "item_rows": 144,
+        "base_pairs": 8,
+        "entities": {
+          "tp": 8,
+          "fp": 8,
+          "fn": 24,
+          "precision": 0.5,
+          "recall": 0.25,
+          "micro_f1": 0.3333333333333333
+        },
+        "structure": {
+          "correct": 0,
+          "total": 16,
+          "accuracy": 0.0
+        },
+        "pair_both": {
+          "correct": 0,
+          "total": 8,
+          "accuracy": 0.0
+        },
+        "answer": {
+          "correct": 8,
+          "total": 16,
+          "accuracy": 0.5,
+          "nll": 0.9995764847032281,
+          "zero_gold_probability_count": 0,
+          "brier": 0.6041052720620502,
+          "ece": 0.10664948947257336,
+          "mean_confidence": 0.39335051052742664,
+          "mean_valid_mass": 0.7906106486916542,
+          "reliability": [
+            {
+              "lower": 0.0,
+              "upper": 0.1,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            },
+            {
+              "lower": 0.1,
+              "upper": 0.2,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            },
+            {
+              "lower": 0.2,
+              "upper": 0.3,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            },
+            {
+              "lower": 0.3,
+              "upper": 0.4,
+              "count": 14,
+              "correct": 7,
+              "accuracy": 0.5,
+              "mean_confidence": 0.39229003294878295
+            },
+            {
+              "lower": 0.4,
+              "upper": 0.5,
+              "count": 2,
+              "correct": 1,
+              "accuracy": 0.5,
+              "mean_confidence": 0.4007738535779325
+            },
+            {
+              "lower": 0.5,
+              "upper": 0.6,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            },
+            {
+              "lower": 0.6,
+              "upper": 0.7,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            },
+            {
+              "lower": 0.7,
+              "upper": 0.8,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            },
+            {
+              "lower": 0.8,
+              "upper": 0.9,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            },
+            {
+              "lower": 0.9,
+              "upper": 1.0,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            }
+          ],
+          "confusion": {
+            "no": {
+              "no": 8
+            },
+            "yes": {
+              "no": 8
+            }
+          }
+        },
+        "roles_all": {
+          "correct": 16,
+          "total": 64,
+          "accuracy": 0.25
+        },
+        "roles_known": {
+          "correct": 16,
+          "total": 64,
+          "accuracy": 0.25
+        }
+      },
+      "multi_event": {
+        "worlds": 16,
+        "base_worlds": 16,
+        "item_rows": 144,
+        "base_pairs": 8,
+        "entities": {
+          "tp": 14,
+          "fp": 2,
+          "fn": 34,
+          "precision": 0.875,
+          "recall": 0.2916666666666667,
+          "micro_f1": 0.4375
+        },
+        "structure": {
+          "correct": 0,
+          "total": 16,
+          "accuracy": 0.0
+        },
+        "pair_both": {
+          "correct": 0,
+          "total": 8,
+          "accuracy": 0.0
+        },
+        "answer": {
+          "correct": 4,
+          "total": 16,
+          "accuracy": 0.25,
+          "nll": 1.1621942050203569,
+          "zero_gold_probability_count": 0,
+          "brier": 0.7066656505797965,
+          "ece": 0.14313050951836864,
+          "mean_confidence": 0.39313050951836864,
+          "mean_valid_mass": 0.7967472467571497,
+          "reliability": [
+            {
+              "lower": 0.0,
+              "upper": 0.1,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            },
+            {
+              "lower": 0.1,
+              "upper": 0.2,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            },
+            {
+              "lower": 0.2,
+              "upper": 0.3,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            },
+            {
+              "lower": 0.3,
+              "upper": 0.4,
+              "count": 16,
+              "correct": 4,
+              "accuracy": 0.25,
+              "mean_confidence": 0.39313050951836864
+            },
+            {
+              "lower": 0.4,
+              "upper": 0.5,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            },
+            {
+              "lower": 0.5,
+              "upper": 0.6,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            },
+            {
+              "lower": 0.6,
+              "upper": 0.7,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            },
+            {
+              "lower": 0.7,
+              "upper": 0.8,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            },
+            {
+              "lower": 0.8,
+              "upper": 0.9,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            },
+            {
+              "lower": 0.9,
+              "upper": 1.0,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            }
+          ],
+          "confusion": {
+            "no": {
+              "no": 4
+            },
+            "unknown": {
+              "no": 8
+            },
+            "yes": {
+              "no": 4
+            }
+          }
+        },
+        "roles_all": {
+          "correct": 18,
+          "total": 64,
+          "accuracy": 0.28125
+        },
+        "roles_known": {
+          "correct": 18,
+          "total": 64,
+          "accuracy": 0.28125
+        }
+      },
+      "negation": {
+        "worlds": 16,
+        "base_worlds": 16,
+        "item_rows": 144,
+        "base_pairs": 8,
+        "entities": {
+          "tp": 12,
+          "fp": 4,
+          "fn": 36,
+          "precision": 0.75,
+          "recall": 0.25,
+          "micro_f1": 0.375
+        },
+        "structure": {
+          "correct": 0,
+          "total": 16,
+          "accuracy": 0.0
+        },
+        "pair_both": {
+          "correct": 0,
+          "total": 8,
+          "accuracy": 0.0
+        },
+        "answer": {
+          "correct": 8,
+          "total": 16,
+          "accuracy": 0.5,
+          "nll": 1.001877685847292,
+          "zero_gold_probability_count": 0,
+          "brier": 0.6055934105880706,
+          "ece": 0.10751764673876228,
+          "mean_confidence": 0.3924823532612377,
+          "mean_valid_mass": 0.7940514031797647,
+          "reliability": [
+            {
+              "lower": 0.0,
+              "upper": 0.1,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            },
+            {
+              "lower": 0.1,
+              "upper": 0.2,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            },
+            {
+              "lower": 0.2,
+              "upper": 0.3,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            },
+            {
+              "lower": 0.3,
+              "upper": 0.4,
+              "count": 12,
+              "correct": 6,
+              "accuracy": 0.5,
+              "mean_confidence": 0.38888872714467265
+            },
+            {
+              "lower": 0.4,
+              "upper": 0.5,
+              "count": 4,
+              "correct": 2,
+              "accuracy": 0.5,
+              "mean_confidence": 0.4032632316109329
+            },
+            {
+              "lower": 0.5,
+              "upper": 0.6,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            },
+            {
+              "lower": 0.6,
+              "upper": 0.7,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            },
+            {
+              "lower": 0.7,
+              "upper": 0.8,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            },
+            {
+              "lower": 0.8,
+              "upper": 0.9,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            },
+            {
+              "lower": 0.9,
+              "upper": 1.0,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            }
+          ],
+          "confusion": {
+            "no": {
+              "no": 8
+            },
+            "yes": {
+              "no": 8
+            }
+          }
+        },
+        "roles_all": {
+          "correct": 18,
+          "total": 64,
+          "accuracy": 0.28125
+        },
+        "roles_known": {
+          "correct": 18,
+          "total": 64,
+          "accuracy": 0.28125
+        }
+      },
+      "nested_clause": {
+        "worlds": 16,
+        "base_worlds": 16,
+        "item_rows": 144,
+        "base_pairs": 8,
+        "entities": {
+          "tp": 10,
+          "fp": 6,
+          "fn": 38,
+          "precision": 0.625,
+          "recall": 0.20833333333333334,
+          "micro_f1": 0.3125
+        },
+        "structure": {
+          "correct": 0,
+          "total": 16,
+          "accuracy": 0.0
+        },
+        "pair_both": {
+          "correct": 0,
+          "total": 8,
+          "accuracy": 0.0
+        },
+        "answer": {
+          "correct": 8,
+          "total": 16,
+          "accuracy": 0.5,
+          "nll": 0.9974479873593617,
+          "zero_gold_probability_count": 0,
+          "brier": 0.6027048762097896,
+          "ece": 0.15973615733770696,
+          "mean_confidence": 0.39036057412034453,
+          "mean_valid_mass": 0.791949681006372,
+          "reliability": [
+            {
+              "lower": 0.0,
+              "upper": 0.1,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            },
+            {
+              "lower": 0.1,
+              "upper": 0.2,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            },
+            {
+              "lower": 0.2,
+              "upper": 0.3,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            },
+            {
+              "lower": 0.3,
+              "upper": 0.4,
+              "count": 15,
+              "correct": 8,
+              "accuracy": 0.5333333333333333,
+              "mean_confidence": 0.3896663556174067
+            },
+            {
+              "lower": 0.4,
+              "upper": 0.5,
+              "count": 1,
+              "correct": 0,
+              "accuracy": 0.0,
+              "mean_confidence": 0.40077385166441193
+            },
+            {
+              "lower": 0.5,
+              "upper": 0.6,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            },
+            {
+              "lower": 0.6,
+              "upper": 0.7,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            },
+            {
+              "lower": 0.7,
+              "upper": 0.8,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            },
+            {
+              "lower": 0.8,
+              "upper": 0.9,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            },
+            {
+              "lower": 0.9,
+              "upper": 1.0,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            }
+          ],
+          "confusion": {
+            "no": {
+              "no": 8
+            },
+            "yes": {
+              "no": 8
+            }
+          }
+        },
+        "roles_all": {
+          "correct": 12,
+          "total": 64,
+          "accuracy": 0.1875
+        },
+        "roles_known": {
+          "correct": 12,
+          "total": 64,
+          "accuracy": 0.1875
+        }
+      },
+      "object_focus": {
+        "worlds": 16,
+        "base_worlds": 16,
+        "item_rows": 144,
+        "base_pairs": 8,
+        "entities": {
+          "tp": 6,
+          "fp": 10,
+          "fn": 26,
+          "precision": 0.375,
+          "recall": 0.1875,
+          "micro_f1": 0.25
+        },
+        "structure": {
+          "correct": 0,
+          "total": 16,
+          "accuracy": 0.0
+        },
+        "pair_both": {
+          "correct": 0,
+          "total": 8,
+          "accuracy": 0.0
+        },
+        "answer": {
+          "correct": 8,
+          "total": 16,
+          "accuracy": 0.5,
+          "nll": 1.0007306860864393,
+          "zero_gold_probability_count": 0,
+          "brier": 0.6048881290615551,
+          "ece": 0.10712758283829193,
+          "mean_confidence": 0.39287241716170807,
+          "mean_valid_mass": 0.7851386098191142,
+          "reliability": [
+            {
+              "lower": 0.0,
+              "upper": 0.1,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            },
+            {
+              "lower": 0.1,
+              "upper": 0.2,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            },
+            {
+              "lower": 0.2,
+              "upper": 0.3,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            },
+            {
+              "lower": 0.3,
+              "upper": 0.4,
+              "count": 16,
+              "correct": 8,
+              "accuracy": 0.5,
+              "mean_confidence": 0.39287241716170807
+            },
+            {
+              "lower": 0.4,
+              "upper": 0.5,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            },
+            {
+              "lower": 0.5,
+              "upper": 0.6,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            },
+            {
+              "lower": 0.6,
+              "upper": 0.7,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            },
+            {
+              "lower": 0.7,
+              "upper": 0.8,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            },
+            {
+              "lower": 0.8,
+              "upper": 0.9,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            },
+            {
+              "lower": 0.9,
+              "upper": 1.0,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            }
+          ],
+          "confusion": {
+            "no": {
+              "no": 8
+            },
+            "yes": {
+              "no": 8
+            }
+          }
+        },
+        "roles_all": {
+          "correct": 12,
+          "total": 64,
+          "accuracy": 0.1875
+        },
+        "roles_known": {
+          "correct": 12,
+          "total": 64,
+          "accuracy": 0.1875
+        }
+      },
+      "relative_clause": {
+        "worlds": 16,
+        "base_worlds": 16,
+        "item_rows": 144,
+        "base_pairs": 8,
+        "entities": {
+          "tp": 12,
+          "fp": 4,
+          "fn": 36,
+          "precision": 0.75,
+          "recall": 0.25,
+          "micro_f1": 0.375
+        },
+        "structure": {
+          "correct": 0,
+          "total": 16,
+          "accuracy": 0.0
+        },
+        "pair_both": {
+          "correct": 0,
+          "total": 8,
+          "accuracy": 0.0
+        },
+        "answer": {
+          "correct": 8,
+          "total": 16,
+          "accuracy": 0.5,
+          "nll": 0.9968219057770068,
+          "zero_gold_probability_count": 0,
+          "brier": 0.6023274041883444,
+          "ece": 0.10629671712586167,
+          "mean_confidence": 0.39370328287413836,
+          "mean_valid_mass": 0.7953448798507452,
+          "reliability": [
+            {
+              "lower": 0.0,
+              "upper": 0.1,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            },
+            {
+              "lower": 0.1,
+              "upper": 0.2,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            },
+            {
+              "lower": 0.2,
+              "upper": 0.3,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            },
+            {
+              "lower": 0.3,
+              "upper": 0.4,
+              "count": 13,
+              "correct": 6,
+              "accuracy": 0.46153846153846156,
+              "mean_confidence": 0.3913056480189887
+            },
+            {
+              "lower": 0.4,
+              "upper": 0.5,
+              "count": 3,
+              "correct": 2,
+              "accuracy": 0.6666666666666666,
+              "mean_confidence": 0.4040930339131202
+            },
+            {
+              "lower": 0.5,
+              "upper": 0.6,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            },
+            {
+              "lower": 0.6,
+              "upper": 0.7,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            },
+            {
+              "lower": 0.7,
+              "upper": 0.8,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            },
+            {
+              "lower": 0.8,
+              "upper": 0.9,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            },
+            {
+              "lower": 0.9,
+              "upper": 1.0,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            }
+          ],
+          "confusion": {
+            "no": {
+              "no": 8
+            },
+            "yes": {
+              "no": 8
+            }
+          }
+        },
+        "roles_all": {
+          "correct": 20,
+          "total": 64,
+          "accuracy": 0.3125
+        },
+        "roles_known": {
+          "correct": 20,
+          "total": 64,
+          "accuracy": 0.3125
+        }
+      },
+      "same_bag": {
+        "worlds": 16,
+        "base_worlds": 16,
+        "item_rows": 144,
+        "base_pairs": 8,
+        "entities": {
+          "tp": 16,
+          "fp": 0,
+          "fn": 32,
+          "precision": 1.0,
+          "recall": 0.3333333333333333,
+          "micro_f1": 0.5
+        },
+        "structure": {
+          "correct": 0,
+          "total": 16,
+          "accuracy": 0.0
+        },
+        "pair_both": {
+          "correct": 0,
+          "total": 8,
+          "accuracy": 0.0
+        },
+        "answer": {
+          "correct": 8,
+          "total": 16,
+          "accuracy": 0.5,
+          "nll": 1.0002300724119813,
+          "zero_gold_probability_count": 0,
+          "brier": 0.6046589918628729,
+          "ece": 0.10307664530304923,
+          "mean_confidence": 0.3969233546969508,
+          "mean_valid_mass": 0.7814349448308349,
+          "reliability": [
+            {
+              "lower": 0.0,
+              "upper": 0.1,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            },
+            {
+              "lower": 0.1,
+              "upper": 0.2,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            },
+            {
+              "lower": 0.2,
+              "upper": 0.3,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            },
+            {
+              "lower": 0.3,
+              "upper": 0.4,
+              "count": 14,
+              "correct": 6,
+              "accuracy": 0.42857142857142855,
+              "mean_confidence": 0.3958991150839097
+            },
+            {
+              "lower": 0.4,
+              "upper": 0.5,
+              "count": 2,
+              "correct": 2,
+              "accuracy": 1.0,
+              "mean_confidence": 0.4040930319882382
+            },
+            {
+              "lower": 0.5,
+              "upper": 0.6,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            },
+            {
+              "lower": 0.6,
+              "upper": 0.7,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            },
+            {
+              "lower": 0.7,
+              "upper": 0.8,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            },
+            {
+              "lower": 0.8,
+              "upper": 0.9,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            },
+            {
+              "lower": 0.9,
+              "upper": 1.0,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            }
+          ],
+          "confusion": {
+            "no": {
+              "no": 8
+            },
+            "yes": {
+              "no": 8
+            }
+          }
+        },
+        "roles_all": {
+          "correct": 18,
+          "total": 64,
+          "accuracy": 0.28125
+        },
+        "roles_known": {
+          "correct": 18,
+          "total": 64,
+          "accuracy": 0.28125
+        }
+      },
+      "swap": {
+        "worlds": 16,
+        "base_worlds": 16,
+        "item_rows": 144,
+        "base_pairs": 8,
+        "entities": {
+          "tp": 8,
+          "fp": 8,
+          "fn": 24,
+          "precision": 0.5,
+          "recall": 0.25,
+          "micro_f1": 0.3333333333333333
+        },
+        "structure": {
+          "correct": 0,
+          "total": 16,
+          "accuracy": 0.0
+        },
+        "pair_both": {
+          "correct": 0,
+          "total": 8,
+          "accuracy": 0.0
+        },
+        "answer": {
+          "correct": 8,
+          "total": 16,
+          "accuracy": 0.5,
+          "nll": 0.9990189661611658,
+          "zero_gold_probability_count": 0,
+          "brier": 0.6041290926011467,
+          "ece": 0.101796376697699,
+          "mean_confidence": 0.398203623302301,
+          "mean_valid_mass": 0.7881524721160531,
+          "reliability": [
+            {
+              "lower": 0.0,
+              "upper": 0.1,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            },
+            {
+              "lower": 0.1,
+              "upper": 0.2,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            },
+            {
+              "lower": 0.2,
+              "upper": 0.3,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            },
+            {
+              "lower": 0.3,
+              "upper": 0.4,
+              "count": 10,
+              "correct": 5,
+              "accuracy": 0.5,
+              "mean_confidence": 0.39491990098343205
+            },
+            {
+              "lower": 0.4,
+              "upper": 0.5,
+              "count": 6,
+              "correct": 3,
+              "accuracy": 0.5,
+              "mean_confidence": 0.4036764938337492
+            },
+            {
+              "lower": 0.5,
+              "upper": 0.6,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            },
+            {
+              "lower": 0.6,
+              "upper": 0.7,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            },
+            {
+              "lower": 0.7,
+              "upper": 0.8,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            },
+            {
+              "lower": 0.8,
+              "upper": 0.9,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            },
+            {
+              "lower": 0.9,
+              "upper": 1.0,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            }
+          ],
+          "confusion": {
+            "no": {
+              "no": 8
+            },
+            "yes": {
+              "no": 8
+            }
+          }
+        },
+        "roles_all": {
+          "correct": 16,
+          "total": 64,
+          "accuracy": 0.25
+        },
+        "roles_known": {
+          "correct": 16,
+          "total": 64,
+          "accuracy": 0.25
+        }
+      },
+      "underdetermined": {
+        "worlds": 16,
+        "base_worlds": 16,
+        "item_rows": 144,
+        "base_pairs": 8,
+        "entities": {
+          "tp": 8,
+          "fp": 8,
+          "fn": 24,
+          "precision": 0.5,
+          "recall": 0.25,
+          "micro_f1": 0.3333333333333333
+        },
+        "structure": {
+          "correct": 0,
+          "total": 16,
+          "accuracy": 0.0
+        },
+        "pair_both": {
+          "correct": 0,
+          "total": 8,
+          "accuracy": 0.0
+        },
+        "answer": {
+          "correct": 4,
+          "total": 16,
+          "accuracy": 0.25,
+          "nll": 1.1581288732783581,
+          "zero_gold_probability_count": 0,
+          "brier": 0.7037152624861531,
+          "ece": 0.1333641630155235,
+          "mean_confidence": 0.3833641630155235,
+          "mean_valid_mass": 0.8188853180035949,
+          "reliability": [
+            {
+              "lower": 0.0,
+              "upper": 0.1,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            },
+            {
+              "lower": 0.1,
+              "upper": 0.2,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            },
+            {
+              "lower": 0.2,
+              "upper": 0.3,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            },
+            {
+              "lower": 0.3,
+              "upper": 0.4,
+              "count": 16,
+              "correct": 4,
+              "accuracy": 0.25,
+              "mean_confidence": 0.3833641630155235
+            },
+            {
+              "lower": 0.4,
+              "upper": 0.5,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            },
+            {
+              "lower": 0.5,
+              "upper": 0.6,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            },
+            {
+              "lower": 0.6,
+              "upper": 0.7,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            },
+            {
+              "lower": 0.7,
+              "upper": 0.8,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            },
+            {
+              "lower": 0.8,
+              "upper": 0.9,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            },
+            {
+              "lower": 0.9,
+              "upper": 1.0,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            }
+          ],
+          "confusion": {
+            "no": {
+              "no": 4
+            },
+            "unknown": {
+              "no": 8
+            },
+            "yes": {
+              "no": 4
+            }
+          }
+        },
+        "roles_all": {
+          "correct": 8,
+          "total": 32,
+          "accuracy": 0.25
+        },
+        "roles_known": {
+          "correct": 8,
+          "total": 32,
+          "accuracy": 0.25
+        }
+      },
+      "word_shift": {
+        "worlds": 16,
+        "base_worlds": 16,
+        "item_rows": 144,
+        "base_pairs": 8,
+        "entities": {
+          "tp": 8,
+          "fp": 8,
+          "fn": 24,
+          "precision": 0.5,
+          "recall": 0.25,
+          "micro_f1": 0.3333333333333333
+        },
+        "structure": {
+          "correct": 0,
+          "total": 16,
+          "accuracy": 0.0
+        },
+        "pair_both": {
+          "correct": 0,
+          "total": 8,
+          "accuracy": 0.0
+        },
+        "answer": {
+          "correct": 8,
+          "total": 16,
+          "accuracy": 0.5,
+          "nll": 1.003072250707114,
+          "zero_gold_probability_count": 0,
+          "brier": 0.6064972799187172,
+          "ece": 0.11181547979469464,
+          "mean_confidence": 0.38818452020530536,
+          "mean_valid_mass": 0.8296467224135995,
+          "reliability": [
+            {
+              "lower": 0.0,
+              "upper": 0.1,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            },
+            {
+              "lower": 0.1,
+              "upper": 0.2,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            },
+            {
+              "lower": 0.2,
+              "upper": 0.3,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            },
+            {
+              "lower": 0.3,
+              "upper": 0.4,
+              "count": 16,
+              "correct": 8,
+              "accuracy": 0.5,
+              "mean_confidence": 0.38818452020530536
+            },
+            {
+              "lower": 0.4,
+              "upper": 0.5,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            },
+            {
+              "lower": 0.5,
+              "upper": 0.6,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            },
+            {
+              "lower": 0.6,
+              "upper": 0.7,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            },
+            {
+              "lower": 0.7,
+              "upper": 0.8,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            },
+            {
+              "lower": 0.8,
+              "upper": 0.9,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            },
+            {
+              "lower": 0.9,
+              "upper": 1.0,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            }
+          ],
+          "confusion": {
+            "no": {
+              "no": 8
+            },
+            "yes": {
+              "no": 8
+            }
+          }
+        },
+        "roles_all": {
+          "correct": 16,
+          "total": 64,
+          "accuracy": 0.25
+        },
+        "roles_known": {
+          "correct": 16,
+          "total": 64,
+          "accuracy": 0.25
+        }
+      }
+    },
+    "new_name_new_syntax": {
+      "active_passive": {
+        "worlds": 16,
+        "base_worlds": 16,
+        "item_rows": 144,
+        "base_pairs": 8,
+        "entities": {
+          "tp": 8,
+          "fp": 8,
+          "fn": 24,
+          "precision": 0.5,
+          "recall": 0.25,
+          "micro_f1": 0.3333333333333333
+        },
+        "structure": {
+          "correct": 0,
+          "total": 16,
+          "accuracy": 0.0
+        },
+        "pair_both": {
+          "correct": 0,
+          "total": 8,
+          "accuracy": 0.0
+        },
+        "answer": {
+          "correct": 8,
+          "total": 16,
+          "accuracy": 0.5,
+          "nll": 1.0026211024090734,
+          "zero_gold_probability_count": 0,
+          "brier": 0.6067587838206555,
+          "ece": 0.10691418258157386,
+          "mean_confidence": 0.3960114856466698,
+          "mean_valid_mass": 0.7755307918414474,
+          "reliability": [
+            {
+              "lower": 0.0,
+              "upper": 0.1,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            },
+            {
+              "lower": 0.1,
+              "upper": 0.2,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            },
+            {
+              "lower": 0.2,
+              "upper": 0.3,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            },
+            {
+              "lower": 0.3,
+              "upper": 0.4,
+              "count": 11,
+              "correct": 6,
+              "accuracy": 0.5454545454545454,
+              "mean_confidence": 0.3920707658655243
+            },
+            {
+              "lower": 0.4,
+              "upper": 0.5,
+              "count": 5,
+              "correct": 2,
+              "accuracy": 0.4,
+              "mean_confidence": 0.4046810691651899
+            },
+            {
+              "lower": 0.5,
+              "upper": 0.6,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            },
+            {
+              "lower": 0.6,
+              "upper": 0.7,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            },
+            {
+              "lower": 0.7,
+              "upper": 0.8,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            },
+            {
+              "lower": 0.8,
+              "upper": 0.9,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            },
+            {
+              "lower": 0.9,
+              "upper": 1.0,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            }
+          ],
+          "confusion": {
+            "no": {
+              "no": 8
+            },
+            "yes": {
+              "no": 8
+            }
+          }
+        },
+        "roles_all": {
+          "correct": 16,
+          "total": 64,
+          "accuracy": 0.25
+        },
+        "roles_known": {
+          "correct": 16,
+          "total": 64,
+          "accuracy": 0.25
+        }
+      },
+      "multi_event": {
+        "worlds": 16,
+        "base_worlds": 16,
+        "item_rows": 144,
+        "base_pairs": 8,
+        "entities": {
+          "tp": 14,
+          "fp": 2,
+          "fn": 34,
+          "precision": 0.875,
+          "recall": 0.2916666666666667,
+          "micro_f1": 0.4375
+        },
+        "structure": {
+          "correct": 0,
+          "total": 16,
+          "accuracy": 0.0
+        },
+        "pair_both": {
+          "correct": 0,
+          "total": 8,
+          "accuracy": 0.0
+        },
+        "answer": {
+          "correct": 4,
+          "total": 16,
+          "accuracy": 0.25,
+          "nll": 1.1595891807772571,
+          "zero_gold_probability_count": 0,
+          "brier": 0.7047070561688985,
+          "ece": 0.13884993743309776,
+          "mean_confidence": 0.38884993743309776,
+          "mean_valid_mass": 0.7836706042289734,
+          "reliability": [
+            {
+              "lower": 0.0,
+              "upper": 0.1,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            },
+            {
+              "lower": 0.1,
+              "upper": 0.2,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            },
+            {
+              "lower": 0.2,
+              "upper": 0.3,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            },
+            {
+              "lower": 0.3,
+              "upper": 0.4,
+              "count": 16,
+              "correct": 4,
+              "accuracy": 0.25,
+              "mean_confidence": 0.38884993743309776
+            },
+            {
+              "lower": 0.4,
+              "upper": 0.5,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            },
+            {
+              "lower": 0.5,
+              "upper": 0.6,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            },
+            {
+              "lower": 0.6,
+              "upper": 0.7,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            },
+            {
+              "lower": 0.7,
+              "upper": 0.8,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            },
+            {
+              "lower": 0.8,
+              "upper": 0.9,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            },
+            {
+              "lower": 0.9,
+              "upper": 1.0,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            }
+          ],
+          "confusion": {
+            "no": {
+              "no": 4
+            },
+            "unknown": {
+              "no": 8
+            },
+            "yes": {
+              "no": 4
+            }
+          }
+        },
+        "roles_all": {
+          "correct": 18,
+          "total": 64,
+          "accuracy": 0.28125
+        },
+        "roles_known": {
+          "correct": 18,
+          "total": 64,
+          "accuracy": 0.28125
+        }
+      },
+      "negation": {
+        "worlds": 16,
+        "base_worlds": 16,
+        "item_rows": 144,
+        "base_pairs": 8,
+        "entities": {
+          "tp": 12,
+          "fp": 4,
+          "fn": 36,
+          "precision": 0.75,
+          "recall": 0.25,
+          "micro_f1": 0.375
+        },
+        "structure": {
+          "correct": 0,
+          "total": 16,
+          "accuracy": 0.0
+        },
+        "pair_both": {
+          "correct": 0,
+          "total": 8,
+          "accuracy": 0.0
+        },
+        "answer": {
+          "correct": 8,
+          "total": 16,
+          "accuracy": 0.5,
+          "nll": 1.0013656615765139,
+          "zero_gold_probability_count": 0,
+          "brier": 0.6056199824946527,
+          "ece": 0.16086229645218916,
+          "mean_confidence": 0.3896493335085428,
+          "mean_valid_mass": 0.7674585394561291,
+          "reliability": [
+            {
+              "lower": 0.0,
+              "upper": 0.1,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            },
+            {
+              "lower": 0.1,
+              "upper": 0.2,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            },
+            {
+              "lower": 0.2,
+              "upper": 0.3,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            },
+            {
+              "lower": 0.3,
+              "upper": 0.4,
+              "count": 15,
+              "correct": 8,
+              "accuracy": 0.5333333333333333,
+              "mean_confidence": 0.3886864197633886
+            },
+            {
+              "lower": 0.4,
+              "upper": 0.5,
+              "count": 1,
+              "correct": 0,
+              "accuracy": 0.0,
+              "mean_confidence": 0.4040930396858556
+            },
+            {
+              "lower": 0.5,
+              "upper": 0.6,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            },
+            {
+              "lower": 0.6,
+              "upper": 0.7,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            },
+            {
+              "lower": 0.7,
+              "upper": 0.8,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            },
+            {
+              "lower": 0.8,
+              "upper": 0.9,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            },
+            {
+              "lower": 0.9,
+              "upper": 1.0,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            }
+          ],
+          "confusion": {
+            "no": {
+              "no": 8
+            },
+            "yes": {
+              "no": 8
+            }
+          }
+        },
+        "roles_all": {
+          "correct": 18,
+          "total": 64,
+          "accuracy": 0.28125
+        },
+        "roles_known": {
+          "correct": 18,
+          "total": 64,
+          "accuracy": 0.28125
+        }
+      },
+      "nested_clause": {
+        "worlds": 16,
+        "base_worlds": 16,
+        "item_rows": 144,
+        "base_pairs": 8,
+        "entities": {
+          "tp": 10,
+          "fp": 6,
+          "fn": 38,
+          "precision": 0.625,
+          "recall": 0.20833333333333334,
+          "micro_f1": 0.3125
+        },
+        "structure": {
+          "correct": 0,
+          "total": 16,
+          "accuracy": 0.0
+        },
+        "pair_both": {
+          "correct": 0,
+          "total": 8,
+          "accuracy": 0.0
+        },
+        "answer": {
+          "correct": 8,
+          "total": 16,
+          "accuracy": 0.5,
+          "nll": 0.9970544719082789,
+          "zero_gold_probability_count": 0,
+          "brier": 0.6028498091331052,
+          "ece": 0.11101935020573644,
+          "mean_confidence": 0.38898064979426356,
+          "mean_valid_mass": 0.7941864840686321,
+          "reliability": [
+            {
+              "lower": 0.0,
+              "upper": 0.1,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            },
+            {
+              "lower": 0.1,
+              "upper": 0.2,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            },
+            {
+              "lower": 0.2,
+              "upper": 0.3,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            },
+            {
+              "lower": 0.3,
+              "upper": 0.4,
+              "count": 16,
+              "correct": 8,
+              "accuracy": 0.5,
+              "mean_confidence": 0.38898064979426356
+            },
+            {
+              "lower": 0.4,
+              "upper": 0.5,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            },
+            {
+              "lower": 0.5,
+              "upper": 0.6,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            },
+            {
+              "lower": 0.6,
+              "upper": 0.7,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            },
+            {
+              "lower": 0.7,
+              "upper": 0.8,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            },
+            {
+              "lower": 0.8,
+              "upper": 0.9,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            },
+            {
+              "lower": 0.9,
+              "upper": 1.0,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            }
+          ],
+          "confusion": {
+            "no": {
+              "no": 8
+            },
+            "yes": {
+              "no": 8
+            }
+          }
+        },
+        "roles_all": {
+          "correct": 12,
+          "total": 64,
+          "accuracy": 0.1875
+        },
+        "roles_known": {
+          "correct": 12,
+          "total": 64,
+          "accuracy": 0.1875
+        }
+      },
+      "object_focus": {
+        "worlds": 16,
+        "base_worlds": 16,
+        "item_rows": 144,
+        "base_pairs": 8,
+        "entities": {
+          "tp": 6,
+          "fp": 10,
+          "fn": 26,
+          "precision": 0.375,
+          "recall": 0.1875,
+          "micro_f1": 0.25
+        },
+        "structure": {
+          "correct": 0,
+          "total": 16,
+          "accuracy": 0.0
+        },
+        "pair_both": {
+          "correct": 0,
+          "total": 8,
+          "accuracy": 0.0
+        },
+        "answer": {
+          "correct": 8,
+          "total": 16,
+          "accuracy": 0.5,
+          "nll": 0.9985628806380672,
+          "zero_gold_probability_count": 0,
+          "brier": 0.6035984389786907,
+          "ece": 0.11010977741926875,
+          "mean_confidence": 0.38989022258073125,
+          "mean_valid_mass": 0.7792057311162353,
+          "reliability": [
+            {
+              "lower": 0.0,
+              "upper": 0.1,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            },
+            {
+              "lower": 0.1,
+              "upper": 0.2,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            },
+            {
+              "lower": 0.2,
+              "upper": 0.3,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            },
+            {
+              "lower": 0.3,
+              "upper": 0.4,
+              "count": 16,
+              "correct": 8,
+              "accuracy": 0.5,
+              "mean_confidence": 0.38989022258073125
+            },
+            {
+              "lower": 0.4,
+              "upper": 0.5,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            },
+            {
+              "lower": 0.5,
+              "upper": 0.6,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            },
+            {
+              "lower": 0.6,
+              "upper": 0.7,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            },
+            {
+              "lower": 0.7,
+              "upper": 0.8,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            },
+            {
+              "lower": 0.8,
+              "upper": 0.9,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            },
+            {
+              "lower": 0.9,
+              "upper": 1.0,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            }
+          ],
+          "confusion": {
+            "no": {
+              "no": 8
+            },
+            "yes": {
+              "no": 8
+            }
+          }
+        },
+        "roles_all": {
+          "correct": 12,
+          "total": 64,
+          "accuracy": 0.1875
+        },
+        "roles_known": {
+          "correct": 12,
+          "total": 64,
+          "accuracy": 0.1875
+        }
+      },
+      "relative_clause": {
+        "worlds": 16,
+        "base_worlds": 16,
+        "item_rows": 144,
+        "base_pairs": 8,
+        "entities": {
+          "tp": 12,
+          "fp": 4,
+          "fn": 36,
+          "precision": 0.75,
+          "recall": 0.25,
+          "micro_f1": 0.375
+        },
+        "structure": {
+          "correct": 0,
+          "total": 16,
+          "accuracy": 0.0
+        },
+        "pair_both": {
+          "correct": 0,
+          "total": 8,
+          "accuracy": 0.0
+        },
+        "answer": {
+          "correct": 8,
+          "total": 16,
+          "accuracy": 0.5,
+          "nll": 0.9939806797124909,
+          "zero_gold_probability_count": 0,
+          "brier": 0.600812880808394,
+          "ece": 0.10677225668449897,
+          "mean_confidence": 0.39322774331550103,
+          "mean_valid_mass": 0.7791691683232784,
+          "reliability": [
+            {
+              "lower": 0.0,
+              "upper": 0.1,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            },
+            {
+              "lower": 0.1,
+              "upper": 0.2,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            },
+            {
+              "lower": 0.2,
+              "upper": 0.3,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            },
+            {
+              "lower": 0.3,
+              "upper": 0.4,
+              "count": 16,
+              "correct": 8,
+              "accuracy": 0.5,
+              "mean_confidence": 0.39322774331550103
+            },
+            {
+              "lower": 0.4,
+              "upper": 0.5,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            },
+            {
+              "lower": 0.5,
+              "upper": 0.6,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            },
+            {
+              "lower": 0.6,
+              "upper": 0.7,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            },
+            {
+              "lower": 0.7,
+              "upper": 0.8,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            },
+            {
+              "lower": 0.8,
+              "upper": 0.9,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            },
+            {
+              "lower": 0.9,
+              "upper": 1.0,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            }
+          ],
+          "confusion": {
+            "no": {
+              "no": 8
+            },
+            "yes": {
+              "no": 8
+            }
+          }
+        },
+        "roles_all": {
+          "correct": 20,
+          "total": 64,
+          "accuracy": 0.3125
+        },
+        "roles_known": {
+          "correct": 20,
+          "total": 64,
+          "accuracy": 0.3125
+        }
+      },
+      "same_bag": {
+        "worlds": 16,
+        "base_worlds": 16,
+        "item_rows": 144,
+        "base_pairs": 8,
+        "entities": {
+          "tp": 16,
+          "fp": 0,
+          "fn": 32,
+          "precision": 1.0,
+          "recall": 0.3333333333333333,
+          "micro_f1": 0.5
+        },
+        "structure": {
+          "correct": 0,
+          "total": 16,
+          "accuracy": 0.0
+        },
+        "pair_both": {
+          "correct": 0,
+          "total": 8,
+          "accuracy": 0.0
+        },
+        "answer": {
+          "correct": 8,
+          "total": 16,
+          "accuracy": 0.5,
+          "nll": 1.0016793307579326,
+          "zero_gold_probability_count": 0,
+          "brier": 0.6059178678724478,
+          "ece": 0.1050769985557369,
+          "mean_confidence": 0.39492300144426307,
+          "mean_valid_mass": 0.7780519593507051,
+          "reliability": [
+            {
+              "lower": 0.0,
+              "upper": 0.1,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            },
+            {
+              "lower": 0.1,
+              "upper": 0.2,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            },
+            {
+              "lower": 0.2,
+              "upper": 0.3,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            },
+            {
+              "lower": 0.3,
+              "upper": 0.4,
+              "count": 10,
+              "correct": 5,
+              "accuracy": 0.5,
+              "mean_confidence": 0.3892039928446458
+            },
+            {
+              "lower": 0.4,
+              "upper": 0.5,
+              "count": 6,
+              "correct": 3,
+              "accuracy": 0.5,
+              "mean_confidence": 0.40445468244362526
+            },
+            {
+              "lower": 0.5,
+              "upper": 0.6,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            },
+            {
+              "lower": 0.6,
+              "upper": 0.7,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            },
+            {
+              "lower": 0.7,
+              "upper": 0.8,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            },
+            {
+              "lower": 0.8,
+              "upper": 0.9,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            },
+            {
+              "lower": 0.9,
+              "upper": 1.0,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            }
+          ],
+          "confusion": {
+            "no": {
+              "no": 8
+            },
+            "yes": {
+              "no": 8
+            }
+          }
+        },
+        "roles_all": {
+          "correct": 18,
+          "total": 64,
+          "accuracy": 0.28125
+        },
+        "roles_known": {
+          "correct": 18,
+          "total": 64,
+          "accuracy": 0.28125
+        }
+      },
+      "swap": {
+        "worlds": 16,
+        "base_worlds": 16,
+        "item_rows": 144,
+        "base_pairs": 8,
+        "entities": {
+          "tp": 8,
+          "fp": 8,
+          "fn": 24,
+          "precision": 0.5,
+          "recall": 0.25,
+          "micro_f1": 0.3333333333333333
+        },
+        "structure": {
+          "correct": 0,
+          "total": 16,
+          "accuracy": 0.0
+        },
+        "pair_both": {
+          "correct": 0,
+          "total": 8,
+          "accuracy": 0.0
+        },
+        "answer": {
+          "correct": 8,
+          "total": 16,
+          "accuracy": 0.5,
+          "nll": 1.0018279663050424,
+          "zero_gold_probability_count": 0,
+          "brier": 0.605670837510644,
+          "ece": 0.1584235861685257,
+          "mean_confidence": 0.3916731442567418,
+          "mean_valid_mass": 0.7873144522309303,
+          "reliability": [
+            {
+              "lower": 0.0,
+              "upper": 0.1,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            },
+            {
+              "lower": 0.1,
+              "upper": 0.2,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            },
+            {
+              "lower": 0.2,
+              "upper": 0.3,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            },
+            {
+              "lower": 0.3,
+              "upper": 0.4,
+              "count": 15,
+              "correct": 8,
+              "accuracy": 0.5333333333333333,
+              "mean_confidence": 0.3910664309803819
+            },
+            {
+              "lower": 0.4,
+              "upper": 0.5,
+              "count": 1,
+              "correct": 0,
+              "accuracy": 0.0,
+              "mean_confidence": 0.4007738434021396
+            },
+            {
+              "lower": 0.5,
+              "upper": 0.6,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            },
+            {
+              "lower": 0.6,
+              "upper": 0.7,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            },
+            {
+              "lower": 0.7,
+              "upper": 0.8,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            },
+            {
+              "lower": 0.8,
+              "upper": 0.9,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            },
+            {
+              "lower": 0.9,
+              "upper": 1.0,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            }
+          ],
+          "confusion": {
+            "no": {
+              "no": 8
+            },
+            "yes": {
+              "no": 8
+            }
+          }
+        },
+        "roles_all": {
+          "correct": 16,
+          "total": 64,
+          "accuracy": 0.25
+        },
+        "roles_known": {
+          "correct": 16,
+          "total": 64,
+          "accuracy": 0.25
+        }
+      },
+      "underdetermined": {
+        "worlds": 16,
+        "base_worlds": 16,
+        "item_rows": 144,
+        "base_pairs": 8,
+        "entities": {
+          "tp": 8,
+          "fp": 8,
+          "fn": 24,
+          "precision": 0.5,
+          "recall": 0.25,
+          "micro_f1": 0.3333333333333333
+        },
+        "structure": {
+          "correct": 0,
+          "total": 16,
+          "accuracy": 0.0
+        },
+        "pair_both": {
+          "correct": 0,
+          "total": 8,
+          "accuracy": 0.0
+        },
+        "answer": {
+          "correct": 4,
+          "total": 16,
+          "accuracy": 0.25,
+          "nll": 1.1622634582178568,
+          "zero_gold_probability_count": 0,
+          "brier": 0.7068249648344168,
+          "ece": 0.13927738381225518,
+          "mean_confidence": 0.3892773838122552,
+          "mean_valid_mass": 0.8007287727668881,
+          "reliability": [
+            {
+              "lower": 0.0,
+              "upper": 0.1,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            },
+            {
+              "lower": 0.1,
+              "upper": 0.2,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            },
+            {
+              "lower": 0.2,
+              "upper": 0.3,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            },
+            {
+              "lower": 0.3,
+              "upper": 0.4,
+              "count": 16,
+              "correct": 4,
+              "accuracy": 0.25,
+              "mean_confidence": 0.3892773838122552
+            },
+            {
+              "lower": 0.4,
+              "upper": 0.5,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            },
+            {
+              "lower": 0.5,
+              "upper": 0.6,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            },
+            {
+              "lower": 0.6,
+              "upper": 0.7,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            },
+            {
+              "lower": 0.7,
+              "upper": 0.8,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            },
+            {
+              "lower": 0.8,
+              "upper": 0.9,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            },
+            {
+              "lower": 0.9,
+              "upper": 1.0,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            }
+          ],
+          "confusion": {
+            "no": {
+              "no": 4
+            },
+            "unknown": {
+              "no": 8
+            },
+            "yes": {
+              "no": 4
+            }
+          }
+        },
+        "roles_all": {
+          "correct": 8,
+          "total": 32,
+          "accuracy": 0.25
+        },
+        "roles_known": {
+          "correct": 8,
+          "total": 32,
+          "accuracy": 0.25
+        }
+      },
+      "word_shift": {
+        "worlds": 16,
+        "base_worlds": 16,
+        "item_rows": 144,
+        "base_pairs": 8,
+        "entities": {
+          "tp": 8,
+          "fp": 8,
+          "fn": 24,
+          "precision": 0.5,
+          "recall": 0.25,
+          "micro_f1": 0.3333333333333333
+        },
+        "structure": {
+          "correct": 0,
+          "total": 16,
+          "accuracy": 0.0
+        },
+        "pair_both": {
+          "correct": 0,
+          "total": 8,
+          "accuracy": 0.0
+        },
+        "answer": {
+          "correct": 8,
+          "total": 16,
+          "accuracy": 0.5,
+          "nll": 1.0020251559131643,
+          "zero_gold_probability_count": 0,
+          "brier": 0.6058805187215517,
+          "ece": 0.10685574431896304,
+          "mean_confidence": 0.393144255681037,
+          "mean_valid_mass": 0.8188213249668479,
+          "reliability": [
+            {
+              "lower": 0.0,
+              "upper": 0.1,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            },
+            {
+              "lower": 0.1,
+              "upper": 0.2,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            },
+            {
+              "lower": 0.2,
+              "upper": 0.3,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            },
+            {
+              "lower": 0.3,
+              "upper": 0.4,
+              "count": 14,
+              "correct": 7,
+              "accuracy": 0.5,
+              "mean_confidence": 0.39205431534603064
+            },
+            {
+              "lower": 0.4,
+              "upper": 0.5,
+              "count": 2,
+              "correct": 1,
+              "accuracy": 0.5,
+              "mean_confidence": 0.40077383802608124
+            },
+            {
+              "lower": 0.5,
+              "upper": 0.6,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            },
+            {
+              "lower": 0.6,
+              "upper": 0.7,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            },
+            {
+              "lower": 0.7,
+              "upper": 0.8,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            },
+            {
+              "lower": 0.8,
+              "upper": 0.9,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            },
+            {
+              "lower": 0.9,
+              "upper": 1.0,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            }
+          ],
+          "confusion": {
+            "no": {
+              "no": 8
+            },
+            "yes": {
+              "no": 8
+            }
+          }
+        },
+        "roles_all": {
+          "correct": 16,
+          "total": 64,
+          "accuracy": 0.25
+        },
+        "roles_known": {
+          "correct": 16,
+          "total": 64,
+          "accuracy": 0.25
+        }
+      }
+    }
+  }
+}

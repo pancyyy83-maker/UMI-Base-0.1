@@ -1,0 +1,199 @@
+{
+  "scope": "Post-hoc CPU inspection of already scored familiar-name active cases; no model updates. Forced mention uses gold annotation.",
+  "event_decision_sha256": "395e81ae7adc2e1fef9ea03093b535b14a0bc88f2029f0cdd59bf7b37ac0a7f0",
+  "source_sha256": "9f00d60ba1149a6c090a0c0c5a9a118bce16e77acee8a0e59373e279dd708bc3",
+  "oracle_cost": "One gold source-token position per question. For a role, this is the correct name in the story. For lookup, it is the name explicitly asked about.",
+  "exact_name_comparator": "A separate counterfactual uses learned attention and aggregates mass only at exact occurrences of each candidate token. This is an added handwritten identity rule.",
+  "device": "cpu",
+  "new_optimizer_updates": 0,
+  "new_transfer_queries": 0,
+  "by_seed": {
+    "17": {
+      "native": {
+        "actor": {
+          "correct": 200,
+          "total": 200
+        },
+        "patient": {
+          "correct": 200,
+          "total": 200
+        },
+        "lookup": {
+          "correct": 200,
+          "total": 200
+        },
+        "pair_correct": 100,
+        "pairs": 100
+      },
+      "forced_mention": {
+        "actor": {
+          "correct": 200,
+          "total": 200
+        },
+        "patient": {
+          "correct": 200,
+          "total": 200
+        },
+        "lookup": {
+          "correct": 200,
+          "total": 200
+        },
+        "pair_correct": 100,
+        "pairs": 100
+      },
+      "attention_and_exact_name": {
+        "actor": {
+          "correct": 200,
+          "total": 200
+        },
+        "patient": {
+          "correct": 200,
+          "total": 200
+        },
+        "lookup": {
+          "correct": 200,
+          "total": 200
+        },
+        "pair_correct": 100,
+        "pairs": 100
+      },
+      "attention": {
+        "role_fields": 400,
+        "correct_story_mention_has_higher_attention_than_other": 400,
+        "correct_story_mention_is_body_attention_argmax": 400,
+        "mean_attention_on_correct_story_name": 0.7829237855270179
+      },
+      "max_original_probability_error": 2.6585397217004925e-09,
+      "original_argmax_differences": 0,
+      "replayed_questions": 600,
+      "weights_sha256": "fa9b0a18194519380969a8f03750e02ba6fd54fa9d5146b442876abf52e7747f",
+      "detail_sha256": "8a7abf39a3cc62a5d472369a31b650db0f466be840a01ba3922404b8808f5c6b",
+      "blind_sha256": "e730e04e231ecbb2b012fbcd0da4243e7127c1f28a3a4ddd46e32d6424d1be96"
+    },
+    "41": {
+      "native": {
+        "actor": {
+          "correct": 103,
+          "total": 200
+        },
+        "patient": {
+          "correct": 104,
+          "total": 200
+        },
+        "lookup": {
+          "correct": 200,
+          "total": 200
+        },
+        "pair_correct": 0,
+        "pairs": 100
+      },
+      "forced_mention": {
+        "actor": {
+          "correct": 196,
+          "total": 200
+        },
+        "patient": {
+          "correct": 196,
+          "total": 200
+        },
+        "lookup": {
+          "correct": 198,
+          "total": 200
+        },
+        "pair_correct": 96,
+        "pairs": 100
+      },
+      "attention_and_exact_name": {
+        "actor": {
+          "correct": 140,
+          "total": 200
+        },
+        "patient": {
+          "correct": 60,
+          "total": 200
+        },
+        "lookup": {
+          "correct": 194,
+          "total": 200
+        },
+        "pair_correct": 0,
+        "pairs": 100
+      },
+      "attention": {
+        "role_fields": 400,
+        "correct_story_mention_has_higher_attention_than_other": 200,
+        "correct_story_mention_is_body_attention_argmax": 38,
+        "mean_attention_on_correct_story_name": 0.060939354063545226
+      },
+      "max_original_probability_error": 4.723919791560505e-06,
+      "original_argmax_differences": 0,
+      "replayed_questions": 600,
+      "weights_sha256": "d52d195b47b84aa526d27b6a0b69b7a127bdfeca378ecc733497d5dd765008db",
+      "detail_sha256": "7fd9f9c1e10456180d8a52a23cee0b807b62ef845735119c5eb69dd9e5f64117",
+      "blind_sha256": "6fed47ed66ac1b2bcdfe77282614f932eeac2d25190c67e657698660301f3825"
+    },
+    "73": {
+      "native": {
+        "actor": {
+          "correct": 200,
+          "total": 200
+        },
+        "patient": {
+          "correct": 200,
+          "total": 200
+        },
+        "lookup": {
+          "correct": 200,
+          "total": 200
+        },
+        "pair_correct": 100,
+        "pairs": 100
+      },
+      "forced_mention": {
+        "actor": {
+          "correct": 200,
+          "total": 200
+        },
+        "patient": {
+          "correct": 200,
+          "total": 200
+        },
+        "lookup": {
+          "correct": 200,
+          "total": 200
+        },
+        "pair_correct": 100,
+        "pairs": 100
+      },
+      "attention_and_exact_name": {
+        "actor": {
+          "correct": 200,
+          "total": 200
+        },
+        "patient": {
+          "correct": 200,
+          "total": 200
+        },
+        "lookup": {
+          "correct": 200,
+          "total": 200
+        },
+        "pair_correct": 100,
+        "pairs": 100
+      },
+      "attention": {
+        "role_fields": 400,
+        "correct_story_mention_has_higher_attention_than_other": 400,
+        "correct_story_mention_is_body_attention_argmax": 400,
+        "mean_attention_on_correct_story_name": 0.9998886917735896
+      },
+      "max_original_probability_error": 7.569500581894317e-13,
+      "original_argmax_differences": 0,
+      "replayed_questions": 600,
+      "weights_sha256": "cbb31a10947d1c75f208abbd45ce652dc44282f7d16806157cbf51ded271b183",
+      "detail_sha256": "6972bf1beffae4fe8a3119d0eb73a104944c6dda0a38726137608eec089f7c1b",
+      "blind_sha256": "014f10c44c033b959623d465a2aeaeb1f1b7d2ce084bca9dbf0a9566b6bc6795"
+    }
+  },
+  "elapsed_s": 1.2701313000288792
+}

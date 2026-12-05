@@ -1,0 +1,49 @@
+{
+  "protocol": "round2-binding-fp32-v1",
+  "checkpoint": "gpt-full-w1-s41.pt",
+  "public_inputs": "gate_inputs.jsonl",
+  "weights_sha256": "2b8317ac079b0842b37bfbb4409bc8b544ca59f6e435099ca56e9b90fac79538",
+  "public_sha256": "4918f51e5dc838642717f9889271850d07a67f3abfb65f08c5fd277c56e68d44",
+  "tokenizer_sha256": "f510b0215d67b078c08e5c55aa95e059e6987d37aa17a2a82acede57db62cbf0",
+  "evaluator_sha256": "1e96c6df5ec62bdae8d7459d011b57a048e5cc729227648c1563f0b0bd0be35d",
+  "blind_sha256": "6f481b3faf2e1c58bb4076174c469dc2cca1217a1c857bf9e4b7812fcfb1cf4e",
+  "inference": {
+    "items": 600,
+    "batch_size": 32,
+    "sort": "token length ascending, then ID",
+    "right_padding_id": 0,
+    "prefix_eos_id": 1,
+    "choice_token_ids": {
+      "0": 17,
+      "1": 18,
+      "2": 19,
+      "3": 20
+    },
+    "read_position": "final prompt token ending in '='",
+    "digit_suffix_boundary_checked": true,
+    "min_prompt_tokens": 34,
+    "max_prompt_tokens": 38,
+    "context": 128,
+    "device": "cuda",
+    "torch_version": "2.9.1+cu128",
+    "cuda_device": "NVIDIA GeForce RTX 5060 Laptop GPU",
+    "model_dtype": "float32",
+    "probability_dtype": "float64",
+    "matmul_precision": "highest",
+    "tf32_matmul": false,
+    "tf32_cudnn": false,
+    "autocast": false,
+    "timing": {
+      "tokenization_and_setup_seconds": 0.09417329996358603,
+      "forward_and_probability_seconds": 0.042675500037148595,
+      "prediction_seconds": 0.13684880000073463
+    }
+  },
+  "timing": {
+    "model_load_seconds": 0.015822999994270504,
+    "freeze_seconds": 0.18624509999062866,
+    "tokenization_and_setup_seconds": 0.09417329996358603,
+    "forward_and_probability_seconds": 0.042675500037148595,
+    "prediction_seconds": 0.13684880000073463
+  }
+}

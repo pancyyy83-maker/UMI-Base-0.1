@@ -1,0 +1,2934 @@
+{
+  "schema": "round3-four-person-v1",
+  "seed": 33500749,
+  "names_known_to_existing_tokenizer": [
+    "Ada",
+    "Bea",
+    "Bo",
+    "Cora",
+    "Cy",
+    "Dean",
+    "Eli",
+    "Eva",
+    "Finn",
+    "Gia",
+    "Hugo",
+    "Ida",
+    "Iris",
+    "Jay",
+    "Kai",
+    "Lea",
+    "Liam",
+    "Liv",
+    "Max",
+    "Maya",
+    "Milo",
+    "Nia",
+    "Noah",
+    "Nora",
+    "Omar",
+    "Pia",
+    "Remy",
+    "Rosa",
+    "Theo",
+    "Vera",
+    "Yara",
+    "Zoe"
+  ],
+  "training_names": [
+    "Bea",
+    "Eli",
+    "Eva",
+    "Finn",
+    "Hugo",
+    "Ida",
+    "Iris",
+    "Jay",
+    "Kai",
+    "Lea",
+    "Liv",
+    "Maya",
+    "Milo",
+    "Nia",
+    "Omar",
+    "Remy",
+    "Rosa",
+    "Theo",
+    "Yara",
+    "Zoe"
+  ],
+  "round3_held_out_names": [
+    "Ada",
+    "Bo",
+    "Cora",
+    "Cy",
+    "Dean",
+    "Gia",
+    "Liam",
+    "Max",
+    "Noah",
+    "Nora",
+    "Pia",
+    "Vera"
+  ],
+  "old_to_new_name": {
+    "Finn": "Max",
+    "Lea": "Cy",
+    "Liv": "Nora",
+    "Maya": "Cora",
+    "Milo": "Noah",
+    "Nia": "Vera",
+    "Omar": "Liam",
+    "Remy": "Pia",
+    "Rosa": "Gia",
+    "Theo": "Bo",
+    "Yara": "Dean",
+    "Zoe": "Ada"
+  },
+  "training_supervision": {
+    "lookup_train": {
+      "lookup": 4096
+    },
+    "lookup_val": {
+      "lookup": 128
+    },
+    "event_train": {
+      "actor": 1536,
+      "lookup": 1024,
+      "patient": 1536
+    },
+    "event_val": {
+      "actor": 64,
+      "lookup": 64,
+      "patient": 64
+    }
+  },
+  "files": {
+    "lookup_train.jsonl": {
+      "rows": 4096,
+      "bytes": 591836,
+      "sha256": "460526a839d51d2d1a2dc243f63286702f9be1fe79377fce490a440cc900a0d5"
+    },
+    "lookup_val.jsonl": {
+      "rows": 128,
+      "bytes": 18467,
+      "sha256": "7c50191a8aa143df944457ad531638d6ece7d9c13a448da984ac929fb1b4927c"
+    },
+    "event_train.jsonl": {
+      "rows": 4096,
+      "bytes": 692404,
+      "sha256": "e5350a767decf9869fff0ef85e212e56c659bff468dfad00f8e55e84330f7918"
+    },
+    "event_val.jsonl": {
+      "rows": 192,
+      "bytes": 32475,
+      "sha256": "6b38ec98c3cd9ce10a71bd98a26a729fb19c7fdd27fef550157ef51cef3524bd"
+    },
+    "lookup_inputs.jsonl": {
+      "rows": 600,
+      "bytes": 69279,
+      "sha256": "1bc7dca947c2a345f58599bae6d079a968007008c638c19471f06cd3f30b0a60"
+    },
+    "lookup_key.jsonl": {
+      "rows": 600,
+      "bytes": 195761,
+      "sha256": "a43e61b68d0d0a3bd450506a086a8d53d4eabbc6066fca6a4f3a5af51c949cf3"
+    },
+    "event_inputs.jsonl": {
+      "rows": 600,
+      "bytes": 84064,
+      "sha256": "141c662f2e41b9a91d8efd47a3fa5a989e90a309fb457f3e9bef30ee193286f4"
+    },
+    "event_key.jsonl": {
+      "rows": 600,
+      "bytes": 207100,
+      "sha256": "68cf716fb9cbee1d1a13fdba66a2882656044bff30a18710e3befa6a5aa34ba9"
+    },
+    "transfer_inputs.jsonl": {
+      "rows": 3600,
+      "bytes": 527238,
+      "sha256": "d6dd3c0f96a619410924cfb9c5dff807c4e4540dc79cd2c8685841428915d8d9"
+    },
+    "transfer_key.jsonl": {
+      "rows": 3600,
+      "bytes": 1280238,
+      "sha256": "d8ec65d212d44a6cb61c190a8e83070292d45f96a975b134896e6e49c9162d59"
+    }
+  },
+  "historical_source_sha256": {
+    "r1_train": {
+      "train.jsonl": "e1f3e18e8f091bd2409b64fc3b40617314b2863eac871bde4a82923cde7fc2a5"
+    },
+    "r1_val": {
+      "validation.jsonl": "b3e54e3b596a294b430498d907ea57b33a42083e03220249d35305bb8f71eb69"
+    },
+    "r1_panel": {
+      "inputs.jsonl": "68d516435ff17acdeb411e0371e125def2f688ab6702584eab6d234a8d5f060a"
+    },
+    "r2_train": {
+      "train.jsonl": "c5ccfd23675663975ee4b29872c3d5cf317b9b2181f1e44a25cec8ea44b494f2"
+    },
+    "r2_val": {
+      "validation.jsonl": "e4e713a45fbb37e9505ca7375cdec69b0879fc3be7c39b3ead2397ec5a3f632a"
+    },
+    "r2_gate": {
+      "gate_inputs.jsonl": "4918f51e5dc838642717f9889271850d07a67f3abfb65f08c5fd277c56e68d44",
+      "gate_key.jsonl": "85f0cc297e061d790642cd5e8776f8ff895345257fdc6f699d0c6f6457890aa3"
+    },
+    "r2_transfer": {
+      "transfer_inputs.jsonl": "7f8dee3c2249e0a99cc8e41b9a4670259e75dadd172662a3206075392a039f47",
+      "transfer_key.jsonl": "49be1be78613527265e68ddbc014ad147e4fc978b8bc51b9c5f9c530934e2e0b"
+    }
+  },
+  "round2_manifest_sha256": "5042f98857027bc619536a1c2132501f180cd34ea9c7ee61478dcf1a677fa8a4",
+  "generator_sha256": "a7ed17982a346cf40dde8c56eb414b08de8317befc5cee482f1703116e5dafae",
+  "audits": {
+    "unique_public_prompts_and_ids": 13312,
+    "independent_public_oracle_correct": 13312,
+    "name_cast_exposures_by_dataset": {
+      "lookup_train": {
+        "Bea": 908,
+        "Eli": 896,
+        "Eva": 812,
+        "Finn": 756,
+        "Hugo": 820,
+        "Ida": 744,
+        "Iris": 824,
+        "Jay": 800,
+        "Kai": 760,
+        "Lea": 836,
+        "Liv": 868,
+        "Maya": 816,
+        "Milo": 856,
+        "Nia": 796,
+        "Omar": 816,
+        "Remy": 720,
+        "Rosa": 844,
+        "Theo": 848,
+        "Yara": 876,
+        "Zoe": 788
+      },
+      "lookup_val": {
+        "Bea": 28,
+        "Eli": 26,
+        "Eva": 32,
+        "Finn": 24,
+        "Hugo": 32,
+        "Ida": 34,
+        "Iris": 22,
+        "Jay": 36,
+        "Kai": 24,
+        "Lea": 24,
+        "Liv": 28,
+        "Maya": 34,
+        "Milo": 16,
+        "Nia": 26,
+        "Omar": 20,
+        "Remy": 24,
+        "Rosa": 20,
+        "Theo": 22,
+        "Yara": 18,
+        "Zoe": 22
+      },
+      "event_train": {
+        "Bea": 927,
+        "Eli": 897,
+        "Eva": 822,
+        "Finn": 745,
+        "Hugo": 824,
+        "Ida": 747,
+        "Iris": 807,
+        "Jay": 799,
+        "Kai": 747,
+        "Lea": 837,
+        "Liv": 861,
+        "Maya": 825,
+        "Milo": 864,
+        "Nia": 796,
+        "Omar": 819,
+        "Remy": 723,
+        "Rosa": 846,
+        "Theo": 846,
+        "Yara": 870,
+        "Zoe": 782
+      },
+      "event_val": {
+        "Bea": 69,
+        "Eli": 30,
+        "Eva": 30,
+        "Finn": 33,
+        "Hugo": 54,
+        "Ida": 36,
+        "Iris": 48,
+        "Jay": 33,
+        "Kai": 51,
+        "Lea": 27,
+        "Liv": 24,
+        "Maya": 24,
+        "Milo": 51,
+        "Nia": 39,
+        "Omar": 42,
+        "Remy": 30,
+        "Rosa": 39,
+        "Theo": 36,
+        "Yara": 27,
+        "Zoe": 45
+      },
+      "lookup": {
+        "Bea": 120,
+        "Eli": 93,
+        "Eva": 150,
+        "Finn": 117,
+        "Hugo": 105,
+        "Ida": 120,
+        "Iris": 126,
+        "Jay": 132,
+        "Kai": 120,
+        "Lea": 102,
+        "Liv": 138,
+        "Maya": 141,
+        "Milo": 144,
+        "Nia": 105,
+        "Omar": 123,
+        "Remy": 126,
+        "Rosa": 99,
+        "Theo": 105,
+        "Yara": 111,
+        "Zoe": 123
+      },
+      "event": {
+        "Bea": 84,
+        "Eli": 120,
+        "Eva": 90,
+        "Finn": 108,
+        "Hugo": 162,
+        "Ida": 108,
+        "Iris": 132,
+        "Jay": 144,
+        "Kai": 132,
+        "Lea": 120,
+        "Liv": 126,
+        "Maya": 126,
+        "Milo": 126,
+        "Nia": 120,
+        "Omar": 96,
+        "Remy": 132,
+        "Rosa": 120,
+        "Theo": 114,
+        "Yara": 102,
+        "Zoe": 138
+      },
+      "transfer": {
+        "Ada": 630,
+        "Bo": 576,
+        "Cora": 648,
+        "Cy": 630,
+        "Dean": 594,
+        "Finn": 666,
+        "Gia": 504,
+        "Lea": 630,
+        "Liam": 576,
+        "Liv": 684,
+        "Max": 666,
+        "Maya": 648,
+        "Milo": 504,
+        "Nia": 522,
+        "Noah": 504,
+        "Nora": 684,
+        "Omar": 576,
+        "Pia": 666,
+        "Remy": 666,
+        "Rosa": 504,
+        "Theo": 576,
+        "Vera": 522,
+        "Yara": 594,
+        "Zoe": 630
+      }
+    },
+    "familiar_target_coverage": {
+      "lookup_train": {
+        "target_names_observed_across_all_codes_and_all_display_positions": 20
+      },
+      "event_train": {
+        "target_names_observed_across_all_codes_and_all_display_positions": 20
+      }
+    },
+    "joint_label_and_display_balance": {
+      "lookup_train": {
+        "lookup": {
+          "n": 4096,
+          "answer_digit_counts_0_to_3": [
+            1024,
+            1024,
+            1024,
+            1024
+          ],
+          "target_display_position_counts_0_to_3": [
+            1024,
+            1024,
+            1024,
+            1024
+          ],
+          "answer_digit_by_display_position": [
+            [
+              256,
+              256,
+              256,
+              256
+            ],
+            [
+              256,
+              256,
+              256,
+              256
+            ],
+            [
+              256,
+              256,
+              256,
+              256
+            ],
+            [
+              256,
+              256,
+              256,
+              256
+            ]
+          ],
+          "distinct_display_orders": 24,
+          "ascending_display_order_count": 159
+        }
+      },
+      "lookup_val": {
+        "lookup": {
+          "n": 128,
+          "answer_digit_counts_0_to_3": [
+            32,
+            32,
+            32,
+            32
+          ],
+          "target_display_position_counts_0_to_3": [
+            32,
+            32,
+            32,
+            32
+          ],
+          "answer_digit_by_display_position": [
+            [
+              8,
+              8,
+              8,
+              8
+            ],
+            [
+              8,
+              8,
+              8,
+              8
+            ],
+            [
+              8,
+              8,
+              8,
+              8
+            ],
+            [
+              8,
+              8,
+              8,
+              8
+            ]
+          ],
+          "distinct_display_orders": 24,
+          "ascending_display_order_count": 3
+        }
+      },
+      "event_train": {
+        "actor": {
+          "n": 1536,
+          "answer_digit_counts_0_to_3": [
+            384,
+            384,
+            384,
+            384
+          ],
+          "target_display_position_counts_0_to_3": [
+            384,
+            384,
+            384,
+            384
+          ],
+          "answer_digit_by_display_position": [
+            [
+              96,
+              96,
+              96,
+              96
+            ],
+            [
+              96,
+              96,
+              96,
+              96
+            ],
+            [
+              96,
+              96,
+              96,
+              96
+            ],
+            [
+              96,
+              96,
+              96,
+              96
+            ]
+          ],
+          "distinct_display_orders": 24,
+          "ascending_display_order_count": 75
+        },
+        "lookup": {
+          "n": 1024,
+          "answer_digit_counts_0_to_3": [
+            256,
+            256,
+            256,
+            256
+          ],
+          "target_display_position_counts_0_to_3": [
+            256,
+            256,
+            256,
+            256
+          ],
+          "answer_digit_by_display_position": [
+            [
+              64,
+              64,
+              64,
+              64
+            ],
+            [
+              64,
+              64,
+              64,
+              64
+            ],
+            [
+              64,
+              64,
+              64,
+              64
+            ],
+            [
+              64,
+              64,
+              64,
+              64
+            ]
+          ],
+          "distinct_display_orders": 24,
+          "ascending_display_order_count": 35
+        },
+        "patient": {
+          "n": 1536,
+          "answer_digit_counts_0_to_3": [
+            384,
+            384,
+            384,
+            384
+          ],
+          "target_display_position_counts_0_to_3": [
+            384,
+            384,
+            384,
+            384
+          ],
+          "answer_digit_by_display_position": [
+            [
+              96,
+              96,
+              96,
+              96
+            ],
+            [
+              96,
+              96,
+              96,
+              96
+            ],
+            [
+              96,
+              96,
+              96,
+              96
+            ],
+            [
+              96,
+              96,
+              96,
+              96
+            ]
+          ],
+          "distinct_display_orders": 24,
+          "ascending_display_order_count": 57
+        }
+      },
+      "event_val": {
+        "actor": {
+          "n": 64,
+          "answer_digit_counts_0_to_3": [
+            16,
+            16,
+            16,
+            16
+          ],
+          "target_display_position_counts_0_to_3": [
+            16,
+            16,
+            16,
+            16
+          ],
+          "answer_digit_by_display_position": [
+            [
+              4,
+              4,
+              4,
+              4
+            ],
+            [
+              4,
+              4,
+              4,
+              4
+            ],
+            [
+              4,
+              4,
+              4,
+              4
+            ],
+            [
+              4,
+              4,
+              4,
+              4
+            ]
+          ],
+          "distinct_display_orders": 20,
+          "ascending_display_order_count": 1
+        },
+        "lookup": {
+          "n": 64,
+          "answer_digit_counts_0_to_3": [
+            16,
+            16,
+            16,
+            16
+          ],
+          "target_display_position_counts_0_to_3": [
+            16,
+            16,
+            16,
+            16
+          ],
+          "answer_digit_by_display_position": [
+            [
+              4,
+              4,
+              4,
+              4
+            ],
+            [
+              4,
+              4,
+              4,
+              4
+            ],
+            [
+              4,
+              4,
+              4,
+              4
+            ],
+            [
+              4,
+              4,
+              4,
+              4
+            ]
+          ],
+          "distinct_display_orders": 20,
+          "ascending_display_order_count": 2
+        },
+        "patient": {
+          "n": 64,
+          "answer_digit_counts_0_to_3": [
+            16,
+            16,
+            16,
+            16
+          ],
+          "target_display_position_counts_0_to_3": [
+            16,
+            16,
+            16,
+            16
+          ],
+          "answer_digit_by_display_position": [
+            [
+              4,
+              4,
+              4,
+              4
+            ],
+            [
+              4,
+              4,
+              4,
+              4
+            ],
+            [
+              4,
+              4,
+              4,
+              4
+            ],
+            [
+              4,
+              4,
+              4,
+              4
+            ]
+          ],
+          "distinct_display_orders": 24,
+          "ascending_display_order_count": 3
+        }
+      },
+      "lookup": {
+        "lookup/member0/lookup": {
+          "n": 200,
+          "answer_digit_counts_0_to_3": [
+            50,
+            50,
+            50,
+            50
+          ],
+          "target_display_position_counts_0_to_3": [
+            50,
+            50,
+            50,
+            50
+          ],
+          "answer_digit_by_display_position": [
+            [
+              13,
+              12,
+              13,
+              12
+            ],
+            [
+              12,
+              13,
+              12,
+              13
+            ],
+            [
+              12,
+              13,
+              12,
+              13
+            ],
+            [
+              13,
+              12,
+              13,
+              12
+            ]
+          ],
+          "distinct_display_orders": 24,
+          "ascending_display_order_count": 10
+        },
+        "permuted/member0/lookup": {
+          "n": 200,
+          "answer_digit_counts_0_to_3": [
+            50,
+            50,
+            50,
+            50
+          ],
+          "target_display_position_counts_0_to_3": [
+            50,
+            50,
+            50,
+            50
+          ],
+          "answer_digit_by_display_position": [
+            [
+              13,
+              12,
+              12,
+              13
+            ],
+            [
+              12,
+              13,
+              13,
+              12
+            ],
+            [
+              12,
+              13,
+              13,
+              12
+            ],
+            [
+              13,
+              12,
+              12,
+              13
+            ]
+          ],
+          "distinct_display_orders": 24,
+          "ascending_display_order_count": 17
+        },
+        "remapped/member0/lookup": {
+          "n": 200,
+          "answer_digit_counts_0_to_3": [
+            50,
+            50,
+            50,
+            50
+          ],
+          "target_display_position_counts_0_to_3": [
+            50,
+            50,
+            50,
+            50
+          ],
+          "answer_digit_by_display_position": [
+            [
+              12,
+              13,
+              12,
+              13
+            ],
+            [
+              13,
+              12,
+              13,
+              12
+            ],
+            [
+              12,
+              13,
+              12,
+              13
+            ],
+            [
+              13,
+              12,
+              13,
+              12
+            ]
+          ],
+          "distinct_display_orders": 24,
+          "ascending_display_order_count": 9
+        }
+      },
+      "event": {
+        "active/member0/actor": {
+          "n": 100,
+          "answer_digit_counts_0_to_3": [
+            25,
+            25,
+            25,
+            25
+          ],
+          "target_display_position_counts_0_to_3": [
+            25,
+            25,
+            25,
+            25
+          ],
+          "answer_digit_by_display_position": [
+            [
+              6,
+              6,
+              6,
+              7
+            ],
+            [
+              6,
+              6,
+              7,
+              6
+            ],
+            [
+              7,
+              6,
+              6,
+              6
+            ],
+            [
+              6,
+              7,
+              6,
+              6
+            ]
+          ],
+          "distinct_display_orders": 24,
+          "ascending_display_order_count": 3
+        },
+        "active/member0/lookup": {
+          "n": 100,
+          "answer_digit_counts_0_to_3": [
+            25,
+            25,
+            25,
+            25
+          ],
+          "target_display_position_counts_0_to_3": [
+            25,
+            25,
+            25,
+            25
+          ],
+          "answer_digit_by_display_position": [
+            [
+              6,
+              6,
+              6,
+              7
+            ],
+            [
+              6,
+              6,
+              7,
+              6
+            ],
+            [
+              7,
+              6,
+              6,
+              6
+            ],
+            [
+              6,
+              7,
+              6,
+              6
+            ]
+          ],
+          "distinct_display_orders": 24,
+          "ascending_display_order_count": 3
+        },
+        "active/member0/patient": {
+          "n": 100,
+          "answer_digit_counts_0_to_3": [
+            25,
+            25,
+            25,
+            25
+          ],
+          "target_display_position_counts_0_to_3": [
+            25,
+            25,
+            25,
+            25
+          ],
+          "answer_digit_by_display_position": [
+            [
+              6,
+              6,
+              6,
+              7
+            ],
+            [
+              6,
+              6,
+              7,
+              6
+            ],
+            [
+              7,
+              6,
+              6,
+              6
+            ],
+            [
+              6,
+              7,
+              6,
+              6
+            ]
+          ],
+          "distinct_display_orders": 24,
+          "ascending_display_order_count": 3
+        },
+        "active/member1/actor": {
+          "n": 100,
+          "answer_digit_counts_0_to_3": [
+            25,
+            25,
+            25,
+            25
+          ],
+          "target_display_position_counts_0_to_3": [
+            25,
+            25,
+            25,
+            25
+          ],
+          "answer_digit_by_display_position": [
+            [
+              6,
+              6,
+              6,
+              7
+            ],
+            [
+              6,
+              6,
+              7,
+              6
+            ],
+            [
+              7,
+              6,
+              6,
+              6
+            ],
+            [
+              6,
+              7,
+              6,
+              6
+            ]
+          ],
+          "distinct_display_orders": 24,
+          "ascending_display_order_count": 3
+        },
+        "active/member1/lookup": {
+          "n": 100,
+          "answer_digit_counts_0_to_3": [
+            25,
+            25,
+            25,
+            25
+          ],
+          "target_display_position_counts_0_to_3": [
+            25,
+            25,
+            25,
+            25
+          ],
+          "answer_digit_by_display_position": [
+            [
+              6,
+              6,
+              6,
+              7
+            ],
+            [
+              6,
+              6,
+              7,
+              6
+            ],
+            [
+              7,
+              6,
+              6,
+              6
+            ],
+            [
+              6,
+              7,
+              6,
+              6
+            ]
+          ],
+          "distinct_display_orders": 24,
+          "ascending_display_order_count": 3
+        },
+        "active/member1/patient": {
+          "n": 100,
+          "answer_digit_counts_0_to_3": [
+            25,
+            25,
+            25,
+            25
+          ],
+          "target_display_position_counts_0_to_3": [
+            25,
+            25,
+            25,
+            25
+          ],
+          "answer_digit_by_display_position": [
+            [
+              6,
+              6,
+              6,
+              7
+            ],
+            [
+              6,
+              6,
+              7,
+              6
+            ],
+            [
+              7,
+              6,
+              6,
+              6
+            ],
+            [
+              6,
+              7,
+              6,
+              6
+            ]
+          ],
+          "distinct_display_orders": 24,
+          "ascending_display_order_count": 3
+        }
+      },
+      "transfer": {
+        "new_active/member0/actor": {
+          "n": 100,
+          "answer_digit_counts_0_to_3": [
+            25,
+            25,
+            25,
+            25
+          ],
+          "target_display_position_counts_0_to_3": [
+            25,
+            25,
+            25,
+            25
+          ],
+          "answer_digit_by_display_position": [
+            [
+              6,
+              6,
+              7,
+              6
+            ],
+            [
+              6,
+              7,
+              6,
+              6
+            ],
+            [
+              6,
+              6,
+              6,
+              7
+            ],
+            [
+              7,
+              6,
+              6,
+              6
+            ]
+          ],
+          "distinct_display_orders": 24,
+          "ascending_display_order_count": 3
+        },
+        "new_active/member0/lookup": {
+          "n": 100,
+          "answer_digit_counts_0_to_3": [
+            25,
+            25,
+            25,
+            25
+          ],
+          "target_display_position_counts_0_to_3": [
+            25,
+            25,
+            25,
+            25
+          ],
+          "answer_digit_by_display_position": [
+            [
+              6,
+              6,
+              6,
+              7
+            ],
+            [
+              7,
+              6,
+              6,
+              6
+            ],
+            [
+              6,
+              6,
+              7,
+              6
+            ],
+            [
+              6,
+              7,
+              6,
+              6
+            ]
+          ],
+          "distinct_display_orders": 24,
+          "ascending_display_order_count": 3
+        },
+        "new_active/member0/patient": {
+          "n": 100,
+          "answer_digit_counts_0_to_3": [
+            25,
+            25,
+            25,
+            25
+          ],
+          "target_display_position_counts_0_to_3": [
+            25,
+            25,
+            25,
+            25
+          ],
+          "answer_digit_by_display_position": [
+            [
+              7,
+              6,
+              6,
+              6
+            ],
+            [
+              6,
+              6,
+              7,
+              6
+            ],
+            [
+              6,
+              7,
+              6,
+              6
+            ],
+            [
+              6,
+              6,
+              6,
+              7
+            ]
+          ],
+          "distinct_display_orders": 24,
+          "ascending_display_order_count": 3
+        },
+        "new_active/member1/actor": {
+          "n": 100,
+          "answer_digit_counts_0_to_3": [
+            25,
+            25,
+            25,
+            25
+          ],
+          "target_display_position_counts_0_to_3": [
+            25,
+            25,
+            25,
+            25
+          ],
+          "answer_digit_by_display_position": [
+            [
+              7,
+              6,
+              6,
+              6
+            ],
+            [
+              6,
+              6,
+              7,
+              6
+            ],
+            [
+              6,
+              7,
+              6,
+              6
+            ],
+            [
+              6,
+              6,
+              6,
+              7
+            ]
+          ],
+          "distinct_display_orders": 24,
+          "ascending_display_order_count": 3
+        },
+        "new_active/member1/lookup": {
+          "n": 100,
+          "answer_digit_counts_0_to_3": [
+            25,
+            25,
+            25,
+            25
+          ],
+          "target_display_position_counts_0_to_3": [
+            25,
+            25,
+            25,
+            25
+          ],
+          "answer_digit_by_display_position": [
+            [
+              6,
+              6,
+              6,
+              7
+            ],
+            [
+              7,
+              6,
+              6,
+              6
+            ],
+            [
+              6,
+              6,
+              7,
+              6
+            ],
+            [
+              6,
+              7,
+              6,
+              6
+            ]
+          ],
+          "distinct_display_orders": 24,
+          "ascending_display_order_count": 3
+        },
+        "new_active/member1/patient": {
+          "n": 100,
+          "answer_digit_counts_0_to_3": [
+            25,
+            25,
+            25,
+            25
+          ],
+          "target_display_position_counts_0_to_3": [
+            25,
+            25,
+            25,
+            25
+          ],
+          "answer_digit_by_display_position": [
+            [
+              6,
+              6,
+              7,
+              6
+            ],
+            [
+              6,
+              7,
+              6,
+              6
+            ],
+            [
+              6,
+              6,
+              6,
+              7
+            ],
+            [
+              7,
+              6,
+              6,
+              6
+            ]
+          ],
+          "distinct_display_orders": 24,
+          "ascending_display_order_count": 3
+        },
+        "new_focus/member0/actor": {
+          "n": 100,
+          "answer_digit_counts_0_to_3": [
+            25,
+            25,
+            25,
+            25
+          ],
+          "target_display_position_counts_0_to_3": [
+            25,
+            25,
+            25,
+            25
+          ],
+          "answer_digit_by_display_position": [
+            [
+              6,
+              6,
+              7,
+              6
+            ],
+            [
+              6,
+              7,
+              6,
+              6
+            ],
+            [
+              6,
+              6,
+              6,
+              7
+            ],
+            [
+              7,
+              6,
+              6,
+              6
+            ]
+          ],
+          "distinct_display_orders": 24,
+          "ascending_display_order_count": 3
+        },
+        "new_focus/member0/lookup": {
+          "n": 100,
+          "answer_digit_counts_0_to_3": [
+            25,
+            25,
+            25,
+            25
+          ],
+          "target_display_position_counts_0_to_3": [
+            25,
+            25,
+            25,
+            25
+          ],
+          "answer_digit_by_display_position": [
+            [
+              6,
+              6,
+              6,
+              7
+            ],
+            [
+              7,
+              6,
+              6,
+              6
+            ],
+            [
+              6,
+              6,
+              7,
+              6
+            ],
+            [
+              6,
+              7,
+              6,
+              6
+            ]
+          ],
+          "distinct_display_orders": 24,
+          "ascending_display_order_count": 3
+        },
+        "new_focus/member0/patient": {
+          "n": 100,
+          "answer_digit_counts_0_to_3": [
+            25,
+            25,
+            25,
+            25
+          ],
+          "target_display_position_counts_0_to_3": [
+            25,
+            25,
+            25,
+            25
+          ],
+          "answer_digit_by_display_position": [
+            [
+              7,
+              6,
+              6,
+              6
+            ],
+            [
+              6,
+              6,
+              7,
+              6
+            ],
+            [
+              6,
+              7,
+              6,
+              6
+            ],
+            [
+              6,
+              6,
+              6,
+              7
+            ]
+          ],
+          "distinct_display_orders": 24,
+          "ascending_display_order_count": 3
+        },
+        "new_focus/member1/actor": {
+          "n": 100,
+          "answer_digit_counts_0_to_3": [
+            25,
+            25,
+            25,
+            25
+          ],
+          "target_display_position_counts_0_to_3": [
+            25,
+            25,
+            25,
+            25
+          ],
+          "answer_digit_by_display_position": [
+            [
+              7,
+              6,
+              6,
+              6
+            ],
+            [
+              6,
+              6,
+              7,
+              6
+            ],
+            [
+              6,
+              7,
+              6,
+              6
+            ],
+            [
+              6,
+              6,
+              6,
+              7
+            ]
+          ],
+          "distinct_display_orders": 24,
+          "ascending_display_order_count": 3
+        },
+        "new_focus/member1/lookup": {
+          "n": 100,
+          "answer_digit_counts_0_to_3": [
+            25,
+            25,
+            25,
+            25
+          ],
+          "target_display_position_counts_0_to_3": [
+            25,
+            25,
+            25,
+            25
+          ],
+          "answer_digit_by_display_position": [
+            [
+              6,
+              6,
+              6,
+              7
+            ],
+            [
+              7,
+              6,
+              6,
+              6
+            ],
+            [
+              6,
+              6,
+              7,
+              6
+            ],
+            [
+              6,
+              7,
+              6,
+              6
+            ]
+          ],
+          "distinct_display_orders": 24,
+          "ascending_display_order_count": 3
+        },
+        "new_focus/member1/patient": {
+          "n": 100,
+          "answer_digit_counts_0_to_3": [
+            25,
+            25,
+            25,
+            25
+          ],
+          "target_display_position_counts_0_to_3": [
+            25,
+            25,
+            25,
+            25
+          ],
+          "answer_digit_by_display_position": [
+            [
+              6,
+              6,
+              7,
+              6
+            ],
+            [
+              6,
+              7,
+              6,
+              6
+            ],
+            [
+              6,
+              6,
+              6,
+              7
+            ],
+            [
+              7,
+              6,
+              6,
+              6
+            ]
+          ],
+          "distinct_display_orders": 24,
+          "ascending_display_order_count": 3
+        },
+        "new_passive/member0/actor": {
+          "n": 100,
+          "answer_digit_counts_0_to_3": [
+            25,
+            25,
+            25,
+            25
+          ],
+          "target_display_position_counts_0_to_3": [
+            25,
+            25,
+            25,
+            25
+          ],
+          "answer_digit_by_display_position": [
+            [
+              6,
+              6,
+              7,
+              6
+            ],
+            [
+              6,
+              7,
+              6,
+              6
+            ],
+            [
+              6,
+              6,
+              6,
+              7
+            ],
+            [
+              7,
+              6,
+              6,
+              6
+            ]
+          ],
+          "distinct_display_orders": 24,
+          "ascending_display_order_count": 3
+        },
+        "new_passive/member0/lookup": {
+          "n": 100,
+          "answer_digit_counts_0_to_3": [
+            25,
+            25,
+            25,
+            25
+          ],
+          "target_display_position_counts_0_to_3": [
+            25,
+            25,
+            25,
+            25
+          ],
+          "answer_digit_by_display_position": [
+            [
+              6,
+              6,
+              6,
+              7
+            ],
+            [
+              7,
+              6,
+              6,
+              6
+            ],
+            [
+              6,
+              6,
+              7,
+              6
+            ],
+            [
+              6,
+              7,
+              6,
+              6
+            ]
+          ],
+          "distinct_display_orders": 24,
+          "ascending_display_order_count": 3
+        },
+        "new_passive/member0/patient": {
+          "n": 100,
+          "answer_digit_counts_0_to_3": [
+            25,
+            25,
+            25,
+            25
+          ],
+          "target_display_position_counts_0_to_3": [
+            25,
+            25,
+            25,
+            25
+          ],
+          "answer_digit_by_display_position": [
+            [
+              7,
+              6,
+              6,
+              6
+            ],
+            [
+              6,
+              6,
+              7,
+              6
+            ],
+            [
+              6,
+              7,
+              6,
+              6
+            ],
+            [
+              6,
+              6,
+              6,
+              7
+            ]
+          ],
+          "distinct_display_orders": 24,
+          "ascending_display_order_count": 3
+        },
+        "new_passive/member1/actor": {
+          "n": 100,
+          "answer_digit_counts_0_to_3": [
+            25,
+            25,
+            25,
+            25
+          ],
+          "target_display_position_counts_0_to_3": [
+            25,
+            25,
+            25,
+            25
+          ],
+          "answer_digit_by_display_position": [
+            [
+              7,
+              6,
+              6,
+              6
+            ],
+            [
+              6,
+              6,
+              7,
+              6
+            ],
+            [
+              6,
+              7,
+              6,
+              6
+            ],
+            [
+              6,
+              6,
+              6,
+              7
+            ]
+          ],
+          "distinct_display_orders": 24,
+          "ascending_display_order_count": 3
+        },
+        "new_passive/member1/lookup": {
+          "n": 100,
+          "answer_digit_counts_0_to_3": [
+            25,
+            25,
+            25,
+            25
+          ],
+          "target_display_position_counts_0_to_3": [
+            25,
+            25,
+            25,
+            25
+          ],
+          "answer_digit_by_display_position": [
+            [
+              6,
+              6,
+              6,
+              7
+            ],
+            [
+              7,
+              6,
+              6,
+              6
+            ],
+            [
+              6,
+              6,
+              7,
+              6
+            ],
+            [
+              6,
+              7,
+              6,
+              6
+            ]
+          ],
+          "distinct_display_orders": 24,
+          "ascending_display_order_count": 3
+        },
+        "new_passive/member1/patient": {
+          "n": 100,
+          "answer_digit_counts_0_to_3": [
+            25,
+            25,
+            25,
+            25
+          ],
+          "target_display_position_counts_0_to_3": [
+            25,
+            25,
+            25,
+            25
+          ],
+          "answer_digit_by_display_position": [
+            [
+              6,
+              6,
+              7,
+              6
+            ],
+            [
+              6,
+              7,
+              6,
+              6
+            ],
+            [
+              6,
+              6,
+              6,
+              7
+            ],
+            [
+              7,
+              6,
+              6,
+              6
+            ]
+          ],
+          "distinct_display_orders": 24,
+          "ascending_display_order_count": 3
+        },
+        "old_active/member0/actor": {
+          "n": 100,
+          "answer_digit_counts_0_to_3": [
+            25,
+            25,
+            25,
+            25
+          ],
+          "target_display_position_counts_0_to_3": [
+            25,
+            25,
+            25,
+            25
+          ],
+          "answer_digit_by_display_position": [
+            [
+              6,
+              6,
+              7,
+              6
+            ],
+            [
+              6,
+              7,
+              6,
+              6
+            ],
+            [
+              6,
+              6,
+              6,
+              7
+            ],
+            [
+              7,
+              6,
+              6,
+              6
+            ]
+          ],
+          "distinct_display_orders": 24,
+          "ascending_display_order_count": 3
+        },
+        "old_active/member0/lookup": {
+          "n": 100,
+          "answer_digit_counts_0_to_3": [
+            25,
+            25,
+            25,
+            25
+          ],
+          "target_display_position_counts_0_to_3": [
+            25,
+            25,
+            25,
+            25
+          ],
+          "answer_digit_by_display_position": [
+            [
+              6,
+              6,
+              6,
+              7
+            ],
+            [
+              7,
+              6,
+              6,
+              6
+            ],
+            [
+              6,
+              6,
+              7,
+              6
+            ],
+            [
+              6,
+              7,
+              6,
+              6
+            ]
+          ],
+          "distinct_display_orders": 24,
+          "ascending_display_order_count": 3
+        },
+        "old_active/member0/patient": {
+          "n": 100,
+          "answer_digit_counts_0_to_3": [
+            25,
+            25,
+            25,
+            25
+          ],
+          "target_display_position_counts_0_to_3": [
+            25,
+            25,
+            25,
+            25
+          ],
+          "answer_digit_by_display_position": [
+            [
+              7,
+              6,
+              6,
+              6
+            ],
+            [
+              6,
+              6,
+              7,
+              6
+            ],
+            [
+              6,
+              7,
+              6,
+              6
+            ],
+            [
+              6,
+              6,
+              6,
+              7
+            ]
+          ],
+          "distinct_display_orders": 24,
+          "ascending_display_order_count": 3
+        },
+        "old_active/member1/actor": {
+          "n": 100,
+          "answer_digit_counts_0_to_3": [
+            25,
+            25,
+            25,
+            25
+          ],
+          "target_display_position_counts_0_to_3": [
+            25,
+            25,
+            25,
+            25
+          ],
+          "answer_digit_by_display_position": [
+            [
+              7,
+              6,
+              6,
+              6
+            ],
+            [
+              6,
+              6,
+              7,
+              6
+            ],
+            [
+              6,
+              7,
+              6,
+              6
+            ],
+            [
+              6,
+              6,
+              6,
+              7
+            ]
+          ],
+          "distinct_display_orders": 24,
+          "ascending_display_order_count": 3
+        },
+        "old_active/member1/lookup": {
+          "n": 100,
+          "answer_digit_counts_0_to_3": [
+            25,
+            25,
+            25,
+            25
+          ],
+          "target_display_position_counts_0_to_3": [
+            25,
+            25,
+            25,
+            25
+          ],
+          "answer_digit_by_display_position": [
+            [
+              6,
+              6,
+              6,
+              7
+            ],
+            [
+              7,
+              6,
+              6,
+              6
+            ],
+            [
+              6,
+              6,
+              7,
+              6
+            ],
+            [
+              6,
+              7,
+              6,
+              6
+            ]
+          ],
+          "distinct_display_orders": 24,
+          "ascending_display_order_count": 3
+        },
+        "old_active/member1/patient": {
+          "n": 100,
+          "answer_digit_counts_0_to_3": [
+            25,
+            25,
+            25,
+            25
+          ],
+          "target_display_position_counts_0_to_3": [
+            25,
+            25,
+            25,
+            25
+          ],
+          "answer_digit_by_display_position": [
+            [
+              6,
+              6,
+              7,
+              6
+            ],
+            [
+              6,
+              7,
+              6,
+              6
+            ],
+            [
+              6,
+              6,
+              6,
+              7
+            ],
+            [
+              7,
+              6,
+              6,
+              6
+            ]
+          ],
+          "distinct_display_orders": 24,
+          "ascending_display_order_count": 3
+        },
+        "old_focus/member0/actor": {
+          "n": 100,
+          "answer_digit_counts_0_to_3": [
+            25,
+            25,
+            25,
+            25
+          ],
+          "target_display_position_counts_0_to_3": [
+            25,
+            25,
+            25,
+            25
+          ],
+          "answer_digit_by_display_position": [
+            [
+              6,
+              6,
+              7,
+              6
+            ],
+            [
+              6,
+              7,
+              6,
+              6
+            ],
+            [
+              6,
+              6,
+              6,
+              7
+            ],
+            [
+              7,
+              6,
+              6,
+              6
+            ]
+          ],
+          "distinct_display_orders": 24,
+          "ascending_display_order_count": 3
+        },
+        "old_focus/member0/lookup": {
+          "n": 100,
+          "answer_digit_counts_0_to_3": [
+            25,
+            25,
+            25,
+            25
+          ],
+          "target_display_position_counts_0_to_3": [
+            25,
+            25,
+            25,
+            25
+          ],
+          "answer_digit_by_display_position": [
+            [
+              6,
+              6,
+              6,
+              7
+            ],
+            [
+              7,
+              6,
+              6,
+              6
+            ],
+            [
+              6,
+              6,
+              7,
+              6
+            ],
+            [
+              6,
+              7,
+              6,
+              6
+            ]
+          ],
+          "distinct_display_orders": 24,
+          "ascending_display_order_count": 3
+        },
+        "old_focus/member0/patient": {
+          "n": 100,
+          "answer_digit_counts_0_to_3": [
+            25,
+            25,
+            25,
+            25
+          ],
+          "target_display_position_counts_0_to_3": [
+            25,
+            25,
+            25,
+            25
+          ],
+          "answer_digit_by_display_position": [
+            [
+              7,
+              6,
+              6,
+              6
+            ],
+            [
+              6,
+              6,
+              7,
+              6
+            ],
+            [
+              6,
+              7,
+              6,
+              6
+            ],
+            [
+              6,
+              6,
+              6,
+              7
+            ]
+          ],
+          "distinct_display_orders": 24,
+          "ascending_display_order_count": 3
+        },
+        "old_focus/member1/actor": {
+          "n": 100,
+          "answer_digit_counts_0_to_3": [
+            25,
+            25,
+            25,
+            25
+          ],
+          "target_display_position_counts_0_to_3": [
+            25,
+            25,
+            25,
+            25
+          ],
+          "answer_digit_by_display_position": [
+            [
+              7,
+              6,
+              6,
+              6
+            ],
+            [
+              6,
+              6,
+              7,
+              6
+            ],
+            [
+              6,
+              7,
+              6,
+              6
+            ],
+            [
+              6,
+              6,
+              6,
+              7
+            ]
+          ],
+          "distinct_display_orders": 24,
+          "ascending_display_order_count": 3
+        },
+        "old_focus/member1/lookup": {
+          "n": 100,
+          "answer_digit_counts_0_to_3": [
+            25,
+            25,
+            25,
+            25
+          ],
+          "target_display_position_counts_0_to_3": [
+            25,
+            25,
+            25,
+            25
+          ],
+          "answer_digit_by_display_position": [
+            [
+              6,
+              6,
+              6,
+              7
+            ],
+            [
+              7,
+              6,
+              6,
+              6
+            ],
+            [
+              6,
+              6,
+              7,
+              6
+            ],
+            [
+              6,
+              7,
+              6,
+              6
+            ]
+          ],
+          "distinct_display_orders": 24,
+          "ascending_display_order_count": 3
+        },
+        "old_focus/member1/patient": {
+          "n": 100,
+          "answer_digit_counts_0_to_3": [
+            25,
+            25,
+            25,
+            25
+          ],
+          "target_display_position_counts_0_to_3": [
+            25,
+            25,
+            25,
+            25
+          ],
+          "answer_digit_by_display_position": [
+            [
+              6,
+              6,
+              7,
+              6
+            ],
+            [
+              6,
+              7,
+              6,
+              6
+            ],
+            [
+              6,
+              6,
+              6,
+              7
+            ],
+            [
+              7,
+              6,
+              6,
+              6
+            ]
+          ],
+          "distinct_display_orders": 24,
+          "ascending_display_order_count": 3
+        },
+        "old_passive/member0/actor": {
+          "n": 100,
+          "answer_digit_counts_0_to_3": [
+            25,
+            25,
+            25,
+            25
+          ],
+          "target_display_position_counts_0_to_3": [
+            25,
+            25,
+            25,
+            25
+          ],
+          "answer_digit_by_display_position": [
+            [
+              6,
+              6,
+              7,
+              6
+            ],
+            [
+              6,
+              7,
+              6,
+              6
+            ],
+            [
+              6,
+              6,
+              6,
+              7
+            ],
+            [
+              7,
+              6,
+              6,
+              6
+            ]
+          ],
+          "distinct_display_orders": 24,
+          "ascending_display_order_count": 3
+        },
+        "old_passive/member0/lookup": {
+          "n": 100,
+          "answer_digit_counts_0_to_3": [
+            25,
+            25,
+            25,
+            25
+          ],
+          "target_display_position_counts_0_to_3": [
+            25,
+            25,
+            25,
+            25
+          ],
+          "answer_digit_by_display_position": [
+            [
+              6,
+              6,
+              6,
+              7
+            ],
+            [
+              7,
+              6,
+              6,
+              6
+            ],
+            [
+              6,
+              6,
+              7,
+              6
+            ],
+            [
+              6,
+              7,
+              6,
+              6
+            ]
+          ],
+          "distinct_display_orders": 24,
+          "ascending_display_order_count": 3
+        },
+        "old_passive/member0/patient": {
+          "n": 100,
+          "answer_digit_counts_0_to_3": [
+            25,
+            25,
+            25,
+            25
+          ],
+          "target_display_position_counts_0_to_3": [
+            25,
+            25,
+            25,
+            25
+          ],
+          "answer_digit_by_display_position": [
+            [
+              7,
+              6,
+              6,
+              6
+            ],
+            [
+              6,
+              6,
+              7,
+              6
+            ],
+            [
+              6,
+              7,
+              6,
+              6
+            ],
+            [
+              6,
+              6,
+              6,
+              7
+            ]
+          ],
+          "distinct_display_orders": 24,
+          "ascending_display_order_count": 3
+        },
+        "old_passive/member1/actor": {
+          "n": 100,
+          "answer_digit_counts_0_to_3": [
+            25,
+            25,
+            25,
+            25
+          ],
+          "target_display_position_counts_0_to_3": [
+            25,
+            25,
+            25,
+            25
+          ],
+          "answer_digit_by_display_position": [
+            [
+              7,
+              6,
+              6,
+              6
+            ],
+            [
+              6,
+              6,
+              7,
+              6
+            ],
+            [
+              6,
+              7,
+              6,
+              6
+            ],
+            [
+              6,
+              6,
+              6,
+              7
+            ]
+          ],
+          "distinct_display_orders": 24,
+          "ascending_display_order_count": 3
+        },
+        "old_passive/member1/lookup": {
+          "n": 100,
+          "answer_digit_counts_0_to_3": [
+            25,
+            25,
+            25,
+            25
+          ],
+          "target_display_position_counts_0_to_3": [
+            25,
+            25,
+            25,
+            25
+          ],
+          "answer_digit_by_display_position": [
+            [
+              6,
+              6,
+              6,
+              7
+            ],
+            [
+              7,
+              6,
+              6,
+              6
+            ],
+            [
+              6,
+              6,
+              7,
+              6
+            ],
+            [
+              6,
+              7,
+              6,
+              6
+            ]
+          ],
+          "distinct_display_orders": 24,
+          "ascending_display_order_count": 3
+        },
+        "old_passive/member1/patient": {
+          "n": 100,
+          "answer_digit_counts_0_to_3": [
+            25,
+            25,
+            25,
+            25
+          ],
+          "target_display_position_counts_0_to_3": [
+            25,
+            25,
+            25,
+            25
+          ],
+          "answer_digit_by_display_position": [
+            [
+              6,
+              6,
+              7,
+              6
+            ],
+            [
+              6,
+              7,
+              6,
+              6
+            ],
+            [
+              6,
+              6,
+              6,
+              7
+            ],
+            [
+              7,
+              6,
+              6,
+              6
+            ]
+          ],
+          "distinct_display_orders": 24,
+          "ascending_display_order_count": 3
+        }
+      }
+    },
+    "unique_cast_sets": {
+      "lookup_train": 1024,
+      "event_train": 1024,
+      "lookup_val": 64,
+      "event_val": 64,
+      "lookup": 200,
+      "event": 100,
+      "transfer_old": 100,
+      "transfer_new": 100
+    },
+    "R3_unordered_cast_intersections": {
+      "lookup_train__event_train": 1024,
+      "lookup_train__lookup_val": 0,
+      "lookup_train__event_val": 0,
+      "lookup_train__lookup": 0,
+      "lookup_train__event": 0,
+      "lookup_train__transfer_old": 0,
+      "lookup_train__transfer_new": 0,
+      "event_train__lookup_val": 0,
+      "event_train__event_val": 0,
+      "event_train__lookup": 0,
+      "event_train__event": 0,
+      "event_train__transfer_old": 0,
+      "event_train__transfer_new": 0,
+      "lookup_val__event_val": 0,
+      "lookup_val__lookup": 0,
+      "lookup_val__event": 0,
+      "lookup_val__transfer_old": 0,
+      "lookup_val__transfer_new": 0,
+      "event_val__lookup": 0,
+      "event_val__event": 0,
+      "event_val__transfer_old": 0,
+      "event_val__transfer_new": 0,
+      "lookup__event": 0,
+      "lookup__transfer_old": 0,
+      "lookup__transfer_new": 0,
+      "event__transfer_old": 0,
+      "event__transfer_new": 0,
+      "transfer_old__transfer_new": 0
+    },
+    "historical_disjointness": {
+      "r1_train": {
+        "historical_eligible_single_name_cast_sets": 2878,
+        "historical_unique_full_prompts": 3000,
+        "exact_reused_R3_prompts": 0,
+        "overlapping_unordered_four_person_sets_by_R3_split": {
+          "lookup_train": 0,
+          "event_train": 0,
+          "lookup_val": 0,
+          "event_val": 0,
+          "lookup": 0,
+          "event": 0,
+          "transfer_old": 0,
+          "transfer_new": 0
+        }
+      },
+      "r1_val": {
+        "historical_eligible_single_name_cast_sets": 250,
+        "historical_unique_full_prompts": 250,
+        "exact_reused_R3_prompts": 0,
+        "overlapping_unordered_four_person_sets_by_R3_split": {
+          "lookup_train": 0,
+          "event_train": 0,
+          "lookup_val": 0,
+          "event_val": 0,
+          "lookup": 0,
+          "event": 0,
+          "transfer_old": 0,
+          "transfer_new": 0
+        }
+      },
+      "r1_panel": {
+        "historical_eligible_single_name_cast_sets": 80,
+        "historical_unique_full_prompts": 5760,
+        "exact_reused_R3_prompts": 0,
+        "overlapping_unordered_four_person_sets_by_R3_split": {
+          "lookup_train": 0,
+          "event_train": 0,
+          "lookup_val": 0,
+          "event_val": 0,
+          "lookup": 0,
+          "event": 0,
+          "transfer_old": 0,
+          "transfer_new": 0
+        }
+      },
+      "r2_train": {
+        "historical_eligible_single_name_cast_sets": 3634,
+        "historical_unique_full_prompts": 7680,
+        "exact_reused_R3_prompts": 0,
+        "overlapping_unordered_four_person_sets_by_R3_split": {
+          "lookup_train": 0,
+          "event_train": 0,
+          "lookup_val": 0,
+          "event_val": 0,
+          "lookup": 0,
+          "event": 0,
+          "transfer_old": 0,
+          "transfer_new": 0
+        }
+      },
+      "r2_val": {
+        "historical_eligible_single_name_cast_sets": 32,
+        "historical_unique_full_prompts": 384,
+        "exact_reused_R3_prompts": 0,
+        "overlapping_unordered_four_person_sets_by_R3_split": {
+          "lookup_train": 0,
+          "event_train": 0,
+          "lookup_val": 0,
+          "event_val": 0,
+          "lookup": 0,
+          "event": 0,
+          "transfer_old": 0,
+          "transfer_new": 0
+        }
+      },
+      "r2_gate": {
+        "historical_eligible_single_name_cast_sets": 99,
+        "historical_unique_full_prompts": 600,
+        "exact_reused_R3_prompts": 0,
+        "overlapping_unordered_four_person_sets_by_R3_split": {
+          "lookup_train": 0,
+          "event_train": 0,
+          "lookup_val": 0,
+          "event_val": 0,
+          "lookup": 0,
+          "event": 0,
+          "transfer_old": 0,
+          "transfer_new": 0
+        }
+      },
+      "r2_transfer": {
+        "historical_eligible_single_name_cast_sets": 0,
+        "historical_unique_full_prompts": 3600,
+        "exact_reused_R3_prompts": 0,
+        "overlapping_unordered_four_person_sets_by_R3_split": {
+          "lookup_train": 0,
+          "event_train": 0,
+          "lookup_val": 0,
+          "event_val": 0,
+          "lookup": 0,
+          "event": 0,
+          "transfer_old": 0,
+          "transfer_new": 0
+        }
+      }
+    },
+    "matched_interventions": {
+      "lookup": {
+        "matched_cases": 200,
+        "order_only_deranges_all_four_positions": 200,
+        "code_only_deranges_all_four_codes": 200,
+        "code_remap_changes_gold": 200
+      },
+      "event": {
+        "matched_cases": 100,
+        "panels": [
+          "active"
+        ],
+        "same_word_bag_swaps_per_panel": 100,
+        "roles_change_code_in_both_directions_per_panel": 100,
+        "lookup_target_distractor_cases_per_panel": {
+          "active": 64
+        }
+      },
+      "transfer": {
+        "matched_cases": 100,
+        "panels": [
+          "old_active",
+          "old_passive",
+          "old_focus",
+          "new_active",
+          "new_passive",
+          "new_focus"
+        ],
+        "same_word_bag_swaps_per_panel": 100,
+        "roles_change_code_in_both_directions_per_panel": 100,
+        "lookup_target_distractor_cases_per_panel": {
+          "old_active": 52,
+          "old_passive": 52,
+          "old_focus": 52,
+          "new_active": 52,
+          "new_passive": 52,
+          "new_focus": 52
+        }
+      }
+    },
+    "BPE_validation": {
+      "tokenizer_sha256": "f510b0215d67b078c08e5c55aa95e059e6987d37aa17a2a82acede57db62cbf0",
+      "token_id_of_digit": {
+        "0": 17,
+        "1": 18,
+        "2": 19,
+        "3": 20
+      },
+      "token_id_after_one_space": {
+        "Ada": 437,
+        "Bea": 452,
+        "Bo": 433,
+        "Cora": 443,
+        "Cy": 459,
+        "Dean": 432,
+        "Eli": 425,
+        "Eva": 431,
+        "Finn": 418,
+        "Gia": 434,
+        "Hugo": 420,
+        "Ida": 467,
+        "Iris": 419,
+        "Jay": 451,
+        "Kai": 430,
+        "Lea": 458,
+        "Liam": 423,
+        "Liv": 456,
+        "Max": 444,
+        "Maya": 448,
+        "Milo": 438,
+        "Nia": 450,
+        "Noah": 447,
+        "Nora": 449,
+        "Omar": 445,
+        "Pia": 424,
+        "Remy": 410,
+        "Rosa": 442,
+        "Theo": 454,
+        "Vera": 453,
+        "Yara": 427,
+        "Zoe": 415
+      },
+      "by_split": {
+        "lookup_train": {
+          "rows": 4096,
+          "min_prompt_tokens": 27,
+          "max_prompt_tokens": 27,
+          "all_four_appended_digits_checked": 16384,
+          "single_token_name_occurrences_checked": 20480
+        },
+        "lookup_val": {
+          "rows": 128,
+          "min_prompt_tokens": 27,
+          "max_prompt_tokens": 27,
+          "all_four_appended_digits_checked": 512,
+          "single_token_name_occurrences_checked": 640
+        },
+        "event_train": {
+          "rows": 4096,
+          "min_prompt_tokens": 33,
+          "max_prompt_tokens": 37,
+          "all_four_appended_digits_checked": 16384,
+          "single_token_name_occurrences_checked": 25600
+        },
+        "event_val": {
+          "rows": 192,
+          "min_prompt_tokens": 33,
+          "max_prompt_tokens": 37,
+          "all_four_appended_digits_checked": 768,
+          "single_token_name_occurrences_checked": 1216
+        },
+        "lookup": {
+          "rows": 600,
+          "min_prompt_tokens": 27,
+          "max_prompt_tokens": 27,
+          "all_four_appended_digits_checked": 2400,
+          "single_token_name_occurrences_checked": 3000
+        },
+        "event": {
+          "rows": 600,
+          "min_prompt_tokens": 33,
+          "max_prompt_tokens": 37,
+          "all_four_appended_digits_checked": 2400,
+          "single_token_name_occurrences_checked": 3800
+        },
+        "transfer": {
+          "rows": 3600,
+          "min_prompt_tokens": 33,
+          "max_prompt_tokens": 40,
+          "all_four_appended_digits_checked": 14400,
+          "single_token_name_occurrences_checked": 22800
+        }
+      },
+      "old_new_whole_prompt_BPE_lengths_equal": 1800
+    }
+  }
+}

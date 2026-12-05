@@ -1,0 +1,3293 @@
+{
+  "schema": "round2-factorial-analysis-v1",
+  "units": {
+    "rates": "Observed percentages use _pct. Contrasts between percentages use _pp (percentage points).",
+    "pair": "A case succeeds only when actor and patient are correct in each of its two swapped worlds.",
+    "world": "Both role answers correct in one story; lookup has its own accuracy.",
+    "errors": "same_person and swapped_role rates divide by the number of worlds.",
+    "probabilities": "The four-option NLL (natural log), summed multiclass Brier and top-choice ECE use the conditional distribution over cast digits 0..3. Ten ECE bins have equal width, left-closed; the last includes 1. ECE is given in percent. Roles pools actor/patient. All pools the three tasks. Option mass retains the full-vocabulary perspective.",
+    "natural": "Validation NLL and PPL come from the final checkpoint on the separate previous-round natural validation corpus.",
+    "factorial": "Full-minus-cut isolates context at fixed role weight. W32-minus-w1 isolates role weighting at fixed context. Interaction = (full32-full1) - (cut32-cut1). All differences are paired within seed.",
+    "bootstrap": "Average each base case's candidate-minus-control difference over the three fixed seeds. Percentile bounds resample matched base_pair_id (100) with replacement, holding both worlds, models and seeds together. A sensitivity analysis resamples the 50 equal-size sampling_block_id twins, always retaining both base cases. No row, seed or role question is treated as an independent case."
+  },
+  "design": {
+    "seeds": [
+      17,
+      41,
+      73
+    ],
+    "gate_pairs": 100,
+    "gate_required": 90,
+    "lookup_required": 180,
+    "bootstrap_reps": 10000,
+    "bootstrap_seed": 12012026,
+    "recipe_priority": [
+      "full-w32",
+      "full-w1",
+      "cut-w32",
+      "cut-w1"
+    ],
+    "stage_counts": {
+      "training_runs": 13,
+      "gate_runs": 13,
+      "transfer_runs": 0
+    }
+  },
+  "gate_decision": {
+    "passing_recipe": null,
+    "all_passing_recipes": [],
+    "probe_recipe": null,
+    "lookup_diagnostic": true,
+    "gate": {
+      "full-w32": [
+        {
+          "seed": 17,
+          "pair_correct": 0,
+          "lookup_correct": 50,
+          "roles_pass": false,
+          "lookup_pass": false,
+          "probe_eligible": false
+        },
+        {
+          "seed": 41,
+          "pair_correct": 0,
+          "lookup_correct": 50,
+          "roles_pass": false,
+          "lookup_pass": false,
+          "probe_eligible": false
+        },
+        {
+          "seed": 73,
+          "pair_correct": 0,
+          "lookup_correct": 50,
+          "roles_pass": false,
+          "lookup_pass": false,
+          "probe_eligible": false
+        }
+      ],
+      "full-w1": [
+        {
+          "seed": 17,
+          "pair_correct": 0,
+          "lookup_correct": 50,
+          "roles_pass": false,
+          "lookup_pass": false,
+          "probe_eligible": false
+        },
+        {
+          "seed": 41,
+          "pair_correct": 0,
+          "lookup_correct": 52,
+          "roles_pass": false,
+          "lookup_pass": false,
+          "probe_eligible": false
+        },
+        {
+          "seed": 73,
+          "pair_correct": 0,
+          "lookup_correct": 49,
+          "roles_pass": false,
+          "lookup_pass": false,
+          "probe_eligible": false
+        }
+      ],
+      "cut-w32": [
+        {
+          "seed": 17,
+          "pair_correct": 0,
+          "lookup_correct": 50,
+          "roles_pass": false,
+          "lookup_pass": false,
+          "probe_eligible": false
+        },
+        {
+          "seed": 41,
+          "pair_correct": 0,
+          "lookup_correct": 50,
+          "roles_pass": false,
+          "lookup_pass": false,
+          "probe_eligible": false
+        },
+        {
+          "seed": 73,
+          "pair_correct": 0,
+          "lookup_correct": 50,
+          "roles_pass": false,
+          "lookup_pass": false,
+          "probe_eligible": false
+        }
+      ],
+      "cut-w1": [
+        {
+          "seed": 17,
+          "pair_correct": 0,
+          "lookup_correct": 50,
+          "roles_pass": false,
+          "lookup_pass": false,
+          "probe_eligible": false
+        },
+        {
+          "seed": 41,
+          "pair_correct": 0,
+          "lookup_correct": 47,
+          "roles_pass": false,
+          "lookup_pass": false,
+          "probe_eligible": false
+        },
+        {
+          "seed": 73,
+          "pair_correct": 0,
+          "lookup_correct": 49,
+          "roles_pass": false,
+          "lookup_pass": false,
+          "probe_eligible": false
+        }
+      ]
+    },
+    "paired_training": {
+      "17": {
+        "targets": 2069002,
+        "natural_targets": 589824,
+        "role_digits": 27648,
+        "lookup_digits": 9216,
+        "steps": 1536,
+        "init_sha256": "e2fdb3ae8ad2f47a40b03b3bc8663557676172453a5c8333ae818189840e978f",
+        "target_hash": "1733e611c99b9fbc11c3f828ba339adbbd8d127fbecaaa5f3c43fa66fc1232ad",
+        "schedule_hash": "688cc71b1e71ad5f8b1efd080bf598b230595948bb3b5a1e2184c063c083f823",
+        "seal_sha256": "ffa53899cb77e26498906e939644ded0bb3534e29ad83d15fd132340b7d03a09"
+      },
+      "41": {
+        "targets": 2068888,
+        "natural_targets": 589824,
+        "role_digits": 27648,
+        "lookup_digits": 9216,
+        "steps": 1536,
+        "init_sha256": "01f02c319258148621e3af5960c8b1f530f647d973638fa1f4d73ccdaa229435",
+        "target_hash": "327d465aaa5f945fb2c736e58ef14371cc0f7fa8e1dce532b95bdb9d9d4a31c2",
+        "schedule_hash": "e17244eae4c4204e606932289c58a34395b40449bab2070dc28d2c48f518e65e",
+        "seal_sha256": "ffa53899cb77e26498906e939644ded0bb3534e29ad83d15fd132340b7d03a09"
+      },
+      "73": {
+        "targets": 2068999,
+        "natural_targets": 589824,
+        "role_digits": 27648,
+        "lookup_digits": 9216,
+        "steps": 1536,
+        "init_sha256": "88a788ff3028ac2b50df987d66792719c1341e741408d19152b7f371e6599e77",
+        "target_hash": "30eab9227e89720793bc6e4f6a086122e30babeb0496f1b5392fd15a6184a849",
+        "schedule_hash": "fedaea2c41003b7fad01b91cc55cec887675a43a912f4ca90d0f33f0580f05dc",
+        "seal_sha256": "ffa53899cb77e26498906e939644ded0bb3534e29ad83d15fd132340b7d03a09"
+      }
+    }
+  },
+  "matched_training_check": true,
+  "factorial_by_recipe": {
+    "full-w32": {
+      "pair_pct": {
+        "mean": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "world_pct": {
+        "mean": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "same_person_error_pct": {
+        "mean": 100.0,
+        "min": 100.0,
+        "max": 100.0
+      },
+      "swapped_role_error_pct": {
+        "mean": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "actor_pct": {
+        "mean": 25.0,
+        "min": 25.0,
+        "max": 25.0
+      },
+      "patient_pct": {
+        "mean": 25.0,
+        "min": 25.0,
+        "max": 25.0
+      },
+      "lookup_pct": {
+        "mean": 25.0,
+        "min": 25.0,
+        "max": 25.0
+      },
+      "actor_nll": {
+        "mean": 1.3873317950297304,
+        "min": 1.386601030169155,
+        "max": 1.3882708901627598
+      },
+      "actor_brier": {
+        "mean": 0.7505320269051703,
+        "min": 0.7501524865236623,
+        "max": 0.7510347344435657
+      },
+      "actor_ece10_pct": {
+        "mean": 1.5230711589024917,
+        "min": 0.7223154473509314,
+        "max": 2.692592075492378
+      },
+      "actor_confidence_pct": {
+        "mean": 26.523071158902493,
+        "min": 25.72231544735093,
+        "max": 27.692592075492378
+      },
+      "actor_valid_mass_pct": {
+        "mean": 99.91327713582409,
+        "min": 99.90708203079909,
+        "max": 99.91657792936316
+      },
+      "patient_nll": {
+        "mean": 1.3873344693608816,
+        "min": 1.3866093055146953,
+        "max": 1.38824789116517
+      },
+      "patient_brier": {
+        "mean": 0.7505334531076078,
+        "min": 0.7501565437535415,
+        "max": 0.751022403177074
+      },
+      "patient_ece10_pct": {
+        "mean": 1.524691643472578,
+        "min": 0.7219122256885275,
+        "max": 2.6993117242230165
+      },
+      "patient_confidence_pct": {
+        "mean": 26.52469164347258,
+        "min": 25.721912225688527,
+        "max": 27.699311724223012
+      },
+      "patient_valid_mass_pct": {
+        "mean": 99.91326404183019,
+        "min": 99.90703081739312,
+        "max": 99.91655219822482
+      },
+      "lookup_nll": {
+        "mean": 1.3872249682625093,
+        "min": 1.3865530634977725,
+        "max": 1.3881265251265023
+      },
+      "lookup_brier": {
+        "mean": 0.7504717995879115,
+        "min": 0.7501290316512332,
+        "max": 0.7509474533355052
+      },
+      "lookup_ece10_pct": {
+        "mean": 1.5190536314961642,
+        "min": 0.7097469296186902,
+        "max": 2.656170363757082
+      },
+      "lookup_confidence_pct": {
+        "mean": 26.519053631496163,
+        "min": 25.70974692961869,
+        "max": 27.65617036375708
+      },
+      "lookup_valid_mass_pct": {
+        "mean": 99.91297190892503,
+        "min": 99.90683256861001,
+        "max": 99.91613868338996
+      },
+      "roles_nll": {
+        "mean": 1.387333132195306,
+        "min": 1.3866051678419251,
+        "max": 1.388259390663965
+      },
+      "roles_brier": {
+        "mean": 0.7505327400063891,
+        "min": 0.7501545151386019,
+        "max": 0.7510285688103199
+      },
+      "roles_ece10_pct": {
+        "mean": 1.5238814011875348,
+        "min": 0.7221138365197295,
+        "max": 2.6959518998576972
+      },
+      "roles_confidence_pct": {
+        "mean": 26.523881401187534,
+        "min": 25.72211383651973,
+        "max": 27.695951899857697
+      },
+      "roles_valid_mass_pct": {
+        "mean": 99.91327058882716,
+        "min": 99.9070564240961,
+        "max": 99.916565063794
+      },
+      "all_nll": {
+        "mean": 1.3872970775510405,
+        "min": 1.3865877997272076,
+        "max": 1.3882151021514775
+      },
+      "all_brier": {
+        "mean": 0.7505124265335632,
+        "min": 0.7501460206428122,
+        "max": 0.751001530318715
+      },
+      "all_ece10_pct": {
+        "mean": 1.5222721446237444,
+        "min": 0.717991534219383,
+        "max": 2.6826913878241587
+      },
+      "all_confidence_pct": {
+        "mean": 26.522272144623745,
+        "min": 25.717991534219387,
+        "max": 27.68269138782416
+      },
+      "all_valid_mass_pct": {
+        "mean": 99.91317102885978,
+        "min": 99.90698180560075,
+        "max": 99.91642293699265
+      },
+      "natural_val_nll": {
+        "mean": 4.1710341044524695,
+        "min": 4.158014642500634,
+        "max": 4.1797872680039125
+      },
+      "natural_val_ppl": {
+        "mean": 64.78525798199743,
+        "min": 63.944443912101555,
+        "max": 65.35194928453751
+      }
+    },
+    "full-w1": {
+      "pair_pct": {
+        "mean": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "world_pct": {
+        "mean": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "same_person_error_pct": {
+        "mean": 98.83333333333333,
+        "min": 97.0,
+        "max": 100.0
+      },
+      "swapped_role_error_pct": {
+        "mean": 0.16666666666666666,
+        "min": 0.0,
+        "max": 0.5
+      },
+      "actor_pct": {
+        "mean": 24.0,
+        "min": 23.5,
+        "max": 25.0
+      },
+      "patient_pct": {
+        "mean": 23.833333333333332,
+        "min": 23.0,
+        "max": 25.0
+      },
+      "lookup_pct": {
+        "mean": 25.166666666666668,
+        "min": 24.5,
+        "max": 26.0
+      },
+      "actor_nll": {
+        "mean": 1.3876817596338793,
+        "min": 1.38699349557446,
+        "max": 1.3886471277926713
+      },
+      "actor_brier": {
+        "mean": 0.7507116896468714,
+        "min": 0.7503543647360827,
+        "max": 0.7512163625492998
+      },
+      "actor_ece10_pct": {
+        "mean": 2.604251190773612,
+        "min": 2.4237359943235046,
+        "max": 2.7905775915615045
+      },
+      "actor_confidence_pct": {
+        "mean": 26.604251190773613,
+        "min": 25.923735994323504,
+        "max": 27.790577591561505
+      },
+      "actor_valid_mass_pct": {
+        "mean": 99.8628343489629,
+        "min": 99.84311263178088,
+        "max": 99.88846930528248
+      },
+      "patient_nll": {
+        "mean": 1.3876741743930074,
+        "min": 1.3867883855893353,
+        "max": 1.3888139055972937
+      },
+      "patient_brier": {
+        "mean": 0.7507103267849285,
+        "min": 0.7502497402670418,
+        "max": 0.751306172795735
+      },
+      "patient_ece10_pct": {
+        "mean": 2.750127633024572,
+        "min": 2.385001949470362,
+        "max": 3.0944441897946464
+      },
+      "patient_confidence_pct": {
+        "mean": 26.583460966357904,
+        "min": 25.88500194947036,
+        "max": 27.770936759808706
+      },
+      "patient_valid_mass_pct": {
+        "mean": 99.86273006077715,
+        "min": 99.84291994424522,
+        "max": 99.88856993652317
+      },
+      "lookup_nll": {
+        "mean": 1.387393554331678,
+        "min": 1.3869741656282688,
+        "max": 1.3878806999977087
+      },
+      "lookup_brier": {
+        "mean": 0.7505335907414789,
+        "min": 0.7503168861679542,
+        "max": 0.7507936561731543
+      },
+      "lookup_ece10_pct": {
+        "mean": 1.4840357570146254,
+        "min": 0.003972147765306799,
+        "max": 2.45948505529322
+      },
+      "lookup_confidence_pct": {
+        "mean": 26.650702423681295,
+        "min": 26.00397214776531,
+        "max": 27.45948505529322
+      },
+      "lookup_valid_mass_pct": {
+        "mean": 99.86063467795321,
+        "min": 99.84640083902282,
+        "max": 99.88627133055802
+      },
+      "roles_nll": {
+        "mean": 1.3876779670134434,
+        "min": 1.3868909405818977,
+        "max": 1.3887305166949824
+      },
+      "roles_brier": {
+        "mean": 0.7507110082159,
+        "min": 0.7503020525015622,
+        "max": 0.7512612676725174
+      },
+      "roles_ece10_pct": {
+        "mean": 2.6771894118990915,
+        "min": 2.4043689718969334,
+        "max": 2.846442088115237
+      },
+      "roles_confidence_pct": {
+        "mean": 26.59385607856576,
+        "min": 25.904368971896936,
+        "max": 27.780757175685107
+      },
+      "roles_valid_mass_pct": {
+        "mean": 99.86278220487002,
+        "min": 99.84301628801305,
+        "max": 99.88851962090283
+      },
+      "all_nll": {
+        "mean": 1.3875831627861883,
+        "min": 1.387220860387168,
+        "max": 1.388262276919674
+      },
+      "all_brier": {
+        "mean": 0.7506518690577596,
+        "min": 0.7504659203920929,
+        "max": 0.751004255076121
+      },
+      "all_ece10_pct": {
+        "mean": 2.2794715269376034,
+        "min": 1.898952107998594,
+        "max": 2.6736664688878102
+      },
+      "all_confidence_pct": {
+        "mean": 26.612804860270938,
+        "min": 26.065618774665257,
+        "max": 27.673666468887813
+      },
+      "all_valid_mass_pct": {
+        "mean": 99.86206636256442,
+        "min": 99.84414447168298,
+        "max": 99.88777019078789
+      },
+      "natural_val_nll": {
+        "mean": 4.116159536732749,
+        "min": 4.0973387317852765,
+        "max": 4.129291417248827
+      },
+      "natural_val_ppl": {
+        "mean": 61.32897903224566,
+        "min": 60.17991939396163,
+        "max": 62.133880336820845
+      }
+    },
+    "cut-w32": {
+      "pair_pct": {
+        "mean": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "world_pct": {
+        "mean": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "same_person_error_pct": {
+        "mean": 100.0,
+        "min": 100.0,
+        "max": 100.0
+      },
+      "swapped_role_error_pct": {
+        "mean": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "actor_pct": {
+        "mean": 25.0,
+        "min": 25.0,
+        "max": 25.0
+      },
+      "patient_pct": {
+        "mean": 24.666666666666668,
+        "min": 24.0,
+        "max": 25.0
+      },
+      "lookup_pct": {
+        "mean": 25.0,
+        "min": 25.0,
+        "max": 25.0
+      },
+      "actor_nll": {
+        "mean": 1.3876621824560484,
+        "min": 1.3866744098144077,
+        "max": 1.3891054099403581
+      },
+      "actor_brier": {
+        "mean": 0.7507129181211308,
+        "min": 0.7501901916144917,
+        "max": 0.7514977790324694
+      },
+      "actor_ece10_pct": {
+        "mean": 1.5760698142578133,
+        "min": 0.6494777738273794,
+        "max": 2.9049700549737976
+      },
+      "actor_confidence_pct": {
+        "mean": 26.576069814257817,
+        "min": 25.64947777382738,
+        "max": 27.9049700549738
+      },
+      "actor_valid_mass_pct": {
+        "mean": 99.9057906960124,
+        "min": 99.90512302990227,
+        "max": 99.90681736941191
+      },
+      "patient_nll": {
+        "mean": 1.3875831024411098,
+        "min": 1.3866346444120552,
+        "max": 1.3888569416185335
+      },
+      "patient_brier": {
+        "mean": 0.7506685970738793,
+        "min": 0.7501702991809406,
+        "max": 0.7513584629868376
+      },
+      "patient_ece10_pct": {
+        "mean": 1.9093540195821292,
+        "min": 1.1739669913842778,
+        "max": 2.903223271724857
+      },
+      "patient_confidence_pct": {
+        "mean": 26.576020686248796,
+        "min": 25.650871795637254,
+        "max": 27.90322327172486
+      },
+      "patient_valid_mass_pct": {
+        "mean": 99.90578780815777,
+        "min": 99.90513555631274,
+        "max": 99.90680253565037
+      },
+      "lookup_nll": {
+        "mean": 1.3866420690594847,
+        "min": 1.3864301528991243,
+        "max": 1.3870279117783217
+      },
+      "lookup_brier": {
+        "mean": 0.7501568466113452,
+        "min": 0.7500267746170373,
+        "max": 0.7503577708473034
+      },
+      "lookup_ece10_pct": {
+        "mean": 1.564779929706762,
+        "min": 0.6573673298328019,
+        "max": 2.865844015273346
+      },
+      "lookup_confidence_pct": {
+        "mean": 26.56477992970676,
+        "min": 25.6573673298328,
+        "max": 27.865844015273346
+      },
+      "lookup_valid_mass_pct": {
+        "mean": 99.90550080394446,
+        "min": 99.90463005798243,
+        "max": 99.90632677302801
+      },
+      "roles_nll": {
+        "mean": 1.3876226424485791,
+        "min": 1.3866545271132316,
+        "max": 1.388981175779446
+      },
+      "roles_brier": {
+        "mean": 0.7506907575975051,
+        "min": 0.7501802453977162,
+        "max": 0.7514281210096534
+      },
+      "roles_ece10_pct": {
+        "mean": 1.7427119169199712,
+        "min": 1.1501747847323163,
+        "max": 2.904096663349327
+      },
+      "roles_confidence_pct": {
+        "mean": 26.576045250253305,
+        "min": 25.650174784732314,
+        "max": 27.904096663349325
+      },
+      "roles_valid_mass_pct": {
+        "mean": 99.90578925208509,
+        "min": 99.9051292931075,
+        "max": 99.90680995253115
+      },
+      "all_nll": {
+        "mean": 1.3872957846522145,
+        "min": 1.3865923989091573,
+        "max": 1.3881308348193386
+      },
+      "all_brier": {
+        "mean": 0.7505127872687852,
+        "min": 0.7501488283883757,
+        "max": 0.7509610055454481
+      },
+      "all_ece10_pct": {
+        "mean": 1.6834012545155683,
+        "min": 0.9859056330991447,
+        "max": 2.8913457806573337
+      },
+      "all_confidence_pct": {
+        "mean": 26.57229014340446,
+        "min": 25.652572299765815,
+        "max": 27.891345780657335
+      },
+      "all_valid_mass_pct": {
+        "mean": 99.90569310270489,
+        "min": 99.90516235973857,
+        "max": 99.90664889269677
+      },
+      "natural_val_nll": {
+        "mean": 4.162177987473003,
+        "min": 4.154059686758412,
+        "max": 4.176722243377373
+      },
+      "natural_val_ppl": {
+        "mean": 64.21464087662065,
+        "min": 63.69204590693204,
+        "max": 65.15195060759498
+      }
+    },
+    "cut-w1": {
+      "pair_pct": {
+        "mean": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "world_pct": {
+        "mean": 0.3333333333333333,
+        "min": 0.0,
+        "max": 1.0
+      },
+      "same_person_error_pct": {
+        "mean": 98.16666666666667,
+        "min": 96.5,
+        "max": 100.0
+      },
+      "swapped_role_error_pct": {
+        "mean": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "actor_pct": {
+        "mean": 26.0,
+        "min": 25.0,
+        "max": 27.0
+      },
+      "patient_pct": {
+        "mean": 24.833333333333332,
+        "min": 24.0,
+        "max": 25.5
+      },
+      "lookup_pct": {
+        "mean": 24.333333333333332,
+        "min": 23.5,
+        "max": 25.0
+      },
+      "actor_nll": {
+        "mean": 1.3877548436023783,
+        "min": 1.3865299943511689,
+        "max": 1.3892039250774266
+      },
+      "actor_brier": {
+        "mean": 0.7507579142573501,
+        "min": 0.7501258485093056,
+        "max": 0.7515131692692053
+      },
+      "actor_ece10_pct": {
+        "mean": 1.2034866054622435,
+        "min": 0.32553492997134204,
+        "max": 2.6219747628041272
+      },
+      "actor_confidence_pct": {
+        "mean": 26.761519856388073,
+        "min": 26.325534929971344,
+        "max": 27.62197476280413
+      },
+      "actor_valid_mass_pct": {
+        "mean": 99.84524981984612,
+        "min": 99.83190653750209,
+        "max": 99.85267280859294
+      },
+      "patient_nll": {
+        "mean": 1.3876478114252766,
+        "min": 1.3866466867480143,
+        "max": 1.3888444076628232
+      },
+      "patient_brier": {
+        "mean": 0.7507019316040274,
+        "min": 0.7501841662649773,
+        "max": 0.7513223131567554
+      },
+      "patient_ece10_pct": {
+        "mean": 1.9244258144861084,
+        "min": 0.8521854955504005,
+        "max": 2.6132408349352048
+      },
+      "patient_confidence_pct": {
+        "mean": 26.757759147819442,
+        "min": 26.30785111297272,
+        "max": 27.613240834935205
+      },
+      "patient_valid_mass_pct": {
+        "mean": 99.84514798045797,
+        "min": 99.83181885471244,
+        "max": 99.85269805292786
+      },
+      "lookup_nll": {
+        "mean": 1.3868686375613797,
+        "min": 1.385425246054944,
+        "max": 1.3879844542656214
+      },
+      "lookup_brier": {
+        "mean": 0.7502822002721216,
+        "min": 0.7495172858752048,
+        "max": 0.7508735752553105
+      },
+      "lookup_ece10_pct": {
+        "mean": 2.0879449241490344,
+        "min": 1.6518554314157723,
+        "max": 2.7716297608915417
+      },
+      "lookup_confidence_pct": {
+        "mean": 26.421278257482367,
+        "min": 26.151855431415772,
+        "max": 26.840349580139787
+      },
+      "lookup_valid_mass_pct": {
+        "mean": 99.8425729868585,
+        "min": 99.8284330692012,
+        "max": 99.85042208282876
+      },
+      "roles_nll": {
+        "mean": 1.3877013275138275,
+        "min": 1.3865883405495916,
+        "max": 1.3890241663701248
+      },
+      "roles_brier": {
+        "mean": 0.7507299229306889,
+        "min": 0.7501550073871414,
+        "max": 0.7514177412129804
+      },
+      "roles_ece10_pct": {
+        "mean": 1.342972835437089,
+        "min": 0.09461768596956974,
+        "max": 2.617607798869666
+      },
+      "roles_confidence_pct": {
+        "mean": 26.759639502103752,
+        "min": 26.31669302147203,
+        "max": 27.617607798869663
+      },
+      "roles_valid_mass_pct": {
+        "mean": 99.84519890015206,
+        "min": 99.83186269610727,
+        "max": 99.8526854307604
+      },
+      "all_nll": {
+        "mean": 1.3874237641963447,
+        "min": 1.3870537117882684,
+        "max": 1.3878245262650646
+      },
+      "all_brier": {
+        "mean": 0.7505806820444997,
+        "min": 0.7503945300098644,
+        "max": 0.7507842561003886
+      },
+      "all_ece10_pct": {
+        "mean": 1.5912968650077375,
+        "min": 0.9869550442768937,
+        "max": 2.358521725959707
+      },
+      "all_confidence_pct": {
+        "mean": 26.646852420563295,
+        "min": 26.261747158119945,
+        "max": 27.35852172595971
+      },
+      "all_valid_mass_pct": {
+        "mean": 99.84432359572088,
+        "min": 99.83071948713858,
+        "max": 99.85141155668879
+      },
+      "natural_val_nll": {
+        "mean": 4.1313662697159526,
+        "min": 4.117683189313973,
+        "max": 4.138861737560494
+      },
+      "natural_val_ppl": {
+        "mean": 62.265849452336006,
+        "min": 61.4167862396675,
+        "max": 62.73137602598587
+      }
+    }
+  },
+  "factorial_contrasts": {
+    "full_minus_cut_at_w1": {
+      "by_seed": {
+        "17": {
+          "pair_pp": 0.0,
+          "world_pp": 0.0,
+          "same_person_error_pp": 0.0,
+          "swapped_role_error_pp": 0.0,
+          "actor_pp": 0.0,
+          "patient_pp": 0.0,
+          "lookup_pp": 0.0,
+          "actor_nll": -0.0005567972847553282,
+          "actor_brier": -0.0002968067199055069,
+          "actor_ece10_pp": 0.1686028287573773,
+          "actor_confidence_pp": 0.16860282875737553,
+          "actor_valid_mass_pp": 0.05656276778039171,
+          "patient_nll": -3.0502065529569578e-05,
+          "patient_brier": -1.614036102037808e-05,
+          "patient_ece10_pp": 0.1576959248735017,
+          "patient_confidence_pp": 0.15769592487350081,
+          "patient_valid_mass_pp": 0.05675108181073085,
+          "lookup_nll": 0.0019005513141130415,
+          "lookup_brier": 0.0009729440081231999,
+          "lookup_ece10_pp": 0.6191354751534306,
+          "lookup_confidence_pp": 0.6191354751534348,
+          "lookup_valid_mass_pp": 0.05783826135682091,
+          "roles_nll": -0.0002936496751424489,
+          "roles_brier": -0.000156473540462998,
+          "roles_ece10_pp": 0.1631493768154395,
+          "roles_confidence_pp": 0.1631493768154435,
+          "roles_valid_mass_pp": 0.05665692479556128,
+          "all_nll": 0.00043775065460938123,
+          "all_brier": 0.00021999897573243832,
+          "all_ece10_pp": 0.3151447429281031,
+          "all_confidence_pp": 0.31514474292810135,
+          "all_valid_mass_pp": 0.05705070364930975,
+          "natural_val_nll": -0.009570320311667047,
+          "natural_val_ppl": -0.5974956891650223
+        },
+        "41": {
+          "pair_pp": 0.0,
+          "world_pp": 0.0,
+          "same_person_error_pp": 1.5,
+          "swapped_role_error_pp": 0.0,
+          "actor_pp": -3.5,
+          "patient_pp": -2.5,
+          "lookup_pp": 2.5,
+          "actor_nll": 0.0008746611833376772,
+          "actor_brier": 0.0004384931459260333,
+          "actor_ece10_pp": 1.9354898628245671,
+          "actor_confidence_pp": -0.23860988995291166,
+          "actor_valid_mass_pp": 0.005750996382005269,
+          "patient_nll": 0.0007735452443793367,
+          "patient_brier": 0.0003909010270315427,
+          "patient_ece10_pp": 2.2422586942442457,
+          "patient_confidence_pp": -0.25774130575575427,
+          "patient_valid_mass_pp": 0.005773267829425777,
+          "lookup_nll": -0.001010288637352641,
+          "lookup_brier": -0.000556689087356288,
+          "lookup_ece10_pp": -2.767657613126235,
+          "lookup_confidence_pp": -0.2676576131262287,
+          "lookup_valid_mass_pp": -0.001190218549936617,
+          "roles_nll": 0.0008241032138585069,
+          "roles_brier": 0.00041469708647901005,
+          "roles_ece10_pp": 2.7518244021456675,
+          "roles_confidence_pp": -0.2481755978543312,
+          "roles_valid_mass_pp": 0.005762132105701312,
+          "all_nll": 0.0002126392634544949,
+          "all_brier": 9.090169520042934e-05,
+          "all_ece10_pp": 0.9119970637217003,
+          "all_confidence_pp": -0.25466960294496843,
+          "all_valid_mass_pp": 0.0034446818871458618,
+          "natural_val_nll": -0.020344457528696402,
+          "natural_val_ppl": -1.236866845705869
+        },
+        "73": {
+          "pair_pp": 0.0,
+          "world_pp": -1.0,
+          "same_person_error_pp": 0.5,
+          "swapped_role_error_pp": 0.5,
+          "actor_pp": -2.5,
+          "patient_pp": -0.5,
+          "lookup_pp": 0.0,
+          "actor_nll": -0.0005371158040792245,
+          "actor_brier": -0.0002803602574565911,
+          "actor_ece10_pp": 2.0982010643521627,
+          "actor_confidence_pp": -0.40179893564783953,
+          "actor_valid_mass_pp": -0.009560176812058785,
+          "patient_nll": -0.0006639542756567973,
+          "patient_brier": -0.0003495751233079103,
+          "patient_ece10_pp": 0.07715083649764187,
+          "patient_confidence_pp": -0.42284916350235946,
+          "patient_valid_mass_pp": -0.009778108682638731,
+          "lookup_nll": 0.0006844876341349782,
+          "lookup_brier": 0.0003379164873048568,
+          "lookup_ece10_pp": 0.3367946365695771,
+          "lookup_confidence_pp": 0.3367946365695822,
+          "lookup_valid_mass_pp": -0.002462969522724734,
+          "roles_nll": -0.000600535039868122,
+          "roles_brier": -0.0003149676903823062,
+          "roles_ece10_pp": 1.0876759504249025,
+          "roles_confidence_pp": -0.41232404957509416,
+          "roles_valid_mass_pp": -0.009669142747355863,
+          "all_nll": -0.00017219414853375525,
+          "all_brier": -9.733963115321487e-05,
+          "all_ece10_pp": 0.837382179139794,
+          "all_confidence_pp": -0.1626178208602056,
+          "all_valid_mass_pp": -0.0072670850058074166,
+          "natural_val_nll": -0.01570542110924844,
+          "natural_val_ppl": -0.9762487254001542
+        }
+      },
+      "across_three_paired_seeds": {
+        "pair_pp": {
+          "mean": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "world_pp": {
+          "mean": -0.3333333333333333,
+          "min": -1.0,
+          "max": 0.0
+        },
+        "same_person_error_pp": {
+          "mean": 0.6666666666666666,
+          "min": 0.0,
+          "max": 1.5
+        },
+        "swapped_role_error_pp": {
+          "mean": 0.16666666666666666,
+          "min": 0.0,
+          "max": 0.5
+        },
+        "actor_pp": {
+          "mean": -2.0,
+          "min": -3.5,
+          "max": 0.0
+        },
+        "patient_pp": {
+          "mean": -1.0,
+          "min": -2.5,
+          "max": 0.0
+        },
+        "lookup_pp": {
+          "mean": 0.8333333333333334,
+          "min": 0.0,
+          "max": 2.5
+        },
+        "actor_nll": {
+          "mean": -7.308396849895853e-05,
+          "min": -0.0005567972847553282,
+          "max": 0.0008746611833376772
+        },
+        "actor_brier": {
+          "mean": -4.6224610478688234e-05,
+          "min": -0.0002968067199055069,
+          "max": 0.0004384931459260333
+        },
+        "actor_ece10_pp": {
+          "mean": 1.400764585311369,
+          "min": 0.1686028287573773,
+          "max": 2.0982010643521627
+        },
+        "actor_confidence_pp": {
+          "mean": -0.15726866561445854,
+          "min": -0.40179893564783953,
+          "max": 0.16860282875737553
+        },
+        "actor_valid_mass_pp": {
+          "mean": 0.017584529116779397,
+          "min": -0.009560176812058785,
+          "max": 0.05656276778039171
+        },
+        "patient_nll": {
+          "mean": 2.6362967730989933e-05,
+          "min": -0.0006639542756567973,
+          "max": 0.0007735452443793367
+        },
+        "patient_brier": {
+          "mean": 8.395180901084784e-06,
+          "min": -0.0003495751233079103,
+          "max": 0.0003909010270315427
+        },
+        "patient_ece10_pp": {
+          "mean": 0.8257018185384631,
+          "min": 0.07715083649764187,
+          "max": 2.2422586942442457
+        },
+        "patient_confidence_pp": {
+          "mean": -0.17429818146153764,
+          "min": -0.42284916350235946,
+          "max": 0.15769592487350081
+        },
+        "patient_valid_mass_pp": {
+          "mean": 0.017582080319172633,
+          "min": -0.009778108682638731,
+          "max": 0.05675108181073085
+        },
+        "lookup_nll": {
+          "mean": 0.0005249167702984595,
+          "min": -0.001010288637352641,
+          "max": 0.0019005513141130415
+        },
+        "lookup_brier": {
+          "mean": 0.00025139046935725623,
+          "min": -0.000556689087356288,
+          "max": 0.0009729440081231999
+        },
+        "lookup_ece10_pp": {
+          "mean": -0.6039091671344091,
+          "min": -2.767657613126235,
+          "max": 0.6191354751534306
+        },
+        "lookup_confidence_pp": {
+          "mean": 0.22942416619892944,
+          "min": -0.2676576131262287,
+          "max": 0.6191354751534348
+        },
+        "lookup_valid_mass_pp": {
+          "mean": 0.01806169109471985,
+          "min": -0.002462969522724734,
+          "max": 0.05783826135682091
+        },
+        "roles_nll": {
+          "mean": -2.3360500384021304e-05,
+          "min": -0.000600535039868122,
+          "max": 0.0008241032138585069
+        },
+        "roles_brier": {
+          "mean": -1.891471478876472e-05,
+          "min": -0.0003149676903823062,
+          "max": 0.00041469708647901005
+        },
+        "roles_ece10_pp": {
+          "mean": 1.334216576462003,
+          "min": 0.1631493768154395,
+          "max": 2.7518244021456675
+        },
+        "roles_confidence_pp": {
+          "mean": -0.16578342353799394,
+          "min": -0.41232404957509416,
+          "max": 0.1631493768154435
+        },
+        "roles_valid_mass_pp": {
+          "mean": 0.01758330471796891,
+          "min": -0.009669142747355863,
+          "max": 0.05665692479556128
+        },
+        "all_nll": {
+          "mean": 0.00015939858984337363,
+          "min": -0.00017219414853375525,
+          "max": 0.00043775065460938123
+        },
+        "all_brier": {
+          "mean": 7.118701325988426e-05,
+          "min": -9.733963115321487e-05,
+          "max": 0.00021999897573243832
+        },
+        "all_ece10_pp": {
+          "mean": 0.6881746619298658,
+          "min": 0.3151447429281031,
+          "max": 0.9119970637217003
+        },
+        "all_confidence_pp": {
+          "mean": -0.03404756029235756,
+          "min": -0.25466960294496843,
+          "max": 0.31514474292810135
+        },
+        "all_valid_mass_pp": {
+          "mean": 0.0177427668435494,
+          "min": -0.0072670850058074166,
+          "max": 0.05705070364930975
+        },
+        "natural_val_nll": {
+          "mean": -0.015206732983203963,
+          "min": -0.020344457528696402,
+          "max": -0.009570320311667047
+        },
+        "natural_val_ppl": {
+          "mean": -0.9368704200903485,
+          "min": -1.236866845705869,
+          "max": -0.5974956891650223
+        }
+      }
+    },
+    "full_minus_cut_at_w32": {
+      "by_seed": {
+        "17": {
+          "pair_pp": 0.0,
+          "world_pp": 0.0,
+          "same_person_error_pp": 0.0,
+          "swapped_role_error_pp": 0.0,
+          "actor_pp": 0.0,
+          "patient_pp": 1.0,
+          "lookup_pp": 0.0,
+          "actor_nll": -7.337964525278018e-05,
+          "actor_brier": -3.770509082945406e-05,
+          "actor_ece10_pp": 0.07283767352355208,
+          "actor_confidence_pp": 0.07283767352355142,
+          "actor_valid_mass_pp": 0.00976055995124625,
+          "patient_nll": -2.5338897359894474e-05,
+          "patient_brier": -1.3755427399120279e-05,
+          "patient_ece10_pp": -0.9289595699487256,
+          "patient_confidence_pp": 0.07104043005127281,
+          "patient_valid_mass_pp": 0.009749662574449758,
+          "lookup_nll": 8.492099676371545e-05,
+          "lookup_brier": 4.303728153831621e-05,
+          "lookup_ece10_pp": 0.05237959978588835,
+          "lookup_confidence_pp": 0.05237959978588691,
+          "lookup_valid_mass_pp": 0.00981191036194673,
+          "roles_nll": -4.935927130644835e-05,
+          "roles_brier": -2.573025911434268e-05,
+          "roles_ece10_pp": -0.4280609482125868,
+          "roles_confidence_pp": 0.07193905178741389,
+          "roles_valid_mass_pp": 0.009755111262848004,
+          "all_nll": -4.5991819497270825e-06,
+          "all_brier": -2.8077455634933912e-06,
+          "all_ece10_pp": -0.2679140988797617,
+          "all_confidence_pp": 0.06541923445357156,
+          "all_valid_mass_pp": 0.009774044295880913,
+          "natural_val_nll": 0.00226261021741081,
+          "natural_val_ppl": 0.14451779676663534
+        },
+        "41": {
+          "pair_pp": 0.0,
+          "world_pp": 0.0,
+          "same_person_error_pp": 0.0,
+          "swapped_role_error_pp": 0.0,
+          "actor_pp": 0.0,
+          "patient_pp": 0.0,
+          "lookup_pp": 0.0,
+          "actor_nll": -8.326285610360529e-05,
+          "actor_brier": -4.1923968148505075e-05,
+          "actor_ece10_pp": -0.01945566010809796,
+          "actor_confidence_pp": -0.01945566010809685,
+          "actor_valid_mass_pp": 0.0016503420760187737,
+          "patient_nll": -0.00011150988996067035,
+          "patient_brier": -5.561666165199153e-05,
+          "patient_ece10_pp": -0.021116010878088565,
+          "patient_confidence_pp": -0.021116010878085234,
+          "patient_valid_mass_pp": 0.0016054848828872537,
+          "lookup_nll": -3.2595615067965156e-05,
+          "lookup_brier": -1.8857070307021218e-05,
+          "lookup_ece10_pp": 0.02011515709858247,
+          "lookup_confidence_pp": 0.020115157098580028,
+          "lookup_valid_mass_pp": 0.002202510627583365,
+          "roles_nll": -9.738637303224884e-05,
+          "roles_brier": -4.87703149002483e-05,
+          "roles_ece10_pp": -0.020285835493093263,
+          "roles_confidence_pp": -0.020285835493098148,
+          "roles_valid_mass_pp": 0.0016279134794530137,
+          "all_nll": -7.578945371089496e-05,
+          "all_brier": -3.87992333691356e-05,
+          "all_ece10_pp": -0.006818837962534907,
+          "all_confidence_pp": -0.006818837962541124,
+          "all_valid_mass_pp": 0.0018194458621820786,
+          "natural_val_nll": 0.021240716094450107,
+          "natural_val_ppl": 1.3673348424211866
+        },
+        "73": {
+          "pair_pp": 0.0,
+          "world_pp": 0.0,
+          "same_person_error_pp": 0.0,
+          "swapped_role_error_pp": 0.0,
+          "actor_pp": 0.0,
+          "patient_pp": 0.0,
+          "lookup_pp": 0.0,
+          "actor_nll": -0.0008345197775982971,
+          "actor_brier": -0.0004630445889036716,
+          "actor_ece10_pp": -0.21237797948141957,
+          "actor_confidence_pp": -0.21237797948142045,
+          "actor_valid_mass_pp": 0.011048417407764077,
+          "patient_nll": -0.0006090504533635688,
+          "patient_brier": -0.0003360598097635892,
+          "patient_ece10_pp": -0.20391154750184048,
+          "patient_confidence_pp": -0.20391154750184626,
+          "patient_valid_mass_pp": 0.011073553559896254,
+          "lookup_nll": 0.0016963722273779513,
+          "lookup_brier": 0.0009206787184679044,
+          "lookup_ece10_pp": -0.20967365151626405,
+          "lookup_confidence_pp": -0.20967365151626538,
+          "lookup_valid_mass_pp": 0.010398893952142885,
+          "roles_nll": -0.0007217851154808219,
+          "roles_brier": -0.0003995521993335194,
+          "roles_ece10_pp": -0.2081447634916298,
+          "roles_confidence_pp": -0.20814476349162803,
+          "roles_valid_mass_pp": 0.011060985483837271,
+          "all_nll": 8.426733213884319e-05,
+          "all_brier": 4.05247732668812e-05,
+          "all_ece10_pp": -0.208654392833175,
+          "all_confidence_pp": -0.208654392833175,
+          "all_valid_mass_pp": 0.010840288306610546,
+          "natural_val_nll": 0.0030650246265393477,
+          "natural_val_ppl": 0.1999986769425277
+        }
+      },
+      "across_three_paired_seeds": {
+        "pair_pp": {
+          "mean": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "world_pp": {
+          "mean": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "same_person_error_pp": {
+          "mean": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "swapped_role_error_pp": {
+          "mean": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "actor_pp": {
+          "mean": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "patient_pp": {
+          "mean": 0.3333333333333333,
+          "min": 0.0,
+          "max": 1.0
+        },
+        "lookup_pp": {
+          "mean": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "actor_nll": {
+          "mean": -0.00033038742631822754,
+          "min": -0.0008345197775982971,
+          "max": -7.337964525278018e-05
+        },
+        "actor_brier": {
+          "mean": -0.00018089121596054358,
+          "min": -0.0004630445889036716,
+          "max": -3.770509082945406e-05
+        },
+        "actor_ece10_pp": {
+          "mean": -0.05299865535532181,
+          "min": -0.21237797948141957,
+          "max": 0.07283767352355208
+        },
+        "actor_confidence_pp": {
+          "mean": -0.052998655355321965,
+          "min": -0.21237797948142045,
+          "max": 0.07283767352355142
+        },
+        "actor_valid_mass_pp": {
+          "mean": 0.007486439811676367,
+          "min": 0.0016503420760187737,
+          "max": 0.011048417407764077
+        },
+        "patient_nll": {
+          "mean": -0.00024863308022804453,
+          "min": -0.0006090504533635688,
+          "max": -2.5338897359894474e-05
+        },
+        "patient_brier": {
+          "mean": -0.000135143966271567,
+          "min": -0.0003360598097635892,
+          "max": -1.3755427399120279e-05
+        },
+        "patient_ece10_pp": {
+          "mean": -0.38466237610955156,
+          "min": -0.9289595699487256,
+          "max": -0.021116010878088565
+        },
+        "patient_confidence_pp": {
+          "mean": -0.05132904277621956,
+          "min": -0.20391154750184626,
+          "max": 0.07104043005127281
+        },
+        "patient_valid_mass_pp": {
+          "mean": 0.007476233672411088,
+          "min": 0.0016054848828872537,
+          "max": 0.011073553559896254
+        },
+        "lookup_nll": {
+          "mean": 0.0005828992030245672,
+          "min": -3.2595615067965156e-05,
+          "max": 0.0016963722273779513
+        },
+        "lookup_brier": {
+          "mean": 0.0003149529765663998,
+          "min": -1.8857070307021218e-05,
+          "max": 0.0009206787184679044
+        },
+        "lookup_ece10_pp": {
+          "mean": -0.04572629821059774,
+          "min": -0.20967365151626405,
+          "max": 0.05237959978588835
+        },
+        "lookup_confidence_pp": {
+          "mean": -0.04572629821059948,
+          "min": -0.20967365151626538,
+          "max": 0.05237959978588691
+        },
+        "lookup_valid_mass_pp": {
+          "mean": 0.0074711049805576595,
+          "min": 0.002202510627583365,
+          "max": 0.010398893952142885
+        },
+        "roles_nll": {
+          "mean": -0.00028951025327317303,
+          "min": -0.0007217851154808219,
+          "max": -4.935927130644835e-05
+        },
+        "roles_brier": {
+          "mean": -0.00015801759111603678,
+          "min": -0.0003995521993335194,
+          "max": -2.573025911434268e-05
+        },
+        "roles_ece10_pp": {
+          "mean": -0.21883051573243661,
+          "min": -0.4280609482125868,
+          "max": -0.020285835493093263
+        },
+        "roles_confidence_pp": {
+          "mean": -0.05216384906577076,
+          "min": -0.20814476349162803,
+          "max": 0.07193905178741389
+        },
+        "roles_valid_mass_pp": {
+          "mean": 0.007481336742046096,
+          "min": 0.0016279134794530137,
+          "max": 0.011060985483837271
+        },
+        "all_nll": {
+          "mean": 1.2928988260737146e-06,
+          "min": -7.578945371089496e-05,
+          "max": 8.426733213884319e-05
+        },
+        "all_brier": {
+          "mean": -3.60735221915931e-07,
+          "min": -3.87992333691356e-05,
+          "max": 4.05247732668812e-05
+        },
+        "all_ece10_pp": {
+          "mean": -0.16112910989182386,
+          "min": -0.2679140988797617,
+          "max": -0.006818837962534907
+        },
+        "all_confidence_pp": {
+          "mean": -0.050017998780714855,
+          "min": -0.208654392833175,
+          "max": 0.06541923445357156
+        },
+        "all_valid_mass_pp": {
+          "mean": 0.007477926154891179,
+          "min": 0.0018194458621820786,
+          "max": 0.010840288306610546
+        },
+        "natural_val_nll": {
+          "mean": 0.008856116979466755,
+          "min": 0.00226261021741081,
+          "max": 0.021240716094450107
+        },
+        "natural_val_ppl": {
+          "mean": 0.5706171053767832,
+          "min": 0.14451779676663534,
+          "max": 1.3673348424211866
+        }
+      }
+    },
+    "w32_minus_w1_with_full_context": {
+      "by_seed": {
+        "17": {
+          "pair_pp": 0.0,
+          "world_pp": 0.0,
+          "same_person_error_pp": 0.0,
+          "swapped_role_error_pp": 0.0,
+          "actor_pp": 0.0,
+          "patient_pp": 0.0,
+          "lookup_pp": 0.0,
+          "actor_nll": -0.002046097623516374,
+          "actor_brier": -0.0010638760256375113,
+          "actor_ece10_pp": -2.068262144210573,
+          "actor_confidence_pp": -2.068262144210575,
+          "actor_valid_mass_pp": 0.02810862408067294,
+          "patient_nll": -0.0022046000825983736,
+          "patient_brier": -0.0011496290421935118,
+          "patient_ece10_pp": -2.049024534120179,
+          "patient_confidence_pp": -2.0490245341201785,
+          "patient_valid_mass_pp": 0.027982261701652078,
+          "lookup_nll": -0.0007727338712846255,
+          "lookup_brier": -0.00036119823209479485,
+          "lookup_ece10_pp": -1.74973812567453,
+          "lookup_confidence_pp": -1.7497381256745328,
+          "lookup_valid_mass_pp": 0.02986735283194264,
+          "roles_nll": -0.002125348853057263,
+          "roles_brier": -0.001106752533915567,
+          "roles_ece10_pp": -2.058643339165376,
+          "roles_confidence_pp": -2.0586433391653784,
+          "roles_valid_mass_pp": 0.028045442891169614,
+          "all_nll": -0.0016744771924663837,
+          "all_brier": -0.000858234433308791,
+          "all_ece10_pp": -1.9556749346684272,
+          "all_confidence_pp": -1.9556749346684263,
+          "all_valid_mass_pp": 0.028652746204755886,
+          "natural_val_nll": 0.028723225251806817,
+          "natural_val_ppl": 1.8105635752807103
+        },
+        "41": {
+          "pair_pp": 0.0,
+          "world_pp": 0.0,
+          "same_person_error_pp": 0.5,
+          "swapped_role_error_pp": 0.0,
+          "actor_pp": 1.5,
+          "patient_pp": 2.0,
+          "lookup_pp": -1.0,
+          "actor_nll": -0.00028119077723021135,
+          "actor_brier": -0.00015548190694858466,
+          "actor_ece10_pp": -1.444134032571663,
+          "actor_confidence_pp": 0.05586596742833905,
+          "actor_valid_mass_pp": 0.05016092097373814,
+          "patient_nll": -0.00027402058961412123,
+          "patient_brier": -0.00015365489980112557,
+          "patient_ece10_pp": -1.9415932092884571,
+          "patient_confidence_pp": 0.05840679071154753,
+          "patient_valid_mass_pp": 0.0503305158300833,
+          "lookup_nll": 2.1150534984970548e-05,
+          "lookup_brier": 2.202760904213008e-05,
+          "lookup_ece10_pp": 1.1872714533474136,
+          "lookup_confidence_pp": 0.1872714533474067,
+          "lookup_valid_mass_pp": 0.05760070433119324,
+          "roles_nll": -0.0002776056834221663,
+          "roles_brier": -0.00015456840337491062,
+          "roles_ece10_pp": -1.6928636209300598,
+          "roles_confidence_pp": 0.05713637906994151,
+          "roles_valid_mass_pp": 0.05024571840191072,
+          "all_nll": -0.00017802027728630598,
+          "all_brier": -9.57030659024527e-05,
+          "all_ece10_pp": -0.7328185961709026,
+          "all_confidence_pp": 0.10051473716243109,
+          "all_valid_mass_pp": 0.05269738037836191,
+          "natural_val_nll": 0.07796167106758567,
+          "natural_val_ppl": 4.879461355391591
+        },
+        "73": {
+          "pair_pp": 0.0,
+          "world_pp": 0.0,
+          "same_person_error_pp": 3.0,
+          "swapped_role_error_pp": -0.5,
+          "actor_pp": 1.5,
+          "patient_pp": 1.5,
+          "lookup_pp": 0.5,
+          "actor_nll": 0.001277394588299785,
+          "actor_brier": 0.0006803697074829751,
+          "actor_ece10_pp": 0.2688560811688734,
+          "actor_confidence_pp": 1.7688560811688738,
+          "actor_valid_mass_pp": 0.07305881552915139,
+          "patient_nll": 0.0014595055758346298,
+          "patient_brier": 0.0007726629100321958,
+          "patient_ece10_pp": 0.31430977475265465,
+          "patient_confidence_pp": 1.814309774752651,
+          "patient_valid_mass_pp": 0.07328916562741483,
+          "lookup_nll": 0.0002458251287935642,
+          "lookup_brier": 0.00015379716235086605,
+          "lookup_ece10_pp": 0.6675202957717328,
+          "lookup_confidence_pp": 1.1675202957717268,
+          "lookup_valid_mass_pp": 0.06954363575226807,
+          "roles_nll": 0.0013684500820674295,
+          "roles_brier": 0.000726516308757641,
+          "roles_ece10_pp": 0.2915829279607638,
+          "roles_confidence_pp": 1.7915829279607607,
+          "roles_valid_mass_pp": 0.07317399057829732,
+          "all_nll": 0.0009942417643094004,
+          "all_brier": 0.0005356099266220493,
+          "all_ece10_pp": 0.4168953838977534,
+          "all_confidence_pp": 1.5835620505644208,
+          "all_valid_mass_pp": 0.07196387230294476,
+          "natural_val_nll": 0.05793880683977015,
+          "natural_val_ppl": 3.6788119185830013
+        }
+      },
+      "across_three_paired_seeds": {
+        "pair_pp": {
+          "mean": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "world_pp": {
+          "mean": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "same_person_error_pp": {
+          "mean": 1.1666666666666667,
+          "min": 0.0,
+          "max": 3.0
+        },
+        "swapped_role_error_pp": {
+          "mean": -0.16666666666666666,
+          "min": -0.5,
+          "max": 0.0
+        },
+        "actor_pp": {
+          "mean": 1.0,
+          "min": 0.0,
+          "max": 1.5
+        },
+        "patient_pp": {
+          "mean": 1.1666666666666667,
+          "min": 0.0,
+          "max": 2.0
+        },
+        "lookup_pp": {
+          "mean": -0.16666666666666666,
+          "min": -1.0,
+          "max": 0.5
+        },
+        "actor_nll": {
+          "mean": -0.0003499646041489335,
+          "min": -0.002046097623516374,
+          "max": 0.001277394588299785
+        },
+        "actor_brier": {
+          "mean": -0.00017966274170104027,
+          "min": -0.0010638760256375113,
+          "max": 0.0006803697074829751
+        },
+        "actor_ece10_pp": {
+          "mean": -1.0811800318711209,
+          "min": -2.068262144210573,
+          "max": 0.2688560811688734
+        },
+        "actor_confidence_pp": {
+          "mean": -0.08118003187112066,
+          "min": -2.068262144210575,
+          "max": 1.7688560811688738
+        },
+        "actor_valid_mass_pp": {
+          "mean": 0.05044278686118749,
+          "min": 0.02810862408067294,
+          "max": 0.07305881552915139
+        },
+        "patient_nll": {
+          "mean": -0.000339705032125955,
+          "min": -0.0022046000825983736,
+          "max": 0.0014595055758346298
+        },
+        "patient_brier": {
+          "mean": -0.00017687367732081385,
+          "min": -0.0011496290421935118,
+          "max": 0.0007726629100321958
+        },
+        "patient_ece10_pp": {
+          "mean": -1.225435989551994,
+          "min": -2.049024534120179,
+          "max": 0.31430977475265465
+        },
+        "patient_confidence_pp": {
+          "mean": -0.05876932288532662,
+          "min": -2.0490245341201785,
+          "max": 1.814309774752651
+        },
+        "patient_valid_mass_pp": {
+          "mean": 0.05053398105305007,
+          "min": 0.027982261701652078,
+          "max": 0.07328916562741483
+        },
+        "lookup_nll": {
+          "mean": -0.0001685860691686969,
+          "min": -0.0007727338712846255,
+          "max": 0.0002458251287935642
+        },
+        "lookup_brier": {
+          "mean": -6.179115356726624e-05,
+          "min": -0.00036119823209479485,
+          "max": 0.00015379716235086605
+        },
+        "lookup_ece10_pp": {
+          "mean": 0.03501787448153881,
+          "min": -1.74973812567453,
+          "max": 1.1872714533474136
+        },
+        "lookup_confidence_pp": {
+          "mean": -0.13164879218513312,
+          "min": -1.7497381256745328,
+          "max": 1.1675202957717268
+        },
+        "lookup_valid_mass_pp": {
+          "mean": 0.05233723097180132,
+          "min": 0.02986735283194264,
+          "max": 0.06954363575226807
+        },
+        "roles_nll": {
+          "mean": -0.00034483481813733324,
+          "min": -0.002125348853057263,
+          "max": 0.0013684500820674295
+        },
+        "roles_brier": {
+          "mean": -0.00017826820951094557,
+          "min": -0.001106752533915567,
+          "max": 0.000726516308757641
+        },
+        "roles_ece10_pp": {
+          "mean": -1.1533080107115572,
+          "min": -2.058643339165376,
+          "max": 0.2915829279607638
+        },
+        "roles_confidence_pp": {
+          "mean": -0.06997467737822542,
+          "min": -2.0586433391653784,
+          "max": 1.7915829279607607
+        },
+        "roles_valid_mass_pp": {
+          "mean": 0.05048838395712588,
+          "min": 0.028045442891169614,
+          "max": 0.07317399057829732
+        },
+        "all_nll": {
+          "mean": -0.00028608523514776313,
+          "min": -0.0016744771924663837,
+          "max": 0.0009942417643094004
+        },
+        "all_brier": {
+          "mean": -0.00013944252419639813,
+          "min": -0.000858234433308791,
+          "max": 0.0005356099266220493
+        },
+        "all_ece10_pp": {
+          "mean": -0.7571993823138587,
+          "min": -1.9556749346684272,
+          "max": 0.4168953838977534
+        },
+        "all_confidence_pp": {
+          "mean": -0.0905327156471915,
+          "min": -1.9556749346684263,
+          "max": 1.5835620505644208
+        },
+        "all_valid_mass_pp": {
+          "mean": 0.051104666295354186,
+          "min": 0.028652746204755886,
+          "max": 0.07196387230294476
+        },
+        "natural_val_nll": {
+          "mean": 0.05487456771972088,
+          "min": 0.028723225251806817,
+          "max": 0.07796167106758567
+        },
+        "natural_val_ppl": {
+          "mean": 3.4562789497517676,
+          "min": 1.8105635752807103,
+          "max": 4.879461355391591
+        }
+      }
+    },
+    "w32_minus_w1_with_cut_context": {
+      "by_seed": {
+        "17": {
+          "pair_pp": 0.0,
+          "world_pp": 0.0,
+          "same_person_error_pp": 0.0,
+          "swapped_role_error_pp": 0.0,
+          "actor_pp": 0.0,
+          "patient_pp": -1.0,
+          "lookup_pp": 0.0,
+          "actor_nll": -0.002529515263018922,
+          "actor_brier": -0.001322977654713564,
+          "actor_ece10_pp": -1.9724969889767479,
+          "actor_confidence_pp": -1.9724969889767507,
+          "actor_valid_mass_pp": 0.0749108319098184,
+          "patient_nll": -0.0022097632507680487,
+          "patient_brier": -0.0011520139758147696,
+          "patient_ece10_pp": -0.9623690392979516,
+          "patient_confidence_pp": -1.9623690392979505,
+          "patient_valid_mass_pp": 0.07498368093793317,
+          "lookup_nll": 0.0010428964460647006,
+          "lookup_brier": 0.0005687084944900889,
+          "lookup_ece10_pp": -1.1829822503069876,
+          "lookup_confidence_pp": -1.182982250306985,
+          "lookup_valid_mass_pp": 0.07789370382681682,
+          "roles_nll": -0.0023696392568932634,
+          "roles_brier": -0.0012374958152642224,
+          "roles_ece10_pp": -1.4674330141373497,
+          "roles_confidence_pp": -1.9674330141373488,
+          "roles_valid_mass_pp": 0.07494725642388289,
+          "all_nll": -0.0012321273559072754,
+          "all_brier": -0.0006354277120128593,
+          "all_ece10_pp": -1.3726160928605624,
+          "all_confidence_pp": -1.7059494261938966,
+          "all_valid_mass_pp": 0.07592940555818473,
+          "natural_val_nll": 0.01689029472272896,
+          "natural_val_ppl": 1.0685500893490527
+        },
+        "41": {
+          "pair_pp": 0.0,
+          "world_pp": 0.0,
+          "same_person_error_pp": 2.0,
+          "swapped_role_error_pp": 0.0,
+          "actor_pp": -2.0,
+          "patient_pp": -0.5,
+          "lookup_pp": 1.5,
+          "actor_nll": 0.0006767332622110711,
+          "actor_brier": 0.0003249352071259537,
+          "actor_ece10_pp": 0.5108114903610022,
+          "actor_confidence_pp": -0.16328826241647576,
+          "actor_valid_mass_pp": 0.05426157527972464,
+          "patient_nll": 0.0006110345447258858,
+          "patient_brier": 0.0002928627888824087,
+          "patient_ece10_pp": 0.3217814958338774,
+          "patient_confidence_pp": -0.1782185041661215,
+          "patient_valid_mass_pp": 0.05449829877662182,
+          "lookup_nll": -0.0009565424872997053,
+          "lookup_brier": -0.0005158044080071367,
+          "lookup_ece10_pp": -1.6005013168774038,
+          "lookup_confidence_pp": -0.10050131687740205,
+          "lookup_valid_mass_pp": 0.05420797515367326,
+          "roles_nll": 0.0006438839034685895,
+          "roles_brier": 0.0003088989980043477,
+          "roles_ece10_pp": 1.0792466167087007,
+          "roles_confidence_pp": -0.17075338329129153,
+          "roles_valid_mass_pp": 0.05437993702815902,
+          "all_nll": 0.00011040843987908389,
+          "all_brier": 3.3997862667112244e-05,
+          "all_ece10_pp": 0.1859973055133326,
+          "all_confidence_pp": -0.14733602781999622,
+          "all_valid_mass_pp": 0.054322616403325696,
+          "natural_val_nll": 0.03637649744443916,
+          "natural_val_ppl": 2.2752596672645353
+        },
+        "73": {
+          "pair_pp": 0.0,
+          "world_pp": -1.0,
+          "same_person_error_pp": 3.5,
+          "swapped_role_error_pp": 0.0,
+          "actor_pp": -1.0,
+          "patient_pp": 1.0,
+          "lookup_pp": 0.5,
+          "actor_nll": 0.0015747985618188576,
+          "actor_brier": 0.0008630540389300556,
+          "actor_ece10_pp": 2.5794351250024556,
+          "actor_confidence_pp": 1.5794351250024548,
+          "actor_valid_mass_pp": 0.052450221309328526,
+          "patient_nll": 0.0014046017535414013,
+          "patient_brier": 0.0007591475964878747,
+          "patient_ece10_pp": 0.595372158752137,
+          "patient_confidence_pp": 1.595372158752138,
+          "patient_valid_mass_pp": 0.05243750338487985,
+          "lookup_nll": -0.000766059464449409,
+          "lookup_brier": -0.00042896506881218155,
+          "lookup_ece10_pp": 1.213988583857574,
+          "lookup_confidence_pp": 1.7139885838575744,
+          "lookup_valid_mass_pp": 0.056681772277400455,
+          "roles_nll": 0.0014897001576801294,
+          "roles_brier": 0.0008111008177088541,
+          "roles_ece10_pp": 1.587403641877296,
+          "roles_confidence_pp": 1.5874036418772945,
+          "roles_valid_mass_pp": 0.052443862347104186,
+          "all_nll": 0.0007377802836368019,
+          "all_brier": 0.00039774552220195325,
+          "all_ece10_pp": 1.4629319558707223,
+          "all_confidence_pp": 1.6295986225373902,
+          "all_valid_mass_pp": 0.0538564989905268,
+          "natural_val_nll": 0.03916836110398236,
+          "natural_val_ppl": 2.5025645162403194
+        }
+      },
+      "across_three_paired_seeds": {
+        "pair_pp": {
+          "mean": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "world_pp": {
+          "mean": -0.3333333333333333,
+          "min": -1.0,
+          "max": 0.0
+        },
+        "same_person_error_pp": {
+          "mean": 1.8333333333333333,
+          "min": 0.0,
+          "max": 3.5
+        },
+        "swapped_role_error_pp": {
+          "mean": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "actor_pp": {
+          "mean": -1.0,
+          "min": -2.0,
+          "max": 0.0
+        },
+        "patient_pp": {
+          "mean": -0.16666666666666666,
+          "min": -1.0,
+          "max": 1.0
+        },
+        "lookup_pp": {
+          "mean": 0.6666666666666666,
+          "min": 0.0,
+          "max": 1.5
+        },
+        "actor_nll": {
+          "mean": -9.266114632966449e-05,
+          "min": -0.002529515263018922,
+          "max": 0.0015747985618188576
+        },
+        "actor_brier": {
+          "mean": -4.499613621918493e-05,
+          "min": -0.001322977654713564,
+          "max": 0.0008630540389300556
+        },
+        "actor_ece10_pp": {
+          "mean": 0.37258320879557,
+          "min": -1.9724969889767479,
+          "max": 2.5794351250024556
+        },
+        "actor_confidence_pp": {
+          "mean": -0.18545004213025726,
+          "min": -1.9724969889767507,
+          "max": 1.5794351250024548
+        },
+        "actor_valid_mass_pp": {
+          "mean": 0.06054087616629052,
+          "min": 0.052450221309328526,
+          "max": 0.0749108319098184
+        },
+        "patient_nll": {
+          "mean": -6.470898416692054e-05,
+          "min": -0.0022097632507680487,
+          "max": 0.0014046017535414013
+        },
+        "patient_brier": {
+          "mean": -3.333453014816209e-05,
+          "min": -0.0011520139758147696,
+          "max": 0.0007591475964878747
+        },
+        "patient_ece10_pp": {
+          "mean": -0.015071794903979066,
+          "min": -0.9623690392979516,
+          "max": 0.595372158752137
+        },
+        "patient_confidence_pp": {
+          "mean": -0.1817384615706447,
+          "min": -1.9623690392979505,
+          "max": 1.595372158752138
+        },
+        "patient_valid_mass_pp": {
+          "mean": 0.06063982769981161,
+          "min": 0.05243750338487985,
+          "max": 0.07498368093793317
+        },
+        "lookup_nll": {
+          "mean": -0.00022656850189480457,
+          "min": -0.0009565424872997053,
+          "max": 0.0010428964460647006
+        },
+        "lookup_brier": {
+          "mean": -0.00012535366077640978,
+          "min": -0.0005158044080071367,
+          "max": 0.0005687084944900889
+        },
+        "lookup_ece10_pp": {
+          "mean": -0.5231649944422725,
+          "min": -1.6005013168774038,
+          "max": 1.213988583857574
+        },
+        "lookup_confidence_pp": {
+          "mean": 0.1435016722243958,
+          "min": -1.182982250306985,
+          "max": 1.7139885838575744
+        },
+        "lookup_valid_mass_pp": {
+          "mean": 0.06292781708596351,
+          "min": 0.05420797515367326,
+          "max": 0.07789370382681682
+        },
+        "roles_nll": {
+          "mean": -7.868506524818149e-05,
+          "min": -0.0023696392568932634,
+          "max": 0.0014897001576801294
+        },
+        "roles_brier": {
+          "mean": -3.916533318367351e-05,
+          "min": -0.0012374958152642224,
+          "max": 0.0008111008177088541
+        },
+        "roles_ece10_pp": {
+          "mean": 0.39973908148288234,
+          "min": -1.4674330141373497,
+          "max": 1.587403641877296
+        },
+        "roles_confidence_pp": {
+          "mean": -0.18359425185044861,
+          "min": -1.9674330141373488,
+          "max": 1.5874036418772945
+        },
+        "roles_valid_mass_pp": {
+          "mean": 0.0605903519330487,
+          "min": 0.052443862347104186,
+          "max": 0.07494725642388289
+        },
+        "all_nll": {
+          "mean": -0.0001279795441304632,
+          "min": -0.0012321273559072754,
+          "max": 0.0007377802836368019
+        },
+        "all_brier": {
+          "mean": -6.789477571459794e-05,
+          "min": -0.0006354277120128593,
+          "max": 0.00039774552220195325
+        },
+        "all_ece10_pp": {
+          "mean": 0.09210438950783084,
+          "min": -1.3726160928605624,
+          "max": 1.4629319558707223
+        },
+        "all_confidence_pp": {
+          "mean": -0.07456227715883419,
+          "min": -1.7059494261938966,
+          "max": 1.6295986225373902
+        },
+        "all_valid_mass_pp": {
+          "mean": 0.06136950698401241,
+          "min": 0.0538564989905268,
+          "max": 0.07592940555818473
+        },
+        "natural_val_nll": {
+          "mean": 0.03081171775705016,
+          "min": 0.01689029472272896,
+          "max": 0.03916836110398236
+        },
+        "natural_val_ppl": {
+          "mean": 1.9487914242846358,
+          "min": 1.0685500893490527,
+          "max": 2.5025645162403194
+        }
+      }
+    },
+    "interaction_full_weight_gain_minus_cut_weight_gain": {
+      "by_seed": {
+        "17": {
+          "pair_pp": 0.0,
+          "world_pp": 0.0,
+          "same_person_error_pp": 0.0,
+          "swapped_role_error_pp": 0.0,
+          "actor_pp": 0.0,
+          "patient_pp": 1.0,
+          "lookup_pp": 0.0,
+          "actor_nll": 0.000483417639502548,
+          "actor_brier": 0.00025910162907605283,
+          "actor_ece10_pp": -0.09576515523382523,
+          "actor_confidence_pp": -0.09576515523382412,
+          "actor_valid_mass_pp": -0.04680220782914546,
+          "patient_nll": 5.163168169675103e-06,
+          "patient_brier": 2.384933621257801e-06,
+          "patient_ece10_pp": -1.0866554948222273,
+          "patient_confidence_pp": -0.08665549482222801,
+          "patient_valid_mass_pp": -0.047001419236281095,
+          "lookup_nll": -0.001815630317349326,
+          "lookup_brier": -0.0009299067265848837,
+          "lookup_ece10_pp": -0.5667558753675422,
+          "lookup_confidence_pp": -0.5667558753675479,
+          "lookup_valid_mass_pp": -0.04802635099487418,
+          "roles_nll": 0.00024429040383600054,
+          "roles_brier": 0.00013074328134865532,
+          "roles_ece10_pp": -0.5912103250280263,
+          "roles_confidence_pp": -0.09121032502802962,
+          "roles_valid_mass_pp": -0.04690181353271328,
+          "all_nll": -0.0004423498365591083,
+          "all_brier": -0.0002228067212959317,
+          "all_ece10_pp": -0.5830588418078648,
+          "all_confidence_pp": -0.2497255084745298,
+          "all_valid_mass_pp": -0.04727665935342884,
+          "natural_val_nll": 0.011832930529077856,
+          "natural_val_ppl": 0.7420134859316576
+        },
+        "41": {
+          "pair_pp": 0.0,
+          "world_pp": 0.0,
+          "same_person_error_pp": -1.5,
+          "swapped_role_error_pp": 0.0,
+          "actor_pp": 3.5,
+          "patient_pp": 2.5,
+          "lookup_pp": -2.5,
+          "actor_nll": -0.0009579240394412825,
+          "actor_brier": -0.00048041711407453835,
+          "actor_ece10_pp": -1.954945522932665,
+          "actor_confidence_pp": 0.2191542298448148,
+          "actor_valid_mass_pp": -0.004100654305986495,
+          "patient_nll": -0.000885055134340007,
+          "patient_brier": -0.00044651768868353425,
+          "patient_ece10_pp": -2.2633747051223345,
+          "patient_confidence_pp": 0.23662529487766903,
+          "patient_valid_mass_pp": -0.004167782946538523,
+          "lookup_nll": 0.0009776930222846758,
+          "lookup_brier": 0.0005378320170492668,
+          "lookup_ece10_pp": 2.787772770224817,
+          "lookup_confidence_pp": 0.28777277022480874,
+          "lookup_valid_mass_pp": 0.003392729177519982,
+          "roles_nll": -0.0009214895868907558,
+          "roles_brier": -0.00046346740137925835,
+          "roles_ece10_pp": -2.7721102376387607,
+          "roles_confidence_pp": 0.22788976236123304,
+          "roles_valid_mass_pp": -0.004134218626248298,
+          "all_nll": -0.00028842871716538987,
+          "all_brier": -0.00012970092856956494,
+          "all_ece10_pp": -0.9188159016842352,
+          "all_confidence_pp": 0.2478507649824273,
+          "all_valid_mass_pp": -0.0016252360249637832,
+          "natural_val_nll": 0.04158517362314651,
+          "natural_val_ppl": 2.6042016881270555
+        },
+        "73": {
+          "pair_pp": 0.0,
+          "world_pp": 1.0,
+          "same_person_error_pp": -0.5,
+          "swapped_role_error_pp": -0.5,
+          "actor_pp": 2.5,
+          "patient_pp": 0.5,
+          "lookup_pp": 0.0,
+          "actor_nll": -0.00029740397351907255,
+          "actor_brier": -0.00018268433144708052,
+          "actor_ece10_pp": -2.3105790438335823,
+          "actor_confidence_pp": 0.18942095616641907,
+          "actor_valid_mass_pp": 0.020608594219822862,
+          "patient_nll": 5.4903822293228544e-05,
+          "patient_brier": 1.3515313544321117e-05,
+          "patient_ece10_pp": -0.28106238399948236,
+          "patient_confidence_pp": 0.2189376160005132,
+          "patient_valid_mass_pp": 0.020851662242534985,
+          "lookup_nll": 0.0010118845932429732,
+          "lookup_brier": 0.0005827622311630476,
+          "lookup_ece10_pp": -0.5464682880858411,
+          "lookup_confidence_pp": -0.5464682880858476,
+          "lookup_valid_mass_pp": 0.012861863474867619,
+          "roles_nll": -0.00012125007561269996,
+          "roles_brier": -8.458450895121317e-05,
+          "roles_ece10_pp": -1.2958207139165323,
+          "roles_confidence_pp": 0.20417928608346614,
+          "roles_valid_mass_pp": 0.020730128231193135,
+          "all_nll": 0.00025646148067259844,
+          "all_brier": 0.00013786440442009606,
+          "all_ece10_pp": -1.046036571972969,
+          "all_confidence_pp": -0.0460365719729694,
+          "all_valid_mass_pp": 0.018107373312417963,
+          "natural_val_nll": 0.01877044573578779,
+          "natural_val_ppl": 1.1762474023426819
+        }
+      },
+      "across_three_paired_seeds": {
+        "pair_pp": {
+          "mean": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "world_pp": {
+          "mean": 0.3333333333333333,
+          "min": 0.0,
+          "max": 1.0
+        },
+        "same_person_error_pp": {
+          "mean": -0.6666666666666666,
+          "min": -1.5,
+          "max": 0.0
+        },
+        "swapped_role_error_pp": {
+          "mean": -0.16666666666666666,
+          "min": -0.5,
+          "max": 0.0
+        },
+        "actor_pp": {
+          "mean": 2.0,
+          "min": 0.0,
+          "max": 3.5
+        },
+        "patient_pp": {
+          "mean": 1.3333333333333333,
+          "min": 0.5,
+          "max": 2.5
+        },
+        "lookup_pp": {
+          "mean": -0.8333333333333334,
+          "min": -2.5,
+          "max": 0.0
+        },
+        "actor_nll": {
+          "mean": -0.000257303457819269,
+          "min": -0.0009579240394412825,
+          "max": 0.000483417639502548
+        },
+        "actor_brier": {
+          "mean": -0.00013466660548185536,
+          "min": -0.00048041711407453835,
+          "max": 0.00025910162907605283
+        },
+        "actor_ece10_pp": {
+          "mean": -1.4537632406666907,
+          "min": -2.3105790438335823,
+          "max": -0.09576515523382523
+        },
+        "actor_confidence_pp": {
+          "mean": 0.10427001025913658,
+          "min": -0.09576515523382412,
+          "max": 0.2191542298448148
+        },
+        "actor_valid_mass_pp": {
+          "mean": -0.01009808930510303,
+          "min": -0.04680220782914546,
+          "max": 0.020608594219822862
+        },
+        "patient_nll": {
+          "mean": -0.0002749960479590345,
+          "min": -0.000885055134340007,
+          "max": 5.4903822293228544e-05
+        },
+        "patient_brier": {
+          "mean": -0.0001435391471726518,
+          "min": -0.00044651768868353425,
+          "max": 1.3515313544321117e-05
+        },
+        "patient_ece10_pp": {
+          "mean": -1.2103641946480146,
+          "min": -2.2633747051223345,
+          "max": -0.28106238399948236
+        },
+        "patient_confidence_pp": {
+          "mean": 0.12296913868531807,
+          "min": -0.08665549482222801,
+          "max": 0.23662529487766903
+        },
+        "patient_valid_mass_pp": {
+          "mean": -0.010105846646761544,
+          "min": -0.047001419236281095,
+          "max": 0.020851662242534985
+        },
+        "lookup_nll": {
+          "mean": 5.798243272610767e-05,
+          "min": -0.001815630317349326,
+          "max": 0.0010118845932429732
+        },
+        "lookup_brier": {
+          "mean": 6.356250720914354e-05,
+          "min": -0.0009299067265848837,
+          "max": 0.0005827622311630476
+        },
+        "lookup_ece10_pp": {
+          "mean": 0.5581828689238112,
+          "min": -0.5667558753675422,
+          "max": 2.787772770224817
+        },
+        "lookup_confidence_pp": {
+          "mean": -0.2751504644095289,
+          "min": -0.5667558753675479,
+          "max": 0.28777277022480874
+        },
+        "lookup_valid_mass_pp": {
+          "mean": -0.010590586114162193,
+          "min": -0.04802635099487418,
+          "max": 0.012861863474867619
+        },
+        "roles_nll": {
+          "mean": -0.0002661497528891517,
+          "min": -0.0009214895868907558,
+          "max": 0.00024429040383600054
+        },
+        "roles_brier": {
+          "mean": -0.00013910287632727206,
+          "min": -0.00046346740137925835,
+          "max": 0.00013074328134865532
+        },
+        "roles_ece10_pp": {
+          "mean": -1.55304709219444,
+          "min": -2.7721102376387607,
+          "max": -0.5912103250280263
+        },
+        "roles_confidence_pp": {
+          "mean": 0.11361957447222319,
+          "min": -0.09121032502802962,
+          "max": 0.22788976236123304
+        },
+        "roles_valid_mass_pp": {
+          "mean": -0.010101967975922813,
+          "min": -0.04690181353271328,
+          "max": 0.020730128231193135
+        },
+        "all_nll": {
+          "mean": -0.0001581056910172999,
+          "min": -0.0004423498365591083,
+          "max": 0.00025646148067259844
+        },
+        "all_brier": {
+          "mean": -7.154774848180019e-05,
+          "min": -0.0002228067212959317,
+          "max": 0.00013786440442009606
+        },
+        "all_ece10_pp": {
+          "mean": -0.8493037718216897,
+          "min": -1.046036571972969,
+          "max": -0.5830588418078648
+        },
+        "all_confidence_pp": {
+          "mean": -0.015970438488357292,
+          "min": -0.2497255084745298,
+          "max": 0.2478507649824273
+        },
+        "all_valid_mass_pp": {
+          "mean": -0.01026484068865822,
+          "min": -0.04727665935342884,
+          "max": 0.018107373312417963
+        },
+        "natural_val_nll": {
+          "mean": 0.024062849962670718,
+          "min": 0.011832930529077856,
+          "max": 0.04158517362314651
+        },
+        "natural_val_ppl": {
+          "mean": 1.5074875254671316,
+          "min": 0.7420134859316576,
+          "max": 2.6042016881270555
+        }
+      }
+    }
+  },
+  "gate_by_run": {
+    "gpt-cut-w1-s17": {
+      "counts": {
+        "pairs_n": 100,
+        "worlds_n": 200,
+        "pair_correct": 0,
+        "world_correct": 0,
+        "same_person_errors": 200,
+        "swapped_role_errors": 0,
+        "actor_correct": 50,
+        "patient_correct": 50,
+        "lookup_correct": 50,
+        "actor_infinite_nll_count": 0,
+        "patient_infinite_nll_count": 0,
+        "lookup_infinite_nll_count": 0,
+        "roles_infinite_nll_count": 0,
+        "all_infinite_nll_count": 0
+      },
+      "metrics": {
+        "pair_pct": 0.0,
+        "world_pct": 0.0,
+        "same_person_error_pct": 100.0,
+        "swapped_role_error_pct": 0.0,
+        "actor_pct": 25.0,
+        "patient_pct": 25.0,
+        "lookup_pct": 25.0,
+        "actor_nll": 1.3892039250774266,
+        "actor_brier": 0.7515131692692053,
+        "actor_ece10_pct": 2.6219747628041272,
+        "actor_confidence_pct": 27.62197476280413,
+        "actor_valid_mass_pct": 99.83190653750209,
+        "patient_nll": 1.3888444076628232,
+        "patient_brier": 0.7513223131567554,
+        "patient_ece10_pct": 2.6132408349352048,
+        "patient_confidence_pct": 27.613240834935205,
+        "patient_valid_mass_pct": 99.83181885471244,
+        "lookup_nll": 1.385425246054944,
+        "lookup_brier": 0.7495172858752048,
+        "lookup_ece10_pct": 1.8403495801397896,
+        "lookup_confidence_pct": 26.840349580139787,
+        "lookup_valid_mass_pct": 99.8284330692012,
+        "roles_nll": 1.3890241663701248,
+        "roles_brier": 0.7514177412129804,
+        "roles_ece10_pct": 2.617607798869666,
+        "roles_confidence_pct": 27.617607798869663,
+        "roles_valid_mass_pct": 99.83186269610727,
+        "all_nll": 1.3878245262650646,
+        "all_brier": 0.7507842561003886,
+        "all_ece10_pct": 2.358521725959707,
+        "all_confidence_pct": 27.35852172595971,
+        "all_valid_mass_pct": 99.83071948713858
+      }
+    },
+    "gpt-cut-w1-s41": {
+      "counts": {
+        "pairs_n": 100,
+        "worlds_n": 200,
+        "pair_correct": 0,
+        "world_correct": 0,
+        "same_person_errors": 196,
+        "swapped_role_errors": 0,
+        "actor_correct": 54,
+        "patient_correct": 51,
+        "lookup_correct": 47,
+        "actor_infinite_nll_count": 0,
+        "patient_infinite_nll_count": 0,
+        "lookup_infinite_nll_count": 0,
+        "roles_infinite_nll_count": 0,
+        "all_infinite_nll_count": 0
+      },
+      "metrics": {
+        "pair_pct": 0.0,
+        "world_pct": 0.0,
+        "same_person_error_pct": 98.0,
+        "swapped_role_error_pct": 0.0,
+        "actor_pct": 27.0,
+        "patient_pct": 25.5,
+        "lookup_pct": 23.5,
+        "actor_nll": 1.3865299943511689,
+        "actor_brier": 0.7501258485093056,
+        "actor_ece10_pct": 0.6629501236112609,
+        "actor_confidence_pct": 26.33704987638874,
+        "actor_valid_mass_pct": 99.85117011344335,
+        "patient_nll": 1.3866466867480143,
+        "patient_brier": 0.7501841662649773,
+        "patient_ece10_pct": 0.8521854955504005,
+        "patient_confidence_pct": 26.3521854955504,
+        "patient_valid_mass_pct": 99.85092703373361,
+        "lookup_nll": 1.3879844542656214,
+        "lookup_brier": 0.7508735752553105,
+        "lookup_ece10_pct": 2.7716297608915417,
+        "lookup_confidence_pct": 26.27162976089154,
+        "lookup_valid_mass_pct": 99.85042208282876,
+        "roles_nll": 1.3865883405495916,
+        "roles_brier": 0.7501550073871414,
+        "roles_ece10_pct": 0.09461768596956974,
+        "roles_confidence_pct": 26.344617685969567,
+        "roles_valid_mass_pct": 99.85104857358849,
+        "all_nll": 1.3870537117882684,
+        "all_brier": 0.7503945300098644,
+        "all_ece10_pct": 0.9869550442768937,
+        "all_confidence_pct": 26.320288377610225,
+        "all_valid_mass_pct": 99.85083974333524
+      }
+    },
+    "gpt-cut-w1-s73": {
+      "counts": {
+        "pairs_n": 100,
+        "worlds_n": 200,
+        "pair_correct": 0,
+        "world_correct": 2,
+        "same_person_errors": 193,
+        "swapped_role_errors": 0,
+        "actor_correct": 52,
+        "patient_correct": 48,
+        "lookup_correct": 49,
+        "actor_infinite_nll_count": 0,
+        "patient_infinite_nll_count": 0,
+        "lookup_infinite_nll_count": 0,
+        "roles_infinite_nll_count": 0,
+        "all_infinite_nll_count": 0
+      },
+      "metrics": {
+        "pair_pct": 0.0,
+        "world_pct": 1.0,
+        "same_person_error_pct": 96.5,
+        "swapped_role_error_pct": 0.0,
+        "actor_pct": 26.0,
+        "patient_pct": 24.0,
+        "lookup_pct": 24.5,
+        "actor_nll": 1.3875306113785393,
+        "actor_brier": 0.7506347249935393,
+        "actor_ece10_pct": 0.32553492997134204,
+        "actor_confidence_pct": 26.325534929971344,
+        "actor_valid_mass_pct": 99.85267280859294,
+        "patient_nll": 1.387452339864992,
+        "patient_brier": 0.7505993153903497,
+        "patient_ece10_pct": 2.30785111297272,
+        "patient_confidence_pct": 26.30785111297272,
+        "patient_valid_mass_pct": 99.85269805292786,
+        "lookup_nll": 1.3871962123635737,
+        "lookup_brier": 0.7504557396858494,
+        "lookup_ece10_pct": 1.6518554314157723,
+        "lookup_confidence_pct": 26.151855431415772,
+        "lookup_valid_mass_pct": 99.84886380854554,
+        "roles_nll": 1.3874914756217658,
+        "roles_brier": 0.7506170201919445,
+        "roles_ece10_pct": 1.316693021472031,
+        "roles_confidence_pct": 26.31669302147203,
+        "roles_valid_mass_pct": 99.8526854307604,
+        "all_nll": 1.3873930545357018,
+        "all_brier": 0.7505632600232461,
+        "all_ece10_pct": 1.4284138247866114,
+        "all_confidence_pct": 26.261747158119945,
+        "all_valid_mass_pct": 99.85141155668879
+      }
+    },
+    "gpt-cut-w32-s17": {
+      "counts": {
+        "pairs_n": 100,
+        "worlds_n": 200,
+        "pair_correct": 0,
+        "world_correct": 0,
+        "same_person_errors": 200,
+        "swapped_role_errors": 0,
+        "actor_correct": 50,
+        "patient_correct": 48,
+        "lookup_correct": 50,
+        "actor_infinite_nll_count": 0,
+        "patient_infinite_nll_count": 0,
+        "lookup_infinite_nll_count": 0,
+        "roles_infinite_nll_count": 0,
+        "all_infinite_nll_count": 0
+      },
+      "metrics": {
+        "pair_pct": 0.0,
+        "world_pct": 0.0,
+        "same_person_error_pct": 100.0,
+        "swapped_role_error_pct": 0.0,
+        "actor_pct": 25.0,
+        "patient_pct": 24.0,
+        "lookup_pct": 25.0,
+        "actor_nll": 1.3866744098144077,
+        "actor_brier": 0.7501901916144917,
+        "actor_ece10_pct": 0.6494777738273794,
+        "actor_confidence_pct": 25.64947777382738,
+        "actor_valid_mass_pct": 99.90681736941191,
+        "patient_nll": 1.3866346444120552,
+        "patient_brier": 0.7501702991809406,
+        "patient_ece10_pct": 1.6508717956372532,
+        "patient_confidence_pct": 25.650871795637254,
+        "patient_valid_mass_pct": 99.90680253565037,
+        "lookup_nll": 1.3864681425010088,
+        "lookup_brier": 0.7500859943696949,
+        "lookup_ece10_pct": 0.6573673298328019,
+        "lookup_confidence_pct": 25.6573673298328,
+        "lookup_valid_mass_pct": 99.90632677302801,
+        "roles_nll": 1.3866545271132316,
+        "roles_brier": 0.7501802453977162,
+        "roles_ece10_pct": 1.1501747847323163,
+        "roles_confidence_pct": 25.650174784732314,
+        "roles_valid_mass_pct": 99.90680995253115,
+        "all_nll": 1.3865923989091573,
+        "all_brier": 0.7501488283883757,
+        "all_ece10_pct": 0.9859056330991447,
+        "all_confidence_pct": 25.652572299765815,
+        "all_valid_mass_pct": 99.90664889269677
+      }
+    },
+    "gpt-cut-w32-s41": {
+      "counts": {
+        "pairs_n": 100,
+        "worlds_n": 200,
+        "pair_correct": 0,
+        "world_correct": 0,
+        "same_person_errors": 200,
+        "swapped_role_errors": 0,
+        "actor_correct": 50,
+        "patient_correct": 50,
+        "lookup_correct": 50,
+        "actor_infinite_nll_count": 0,
+        "patient_infinite_nll_count": 0,
+        "lookup_infinite_nll_count": 0,
+        "roles_infinite_nll_count": 0,
+        "all_infinite_nll_count": 0
+      },
+      "metrics": {
+        "pair_pct": 0.0,
+        "world_pct": 0.0,
+        "same_person_error_pct": 100.0,
+        "swapped_role_error_pct": 0.0,
+        "actor_pct": 25.0,
+        "patient_pct": 25.0,
+        "lookup_pct": 25.0,
+        "actor_nll": 1.38720672761338,
+        "actor_brier": 0.7504507837164316,
+        "actor_ece10_pct": 1.173761613972263,
+        "actor_confidence_pct": 26.173761613972264,
+        "actor_valid_mass_pct": 99.90543168872307,
+        "patient_nll": 1.3872577212927402,
+        "patient_brier": 0.7504770290538597,
+        "patient_ece10_pct": 1.1739669913842778,
+        "patient_confidence_pct": 26.17396699138428,
+        "patient_valid_mass_pct": 99.90542533251023,
+        "lookup_nll": 1.3870279117783217,
+        "lookup_brier": 0.7503577708473034,
+        "lookup_ece10_pct": 1.1711284440141378,
+        "lookup_confidence_pct": 26.171128444014137,
+        "lookup_valid_mass_pct": 99.90463005798243,
+        "roles_nll": 1.3872322244530602,
+        "roles_brier": 0.7504639063851457,
+        "roles_ece10_pct": 1.1738643026782705,
+        "roles_confidence_pct": 26.173864302678275,
+        "roles_valid_mass_pct": 99.90542851061664,
+        "all_nll": 1.3871641202281475,
+        "all_brier": 0.7504285278725316,
+        "all_ece10_pct": 1.1729523497902263,
+        "all_confidence_pct": 26.17295234979023,
+        "all_valid_mass_pct": 99.90516235973857
+      }
+    },
+    "gpt-cut-w32-s73": {
+      "counts": {
+        "pairs_n": 100,
+        "worlds_n": 200,
+        "pair_correct": 0,
+        "world_correct": 0,
+        "same_person_errors": 200,
+        "swapped_role_errors": 0,
+        "actor_correct": 50,
+        "patient_correct": 50,
+        "lookup_correct": 50,
+        "actor_infinite_nll_count": 0,
+        "patient_infinite_nll_count": 0,
+        "lookup_infinite_nll_count": 0,
+        "roles_infinite_nll_count": 0,
+        "all_infinite_nll_count": 0
+      },
+      "metrics": {
+        "pair_pct": 0.0,
+        "world_pct": 0.0,
+        "same_person_error_pct": 100.0,
+        "swapped_role_error_pct": 0.0,
+        "actor_pct": 25.0,
+        "patient_pct": 25.0,
+        "lookup_pct": 25.0,
+        "actor_nll": 1.3891054099403581,
+        "actor_brier": 0.7514977790324694,
+        "actor_ece10_pct": 2.9049700549737976,
+        "actor_confidence_pct": 27.9049700549738,
+        "actor_valid_mass_pct": 99.90512302990227,
+        "patient_nll": 1.3888569416185335,
+        "patient_brier": 0.7513584629868376,
+        "patient_ece10_pct": 2.903223271724857,
+        "patient_confidence_pct": 27.90322327172486,
+        "patient_valid_mass_pct": 99.90513555631274,
+        "lookup_nll": 1.3864301528991243,
+        "lookup_brier": 0.7500267746170373,
+        "lookup_ece10_pct": 2.865844015273346,
+        "lookup_confidence_pct": 27.865844015273346,
+        "lookup_valid_mass_pct": 99.90554558082295,
+        "roles_nll": 1.388981175779446,
+        "roles_brier": 0.7514281210096534,
+        "roles_ece10_pct": 2.904096663349327,
+        "roles_confidence_pct": 27.904096663349325,
+        "roles_valid_mass_pct": 99.9051292931075,
+        "all_nll": 1.3881308348193386,
+        "all_brier": 0.7509610055454481,
+        "all_ece10_pct": 2.8913457806573337,
+        "all_confidence_pct": 27.891345780657335,
+        "all_valid_mass_pct": 99.90526805567931
+      }
+    },
+    "gpt-full-w1-s17": {
+      "counts": {
+        "pairs_n": 100,
+        "worlds_n": 200,
+        "pair_correct": 0,
+        "world_correct": 0,
+        "same_person_errors": 200,
+        "swapped_role_errors": 0,
+        "actor_correct": 50,
+        "patient_correct": 50,
+        "lookup_correct": 50,
+        "actor_infinite_nll_count": 0,
+        "patient_infinite_nll_count": 0,
+        "lookup_infinite_nll_count": 0,
+        "roles_infinite_nll_count": 0,
+        "all_infinite_nll_count": 0
+      },
+      "metrics": {
+        "pair_pct": 0.0,
+        "world_pct": 0.0,
+        "same_person_error_pct": 100.0,
+        "swapped_role_error_pct": 0.0,
+        "actor_pct": 25.0,
+        "patient_pct": 25.0,
+        "lookup_pct": 25.0,
+        "actor_nll": 1.3886471277926713,
+        "actor_brier": 0.7512163625492998,
+        "actor_ece10_pct": 2.7905775915615045,
+        "actor_confidence_pct": 27.790577591561505,
+        "actor_valid_mass_pct": 99.88846930528248,
+        "patient_nll": 1.3888139055972937,
+        "patient_brier": 0.751306172795735,
+        "patient_ece10_pct": 2.7709367598087065,
+        "patient_confidence_pct": 27.770936759808706,
+        "patient_valid_mass_pct": 99.88856993652317,
+        "lookup_nll": 1.3873257973690571,
+        "lookup_brier": 0.750490229883328,
+        "lookup_ece10_pct": 2.45948505529322,
+        "lookup_confidence_pct": 27.45948505529322,
+        "lookup_valid_mass_pct": 99.88627133055802,
+        "roles_nll": 1.3887305166949824,
+        "roles_brier": 0.7512612676725174,
+        "roles_ece10_pct": 2.7807571756851055,
+        "roles_confidence_pct": 27.780757175685107,
+        "roles_valid_mass_pct": 99.88851962090283,
+        "all_nll": 1.388262276919674,
+        "all_brier": 0.751004255076121,
+        "all_ece10_pct": 2.6736664688878102,
+        "all_confidence_pct": 27.673666468887813,
+        "all_valid_mass_pct": 99.88777019078789
+      }
+    },
+    "gpt-full-w1-s41": {
+      "counts": {
+        "pairs_n": 100,
+        "worlds_n": 200,
+        "pair_correct": 0,
+        "world_correct": 0,
+        "same_person_errors": 199,
+        "swapped_role_errors": 0,
+        "actor_correct": 47,
+        "patient_correct": 46,
+        "lookup_correct": 52,
+        "actor_infinite_nll_count": 0,
+        "patient_infinite_nll_count": 0,
+        "lookup_infinite_nll_count": 0,
+        "roles_infinite_nll_count": 0,
+        "all_infinite_nll_count": 0
+      },
+      "metrics": {
+        "pair_pct": 0.0,
+        "world_pct": 0.0,
+        "same_person_error_pct": 99.5,
+        "swapped_role_error_pct": 0.0,
+        "actor_pct": 23.5,
+        "patient_pct": 23.0,
+        "lookup_pct": 26.0,
+        "actor_nll": 1.3874046555345065,
+        "actor_brier": 0.7505643416552317,
+        "actor_ece10_pct": 2.598439986435828,
+        "actor_confidence_pct": 26.098439986435828,
+        "actor_valid_mass_pct": 99.85692110982535,
+        "patient_nll": 1.3874202319923936,
+        "patient_brier": 0.7505750672920088,
+        "patient_ece10_pct": 3.0944441897946464,
+        "patient_confidence_pct": 26.094444189794647,
+        "patient_valid_mass_pct": 99.85670030156304,
+        "lookup_nll": 1.3869741656282688,
+        "lookup_brier": 0.7503168861679542,
+        "lookup_ece10_pct": 0.003972147765306799,
+        "lookup_confidence_pct": 26.00397214776531,
+        "lookup_valid_mass_pct": 99.84923186427882,
+        "roles_nll": 1.38741244376345,
+        "roles_brier": 0.7505697044736204,
+        "roles_ece10_pct": 2.846442088115237,
+        "roles_confidence_pct": 26.096442088115236,
+        "roles_valid_mass_pct": 99.85681070569419,
+        "all_nll": 1.387266351051723,
+        "all_brier": 0.7504854317050649,
+        "all_ece10_pct": 1.898952107998594,
+        "all_confidence_pct": 26.065618774665257,
+        "all_valid_mass_pct": 99.85428442522239
+      }
+    },
+    "gpt-full-w1-s73": {
+      "counts": {
+        "pairs_n": 100,
+        "worlds_n": 200,
+        "pair_correct": 0,
+        "world_correct": 0,
+        "same_person_errors": 194,
+        "swapped_role_errors": 1,
+        "actor_correct": 47,
+        "patient_correct": 47,
+        "lookup_correct": 49,
+        "actor_infinite_nll_count": 0,
+        "patient_infinite_nll_count": 0,
+        "lookup_infinite_nll_count": 0,
+        "roles_infinite_nll_count": 0,
+        "all_infinite_nll_count": 0
+      },
+      "metrics": {
+        "pair_pct": 0.0,
+        "world_pct": 0.0,
+        "same_person_error_pct": 97.0,
+        "swapped_role_error_pct": 0.5,
+        "actor_pct": 23.5,
+        "patient_pct": 23.5,
+        "lookup_pct": 24.5,
+        "actor_nll": 1.38699349557446,
+        "actor_brier": 0.7503543647360827,
+        "actor_ece10_pct": 2.4237359943235046,
+        "actor_confidence_pct": 25.923735994323504,
+        "actor_valid_mass_pct": 99.84311263178088,
+        "patient_nll": 1.3867883855893353,
+        "patient_brier": 0.7502497402670418,
+        "patient_ece10_pct": 2.385001949470362,
+        "patient_confidence_pct": 25.88500194947036,
+        "patient_valid_mass_pct": 99.84291994424522,
+        "lookup_nll": 1.3878806999977087,
+        "lookup_brier": 0.7507936561731543,
+        "lookup_ece10_pct": 1.9886500679853494,
+        "lookup_confidence_pct": 26.488650067985354,
+        "lookup_valid_mass_pct": 99.84640083902282,
+        "roles_nll": 1.3868909405818977,
+        "roles_brier": 0.7503020525015622,
+        "roles_ece10_pct": 2.4043689718969334,
+        "roles_confidence_pct": 25.904368971896936,
+        "roles_valid_mass_pct": 99.84301628801305,
+        "all_nll": 1.387220860387168,
+        "all_brier": 0.7504659203920929,
+        "all_ece10_pct": 2.2657960039264053,
+        "all_confidence_pct": 26.09912933725974,
+        "all_valid_mass_pct": 99.84414447168298
+      }
+    },
+    "gpt-full-w32-s17": {
+      "counts": {
+        "pairs_n": 100,
+        "worlds_n": 200,
+        "pair_correct": 0,
+        "world_correct": 0,
+        "same_person_errors": 200,
+        "swapped_role_errors": 0,
+        "actor_correct": 50,
+        "patient_correct": 50,
+        "lookup_correct": 50,
+        "actor_infinite_nll_count": 0,
+        "patient_infinite_nll_count": 0,
+        "lookup_infinite_nll_count": 0,
+        "roles_infinite_nll_count": 0,
+        "all_infinite_nll_count": 0
+      },
+      "metrics": {
+        "pair_pct": 0.0,
+        "world_pct": 0.0,
+        "same_person_error_pct": 100.0,
+        "swapped_role_error_pct": 0.0,
+        "actor_pct": 25.0,
+        "patient_pct": 25.0,
+        "lookup_pct": 25.0,
+        "actor_nll": 1.386601030169155,
+        "actor_brier": 0.7501524865236623,
+        "actor_ece10_pct": 0.7223154473509314,
+        "actor_confidence_pct": 25.72231544735093,
+        "actor_valid_mass_pct": 99.91657792936316,
+        "patient_nll": 1.3866093055146953,
+        "patient_brier": 0.7501565437535415,
+        "patient_ece10_pct": 0.7219122256885275,
+        "patient_confidence_pct": 25.721912225688527,
+        "patient_valid_mass_pct": 99.91655219822482,
+        "lookup_nll": 1.3865530634977725,
+        "lookup_brier": 0.7501290316512332,
+        "lookup_ece10_pct": 0.7097469296186902,
+        "lookup_confidence_pct": 25.70974692961869,
+        "lookup_valid_mass_pct": 99.91613868338996,
+        "roles_nll": 1.3866051678419251,
+        "roles_brier": 0.7501545151386019,
+        "roles_ece10_pct": 0.7221138365197295,
+        "roles_confidence_pct": 25.72211383651973,
+        "roles_valid_mass_pct": 99.916565063794,
+        "all_nll": 1.3865877997272076,
+        "all_brier": 0.7501460206428122,
+        "all_ece10_pct": 0.717991534219383,
+        "all_confidence_pct": 25.717991534219387,
+        "all_valid_mass_pct": 99.91642293699265
+      }
+    },
+    "gpt-full-w32-s41": {
+      "counts": {
+        "pairs_n": 100,
+        "worlds_n": 200,
+        "pair_correct": 0,
+        "world_correct": 0,
+        "same_person_errors": 200,
+        "swapped_role_errors": 0,
+        "actor_correct": 50,
+        "patient_correct": 50,
+        "lookup_correct": 50,
+        "actor_infinite_nll_count": 0,
+        "patient_infinite_nll_count": 0,
+        "lookup_infinite_nll_count": 0,
+        "roles_infinite_nll_count": 0,
+        "all_infinite_nll_count": 0
+      },
+      "metrics": {
+        "pair_pct": 0.0,
+        "world_pct": 0.0,
+        "same_person_error_pct": 100.0,
+        "swapped_role_error_pct": 0.0,
+        "actor_pct": 25.0,
+        "patient_pct": 25.0,
+        "lookup_pct": 25.0,
+        "actor_nll": 1.3871234647572763,
+        "actor_brier": 0.7504088597482831,
+        "actor_ece10_pct": 1.1543059538641651,
+        "actor_confidence_pct": 26.154305953864167,
+        "actor_valid_mass_pct": 99.90708203079909,
+        "patient_nll": 1.3871462114027795,
+        "patient_brier": 0.7504214123922077,
+        "patient_ece10_pct": 1.1528509805061893,
+        "patient_confidence_pct": 26.152850980506194,
+        "patient_valid_mass_pct": 99.90703081739312,
+        "lookup_nll": 1.3869953161632538,
+        "lookup_brier": 0.7503389137769964,
+        "lookup_ece10_pct": 1.1912436011127203,
+        "lookup_confidence_pct": 26.191243601112717,
+        "lookup_valid_mass_pct": 99.90683256861001,
+        "roles_nll": 1.387134838080028,
+        "roles_brier": 0.7504151360702455,
+        "roles_ece10_pct": 1.1535784671851772,
+        "roles_confidence_pct": 26.153578467185177,
+        "roles_valid_mass_pct": 99.9070564240961,
+        "all_nll": 1.3870883307744366,
+        "all_brier": 0.7503897286391624,
+        "all_ece10_pct": 1.1661335118276914,
+        "all_confidence_pct": 26.166133511827688,
+        "all_valid_mass_pct": 99.90698180560075
+      }
+    },
+    "gpt-full-w32-s73": {
+      "counts": {
+        "pairs_n": 100,
+        "worlds_n": 200,
+        "pair_correct": 0,
+        "world_correct": 0,
+        "same_person_errors": 200,
+        "swapped_role_errors": 0,
+        "actor_correct": 50,
+        "patient_correct": 50,
+        "lookup_correct": 50,
+        "actor_infinite_nll_count": 0,
+        "patient_infinite_nll_count": 0,
+        "lookup_infinite_nll_count": 0,
+        "roles_infinite_nll_count": 0,
+        "all_infinite_nll_count": 0
+      },
+      "metrics": {
+        "pair_pct": 0.0,
+        "world_pct": 0.0,
+        "same_person_error_pct": 100.0,
+        "swapped_role_error_pct": 0.0,
+        "actor_pct": 25.0,
+        "patient_pct": 25.0,
+        "lookup_pct": 25.0,
+        "actor_nll": 1.3882708901627598,
+        "actor_brier": 0.7510347344435657,
+        "actor_ece10_pct": 2.692592075492378,
+        "actor_confidence_pct": 27.692592075492378,
+        "actor_valid_mass_pct": 99.91617144731003,
+        "patient_nll": 1.38824789116517,
+        "patient_brier": 0.751022403177074,
+        "patient_ece10_pct": 2.6993117242230165,
+        "patient_confidence_pct": 27.699311724223012,
+        "patient_valid_mass_pct": 99.91620910987264,
+        "lookup_nll": 1.3881265251265023,
+        "lookup_brier": 0.7509474533355052,
+        "lookup_ece10_pct": 2.656170363757082,
+        "lookup_confidence_pct": 27.65617036375708,
+        "lookup_valid_mass_pct": 99.91594447477509,
+        "roles_nll": 1.388259390663965,
+        "roles_brier": 0.7510285688103199,
+        "roles_ece10_pct": 2.6959518998576972,
+        "roles_confidence_pct": 27.695951899857697,
+        "roles_valid_mass_pct": 99.91619027859134,
+        "all_nll": 1.3882151021514775,
+        "all_brier": 0.751001530318715,
+        "all_ece10_pct": 2.6826913878241587,
+        "all_confidence_pct": 27.68269138782416,
+        "all_valid_mass_pct": 99.91610834398593
+      }
+    },
+    "gpt-lookup-only-s17": {
+      "counts": {
+        "pairs_n": 100,
+        "worlds_n": 200,
+        "pair_correct": 0,
+        "world_correct": 0,
+        "same_person_errors": 200,
+        "swapped_role_errors": 0,
+        "actor_correct": 50,
+        "patient_correct": 49,
+        "lookup_correct": 42,
+        "actor_infinite_nll_count": 0,
+        "patient_infinite_nll_count": 0,
+        "lookup_infinite_nll_count": 0,
+        "roles_infinite_nll_count": 0,
+        "all_infinite_nll_count": 0
+      },
+      "metrics": {
+        "pair_pct": 0.0,
+        "world_pct": 0.0,
+        "same_person_error_pct": 100.0,
+        "swapped_role_error_pct": 0.0,
+        "actor_pct": 25.0,
+        "patient_pct": 24.5,
+        "lookup_pct": 21.0,
+        "actor_nll": 1.388918141241369,
+        "actor_brier": 0.7512824730027221,
+        "actor_ece10_pct": 2.4002774561641083,
+        "actor_confidence_pct": 27.40027745616411,
+        "actor_valid_mass_pct": 99.86105864348592,
+        "patient_nll": 1.3890395168058924,
+        "patient_brier": 0.7513439132458016,
+        "patient_ece10_pct": 2.9025976116197123,
+        "patient_confidence_pct": 27.40259761161971,
+        "patient_valid_mass_pct": 99.86104429110958,
+        "lookup_nll": 1.3938032448658373,
+        "lookup_brier": 0.7537705173511366,
+        "lookup_ece10_pct": 6.566298584492785,
+        "lookup_confidence_pct": 27.56629858449278,
+        "lookup_valid_mass_pct": 99.8531569177903,
+        "roles_nll": 1.3889788290236305,
+        "roles_brier": 0.7513131931242618,
+        "roles_ece10_pct": 2.6514375338919103,
+        "roles_confidence_pct": 27.401437533891908,
+        "roles_valid_mass_pct": 99.86105146729776,
+        "all_nll": 1.3905869676376994,
+        "all_brier": 0.7521323011998868,
+        "all_ece10_pct": 3.9563912174255345,
+        "all_confidence_pct": 27.456391217425534,
+        "all_valid_mass_pct": 99.85841995079527
+      }
+    }
+  },
+  "actual_training": {
+    "gpt-cut-w1-s17": {
+      "kind": "gpt",
+      "recipe": "cut-w1",
+      "seed": 17,
+      "steps": 1536,
+      "params": 1143552,
+      "targets": 2069002,
+      "natural_targets": 589824,
+      "role_digits": 27648,
+      "lookup_digits": 9216,
+      "reset_records": 9216,
+      "reset_roles": 6845,
+      "tokens_per_s": 157765.48895063365,
+      "train_s": 13.11441439925693,
+      "run_s": 13.771819699963089,
+      "cpu_s": 12.625,
+      "cuda_peak": 114764800,
+      "cuda_reserved_peak": 134217728,
+      "rss_peak": 1579282432,
+      "final32_train_nll": 1.4627812871615677,
+      "natural_val_nll": 4.138861737560494,
+      "natural_val_ppl": 62.73137602598587,
+      "natural_val_targets": 37504
+    },
+    "gpt-cut-w1-s41": {
+      "kind": "gpt",
+      "recipe": "cut-w1",
+      "seed": 41,
+      "steps": 1536,
+      "params": 1143552,
+      "targets": 2068888,
+      "natural_targets": 589824,
+      "role_digits": 27648,
+      "lookup_digits": 9216,
+      "reset_records": 9216,
+      "reset_roles": 6933,
+      "tokens_per_s": 151666.62420635045,
+      "train_s": 13.641023599135224,
+      "run_s": 14.336626600008458,
+      "cpu_s": 13.359375,
+      "cuda_peak": 114764800,
+      "cuda_reserved_peak": 136314880,
+      "rss_peak": 1579552768,
+      "final32_train_nll": 1.4467948018079555,
+      "natural_val_nll": 4.117683189313973,
+      "natural_val_ppl": 61.4167862396675,
+      "natural_val_targets": 37504
+    },
+    "gpt-cut-w1-s73": {
+      "kind": "gpt",
+      "recipe": "cut-w1",
+      "seed": 73,
+      "steps": 1536,
+      "params": 1143552,
+      "targets": 2068999,
+      "natural_targets": 589824,
+      "role_digits": 27648,
+      "lookup_digits": 9216,
+      "reset_records": 9216,
+      "reset_roles": 6927,
+      "tokens_per_s": 159456.4297917433,
+      "train_s": 12.975325000705197,
+      "run_s": 13.631195799971465,
+      "cpu_s": 12.453125,
+      "cuda_peak": 114764800,
+      "cuda_reserved_peak": 136314880,
+      "rss_peak": 1579753472,
+      "final32_train_nll": 1.4399347281885537,
+      "natural_val_nll": 4.137553882273391,
+      "natural_val_ppl": 62.649386091354664,
+      "natural_val_targets": 37504
+    },
+    "gpt-cut-w32-s17": {
+      "kind": "gpt",
+      "recipe": "cut-w32",
+      "seed": 17,
+      "steps": 1536,
+      "params": 1143552,
+      "targets": 2069002,
+      "natural_targets": 589824,
+      "role_digits": 27648,
+      "lookup_digits": 9216,
+      "reset_records": 9216,
+      "reset_roles": 6845,
+      "tokens_per_s": 157441.99272343618,
+      "train_s": 13.141360600246117,
+      "run_s": 13.838015499990433,
+      "cpu_s": 13.015625,
+      "cuda_peak": 114764800,
+      "cuda_reserved_peak": 134217728,
+      "rss_peak": 1577926656,
+      "final32_train_nll": 1.4785727441018663,
+      "natural_val_nll": 4.155752032283223,
+      "natural_val_ppl": 63.79992611533492,
+      "natural_val_targets": 37504
+    },
+    "gpt-cut-w32-s41": {
+      "kind": "gpt",
+      "recipe": "cut-w32",
+      "seed": 41,
+      "steps": 1536,
+      "params": 1143552,
+      "targets": 2068888,
+      "natural_targets": 589824,
+      "role_digits": 27648,
+      "lookup_digits": 9216,
+      "reset_records": 9216,
+      "reset_roles": 6933,
+      "tokens_per_s": 162137.93156606407,
+      "train_s": 12.760049298871309,
+      "run_s": 13.410495800024364,
+      "cpu_s": 11.796875,
+      "cuda_peak": 114764800,
+      "cuda_reserved_peak": 134217728,
+      "rss_peak": 1579380736,
+      "final32_train_nll": 1.480566115885903,
+      "natural_val_nll": 4.154059686758412,
+      "natural_val_ppl": 63.69204590693204,
+      "natural_val_targets": 37504
+    },
+    "gpt-cut-w32-s73": {
+      "kind": "gpt",
+      "recipe": "cut-w32",
+      "seed": 73,
+      "steps": 1536,
+      "params": 1143552,
+      "targets": 2068999,
+      "natural_targets": 589824,
+      "role_digits": 27648,
+      "lookup_digits": 9216,
+      "reset_records": 9216,
+      "reset_roles": 6927,
+      "tokens_per_s": 169206.6029314381,
+      "train_s": 12.227649300650228,
+      "run_s": 12.87401020003017,
+      "cpu_s": 11.875,
+      "cuda_peak": 114764800,
+      "cuda_reserved_peak": 136314880,
+      "rss_peak": 1579659264,
+      "final32_train_nll": 1.4733674661382894,
+      "natural_val_nll": 4.176722243377373,
+      "natural_val_ppl": 65.15195060759498,
+      "natural_val_targets": 37504
+    },
+    "gpt-full-w1-s17": {
+      "kind": "gpt",
+      "recipe": "full-w1",
+      "seed": 17,
+      "steps": 1536,
+      "params": 1143552,
+      "targets": 2069002,
+      "natural_targets": 589824,
+      "role_digits": 27648,
+      "lookup_digits": 9216,
+      "reset_records": 0,
+      "reset_roles": 0,
+      "tokens_per_s": 161155.27078792176,
+      "train_s": 12.838562399381772,
+      "run_s": 13.551115299982484,
+      "cpu_s": 12.046875,
+      "cuda_peak": 104104960,
+      "cuda_reserved_peak": 127926272,
+      "rss_peak": 1549357056,
+      "final32_train_nll": 1.3962539490894064,
+      "natural_val_nll": 4.129291417248827,
+      "natural_val_ppl": 62.133880336820845,
+      "natural_val_targets": 37504
+    },
+    "gpt-full-w1-s41": {
+      "kind": "gpt",
+      "recipe": "full-w1",
+      "seed": 41,
+      "steps": 1536,
+      "params": 1143552,
+      "targets": 2068888,
+      "natural_targets": 589824,
+      "role_digits": 27648,
+      "lookup_digits": 9216,
+      "reset_records": 0,
+      "reset_roles": 0,
+      "tokens_per_s": 172314.19751837384,
+      "train_s": 12.006485999387223,
+      "run_s": 12.67707600002177,
+      "cpu_s": 11.84375,
+      "cuda_peak": 104104960,
+      "cuda_reserved_peak": 134217728,
+      "rss_peak": 1579356160,
+      "final32_train_nll": 1.3953196856869128,
+      "natural_val_nll": 4.0973387317852765,
+      "natural_val_ppl": 60.17991939396163,
+      "natural_val_targets": 37504
+    },
+    "gpt-full-w1-s73": {
+      "kind": "gpt",
+      "recipe": "full-w1",
+      "seed": 73,
+      "steps": 1536,
+      "params": 1143552,
+      "targets": 2068999,
+      "natural_targets": 589824,
+      "role_digits": 27648,
+      "lookup_digits": 9216,
+      "reset_records": 0,
+      "reset_roles": 0,
+      "tokens_per_s": 164594.53134545177,
+      "train_s": 12.570277901017107,
+      "run_s": 13.249902799958363,
+      "cpu_s": 12.25,
+      "cuda_peak": 117850112,
+      "cuda_reserved_peak": 144703488,
+      "rss_peak": 1580015616,
+      "final32_train_nll": 1.3866366773545846,
+      "natural_val_nll": 4.121848461164142,
+      "natural_val_ppl": 61.67313736595451,
+      "natural_val_targets": 37504
+    },
+    "gpt-full-w32-s17": {
+      "kind": "gpt",
+      "recipe": "full-w32",
+      "seed": 17,
+      "steps": 1536,
+      "params": 1143552,
+      "targets": 2069002,
+      "natural_targets": 589824,
+      "role_digits": 27648,
+      "lookup_digits": 9216,
+      "reset_records": 0,
+      "reset_roles": 0,
+      "tokens_per_s": 158690.79257841167,
+      "train_s": 13.03794609871693,
+      "run_s": 14.122824400023092,
+      "cpu_s": 12.53125,
+      "cuda_peak": 90359808,
+      "cuda_reserved_peak": 98566144,
+      "rss_peak": 1543380992,
+      "final32_train_nll": 1.424276280125797,
+      "natural_val_nll": 4.158014642500634,
+      "natural_val_ppl": 63.944443912101555,
+      "natural_val_targets": 37504
+    },
+    "gpt-full-w32-s41": {
+      "kind": "gpt",
+      "recipe": "full-w32",
+      "seed": 41,
+      "steps": 1536,
+      "params": 1143552,
+      "targets": 2068888,
+      "natural_targets": 589824,
+      "role_digits": 27648,
+      "lookup_digits": 9216,
+      "reset_records": 0,
+      "reset_roles": 0,
+      "tokens_per_s": 160451.0355876307,
+      "train_s": 12.89420160127338,
+      "run_s": 13.552854200010188,
+      "cpu_s": 12.234375,
+      "cuda_peak": 104104960,
+      "cuda_reserved_peak": 136314880,
+      "rss_peak": 1579626496,
+      "final32_train_nll": 1.4228631075904068,
+      "natural_val_nll": 4.175300402852862,
+      "natural_val_ppl": 65.05938074935322,
+      "natural_val_targets": 37504
+    },
+    "gpt-full-w32-s73": {
+      "kind": "gpt",
+      "recipe": "full-w32",
+      "seed": 73,
+      "steps": 1536,
+      "params": 1143552,
+      "targets": 2068999,
+      "natural_targets": 589824,
+      "role_digits": 27648,
+      "lookup_digits": 9216,
+      "reset_records": 0,
+      "reset_roles": 0,
+      "tokens_per_s": 167118.33738991997,
+      "train_s": 12.38044269895181,
+      "run_s": 13.037123400019482,
+      "cpu_s": 12.171875,
+      "cuda_peak": 117850112,
+      "cuda_reserved_peak": 142606336,
+      "rss_peak": 1579884544,
+      "final32_train_nll": 1.4103028347762787,
+      "natural_val_nll": 4.1797872680039125,
+      "natural_val_ppl": 65.35194928453751,
+      "natural_val_targets": 37504
+    },
+    "gpt-lookup-only-s17": {
+      "kind": "gpt",
+      "recipe": "lookup-only",
+      "seed": 17,
+      "steps": 512,
+      "params": 1143552,
+      "targets": 712774,
+      "natural_targets": 0,
+      "role_digits": 0,
+      "lookup_digits": 16384,
+      "reset_records": 0,
+      "reset_roles": 0,
+      "tokens_per_s": 166538.7206408173,
+      "train_s": 4.279929599899333,
+      "run_s": 4.734318299975712,
+      "cpu_s": 4.1875,
+      "cuda_peak": 90359808,
+      "cuda_reserved_peak": 98566144,
+      "rss_peak": 1539174400,
+      "final32_train_nll": 0.5189643982454929,
+      "natural_val_nll": 8.430428124125093,
+      "natural_val_ppl": 4584.462391828047,
+      "natural_val_targets": 37504
+    }
+  },
+  "transfer": null,
+  "provenance": {
+    "analysis_source_sha256": "6adc9d60e316900c5e6c5e787d64163cbb670f5af2ccc5fff13dd71bcefaa2a3",
+    "gate_decision_sha256": "b27e0ec3ec62a9060e681701630c963f1b8ff09f8e28a90ad84b850ed1f88142"
+  }
+}

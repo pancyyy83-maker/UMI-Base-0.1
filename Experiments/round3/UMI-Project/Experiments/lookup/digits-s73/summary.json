@@ -1,0 +1,861 @@
+{
+  "stage": "lookup",
+  "arm": "digits",
+  "seed": 73,
+  "run": "digits-s73",
+  "blind_sha256": "052dac2595b4400b3f9e3a8d7073a684428d514b12870c8396aaf4f5c9b015a8",
+  "weights_sha256": "ebe8f00759f08e3ea3bca12e634c40293efc2a3bea7843de25661d1ef070dce8",
+  "inputs_sha256": "1bc7dca947c2a345f58599bae6d079a968007008c638c19471f06cd3f30b0a60",
+  "receipt_sha256": "886a206e62dd291905e644b940e607ff540d5b76008ba3e49e74c78226a1493d",
+  "train_stage": "lookup",
+  "checkpoint": "Models/lookup-digits-s73.pt",
+  "key_sha256": "a43e61b68d0d0a3bd450506a086a8d53d4eabbc6066fca6a4f3a5af51c949cf3",
+  "scorer_sha256": "afffe8ee3b8f9b8935791e487474a715928d9caae7aef0558fe4484db2ede6a4",
+  "panels": {
+    "lookup": {
+      "cases": 200,
+      "items": 200,
+      "all_items": {
+        "total": 200,
+        "correct": 45,
+        "accuracy": 0.225,
+        "nll_nats": 1.3958409241002414,
+        "zero_gold_probability_count": 0,
+        "nll_minus_uniform": 0.009546562980350837,
+        "brier": 0.754853167876038,
+        "brier_minus_uniform": 0.004853167876037956,
+        "ece_10": 0.08602147757703639,
+        "calibration_bins": [
+          {
+            "low": 0.0,
+            "high": 0.1,
+            "count": 0,
+            "correct": 0,
+            "accuracy": null,
+            "mean_confidence": null
+          },
+          {
+            "low": 0.1,
+            "high": 0.2,
+            "count": 0,
+            "correct": 0,
+            "accuracy": null,
+            "mean_confidence": null
+          },
+          {
+            "low": 0.2,
+            "high": 0.3,
+            "count": 168,
+            "correct": 33,
+            "accuracy": 0.19642857142857142,
+            "mean_confidence": 0.2852753871147931
+          },
+          {
+            "low": 0.3,
+            "high": 0.4,
+            "count": 32,
+            "correct": 12,
+            "accuracy": 0.375,
+            "mean_confidence": 0.30381154749618633
+          },
+          {
+            "low": 0.4,
+            "high": 0.5,
+            "count": 0,
+            "correct": 0,
+            "accuracy": null,
+            "mean_confidence": null
+          },
+          {
+            "low": 0.5,
+            "high": 0.6,
+            "count": 0,
+            "correct": 0,
+            "accuracy": null,
+            "mean_confidence": null
+          },
+          {
+            "low": 0.6,
+            "high": 0.7,
+            "count": 0,
+            "correct": 0,
+            "accuracy": null,
+            "mean_confidence": null
+          },
+          {
+            "low": 0.7,
+            "high": 0.8,
+            "count": 0,
+            "correct": 0,
+            "accuracy": null,
+            "mean_confidence": null
+          },
+          {
+            "low": 0.8,
+            "high": 0.9,
+            "count": 0,
+            "correct": 0,
+            "accuracy": null,
+            "mean_confidence": null
+          },
+          {
+            "low": 0.9,
+            "high": 1.0,
+            "count": 0,
+            "correct": 0,
+            "accuracy": null,
+            "mean_confidence": null
+          }
+        ],
+        "mean_confidence": 0.288241172775816,
+        "mean_top_two_margin": 0.033700079423412355,
+        "near_uniform_fraction": 0.84,
+        "tie_count": 0,
+        "mean_gold_probability": 0.24911919582468744,
+        "confusion_gold_rows": [
+          [
+            27,
+            0,
+            23,
+            0
+          ],
+          [
+            26,
+            0,
+            24,
+            0
+          ],
+          [
+            32,
+            0,
+            18,
+            0
+          ],
+          [
+            29,
+            0,
+            21,
+            0
+          ]
+        ],
+        "unrestricted_count": 200,
+        "unrestricted_correct": 0,
+        "unrestricted_accuracy": 0.0,
+        "valid_mass_count": 200,
+        "mean_valid_mass": 0.004185011316450218,
+        "raw_zero_gold_count": 0,
+        "raw_vocab_nll_nats": 6.872342595445418
+      },
+      "tasks": {
+        "lookup": {
+          "total": 200,
+          "correct": 45,
+          "accuracy": 0.225,
+          "nll_nats": 1.3958409241002414,
+          "zero_gold_probability_count": 0,
+          "nll_minus_uniform": 0.009546562980350837,
+          "brier": 0.754853167876038,
+          "brier_minus_uniform": 0.004853167876037956,
+          "ece_10": 0.08602147757703639,
+          "calibration_bins": [
+            {
+              "low": 0.0,
+              "high": 0.1,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            },
+            {
+              "low": 0.1,
+              "high": 0.2,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            },
+            {
+              "low": 0.2,
+              "high": 0.3,
+              "count": 168,
+              "correct": 33,
+              "accuracy": 0.19642857142857142,
+              "mean_confidence": 0.2852753871147931
+            },
+            {
+              "low": 0.3,
+              "high": 0.4,
+              "count": 32,
+              "correct": 12,
+              "accuracy": 0.375,
+              "mean_confidence": 0.30381154749618633
+            },
+            {
+              "low": 0.4,
+              "high": 0.5,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            },
+            {
+              "low": 0.5,
+              "high": 0.6,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            },
+            {
+              "low": 0.6,
+              "high": 0.7,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            },
+            {
+              "low": 0.7,
+              "high": 0.8,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            },
+            {
+              "low": 0.8,
+              "high": 0.9,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            },
+            {
+              "low": 0.9,
+              "high": 1.0,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            }
+          ],
+          "mean_confidence": 0.288241172775816,
+          "mean_top_two_margin": 0.033700079423412355,
+          "near_uniform_fraction": 0.84,
+          "tie_count": 0,
+          "mean_gold_probability": 0.24911919582468744,
+          "confusion_gold_rows": [
+            [
+              27,
+              0,
+              23,
+              0
+            ],
+            [
+              26,
+              0,
+              24,
+              0
+            ],
+            [
+              32,
+              0,
+              18,
+              0
+            ],
+            [
+              29,
+              0,
+              21,
+              0
+            ]
+          ],
+          "unrestricted_count": 200,
+          "unrestricted_correct": 0,
+          "unrestricted_accuracy": 0.0,
+          "valid_mass_count": 200,
+          "mean_valid_mass": 0.004185011316450218,
+          "raw_zero_gold_count": 0,
+          "raw_vocab_nll_nats": 6.872342595445418
+        }
+      },
+      "lookup_correct": 45,
+      "lookup_total": 200
+    },
+    "permuted": {
+      "cases": 200,
+      "items": 200,
+      "all_items": {
+        "total": 200,
+        "correct": 47,
+        "accuracy": 0.235,
+        "nll_nats": 1.3972856134202456,
+        "zero_gold_probability_count": 0,
+        "nll_minus_uniform": 0.010991252300355026,
+        "brier": 0.7554914763496389,
+        "brier_minus_uniform": 0.0054914763496388685,
+        "ece_10": 0.05331689294231414,
+        "calibration_bins": [
+          {
+            "low": 0.0,
+            "high": 0.1,
+            "count": 0,
+            "correct": 0,
+            "accuracy": null,
+            "mean_confidence": null
+          },
+          {
+            "low": 0.1,
+            "high": 0.2,
+            "count": 0,
+            "correct": 0,
+            "accuracy": null,
+            "mean_confidence": null
+          },
+          {
+            "low": 0.2,
+            "high": 0.3,
+            "count": 166,
+            "correct": 40,
+            "accuracy": 0.24096385542168675,
+            "mean_confidence": 0.28502638026576277
+          },
+          {
+            "low": 0.3,
+            "high": 0.4,
+            "count": 34,
+            "correct": 7,
+            "accuracy": 0.20588235294117646,
+            "mean_confidence": 0.3043823371866532
+          },
+          {
+            "low": 0.4,
+            "high": 0.5,
+            "count": 0,
+            "correct": 0,
+            "accuracy": null,
+            "mean_confidence": null
+          },
+          {
+            "low": 0.5,
+            "high": 0.6,
+            "count": 0,
+            "correct": 0,
+            "accuracy": null,
+            "mean_confidence": null
+          },
+          {
+            "low": 0.6,
+            "high": 0.7,
+            "count": 0,
+            "correct": 0,
+            "accuracy": null,
+            "mean_confidence": null
+          },
+          {
+            "low": 0.7,
+            "high": 0.8,
+            "count": 0,
+            "correct": 0,
+            "accuracy": null,
+            "mean_confidence": null
+          },
+          {
+            "low": 0.8,
+            "high": 0.9,
+            "count": 0,
+            "correct": 0,
+            "accuracy": null,
+            "mean_confidence": null
+          },
+          {
+            "low": 0.9,
+            "high": 1.0,
+            "count": 0,
+            "correct": 0,
+            "accuracy": null,
+            "mean_confidence": null
+          }
+        ],
+        "mean_confidence": 0.288316892942314,
+        "mean_top_two_margin": 0.03376436821816582,
+        "near_uniform_fraction": 0.83,
+        "tie_count": 0,
+        "mean_gold_probability": 0.2488027586687997,
+        "confusion_gold_rows": [
+          [
+            29,
+            0,
+            21,
+            0
+          ],
+          [
+            26,
+            0,
+            24,
+            0
+          ],
+          [
+            32,
+            0,
+            18,
+            0
+          ],
+          [
+            32,
+            0,
+            18,
+            0
+          ]
+        ],
+        "unrestricted_count": 200,
+        "unrestricted_correct": 0,
+        "unrestricted_accuracy": 0.0,
+        "valid_mass_count": 200,
+        "mean_valid_mass": 0.004184641055639259,
+        "raw_zero_gold_count": 0,
+        "raw_vocab_nll_nats": 6.873880924076304
+      },
+      "tasks": {
+        "lookup": {
+          "total": 200,
+          "correct": 47,
+          "accuracy": 0.235,
+          "nll_nats": 1.3972856134202456,
+          "zero_gold_probability_count": 0,
+          "nll_minus_uniform": 0.010991252300355026,
+          "brier": 0.7554914763496389,
+          "brier_minus_uniform": 0.0054914763496388685,
+          "ece_10": 0.05331689294231414,
+          "calibration_bins": [
+            {
+              "low": 0.0,
+              "high": 0.1,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            },
+            {
+              "low": 0.1,
+              "high": 0.2,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            },
+            {
+              "low": 0.2,
+              "high": 0.3,
+              "count": 166,
+              "correct": 40,
+              "accuracy": 0.24096385542168675,
+              "mean_confidence": 0.28502638026576277
+            },
+            {
+              "low": 0.3,
+              "high": 0.4,
+              "count": 34,
+              "correct": 7,
+              "accuracy": 0.20588235294117646,
+              "mean_confidence": 0.3043823371866532
+            },
+            {
+              "low": 0.4,
+              "high": 0.5,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            },
+            {
+              "low": 0.5,
+              "high": 0.6,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            },
+            {
+              "low": 0.6,
+              "high": 0.7,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            },
+            {
+              "low": 0.7,
+              "high": 0.8,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            },
+            {
+              "low": 0.8,
+              "high": 0.9,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            },
+            {
+              "low": 0.9,
+              "high": 1.0,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            }
+          ],
+          "mean_confidence": 0.288316892942314,
+          "mean_top_two_margin": 0.03376436821816582,
+          "near_uniform_fraction": 0.83,
+          "tie_count": 0,
+          "mean_gold_probability": 0.2488027586687997,
+          "confusion_gold_rows": [
+            [
+              29,
+              0,
+              21,
+              0
+            ],
+            [
+              26,
+              0,
+              24,
+              0
+            ],
+            [
+              32,
+              0,
+              18,
+              0
+            ],
+            [
+              32,
+              0,
+              18,
+              0
+            ]
+          ],
+          "unrestricted_count": 200,
+          "unrestricted_correct": 0,
+          "unrestricted_accuracy": 0.0,
+          "valid_mass_count": 200,
+          "mean_valid_mass": 0.004184641055639259,
+          "raw_zero_gold_count": 0,
+          "raw_vocab_nll_nats": 6.873880924076304
+        }
+      },
+      "lookup_correct": 47,
+      "lookup_total": 200
+    },
+    "remapped": {
+      "cases": 200,
+      "items": 200,
+      "all_items": {
+        "total": 200,
+        "correct": 54,
+        "accuracy": 0.27,
+        "nll_nats": 1.3852729970336504,
+        "zero_gold_probability_count": 0,
+        "nll_minus_uniform": -0.0010213640862402062,
+        "brier": 0.7493557019535132,
+        "brier_minus_uniform": -0.000644298046486802,
+        "ece_10": 0.018975083693527902,
+        "calibration_bins": [
+          {
+            "low": 0.0,
+            "high": 0.1,
+            "count": 0,
+            "correct": 0,
+            "accuracy": null,
+            "mean_confidence": null
+          },
+          {
+            "low": 0.1,
+            "high": 0.2,
+            "count": 0,
+            "correct": 0,
+            "accuracy": null,
+            "mean_confidence": null
+          },
+          {
+            "low": 0.2,
+            "high": 0.3,
+            "count": 168,
+            "correct": 48,
+            "accuracy": 0.2857142857142857,
+            "mean_confidence": 0.2852800660724438
+          },
+          {
+            "low": 0.3,
+            "high": 0.4,
+            "count": 32,
+            "correct": 6,
+            "accuracy": 0.1875,
+            "mean_confidence": 0.30381461996487935
+          },
+          {
+            "low": 0.4,
+            "high": 0.5,
+            "count": 0,
+            "correct": 0,
+            "accuracy": null,
+            "mean_confidence": null
+          },
+          {
+            "low": 0.5,
+            "high": 0.6,
+            "count": 0,
+            "correct": 0,
+            "accuracy": null,
+            "mean_confidence": null
+          },
+          {
+            "low": 0.6,
+            "high": 0.7,
+            "count": 0,
+            "correct": 0,
+            "accuracy": null,
+            "mean_confidence": null
+          },
+          {
+            "low": 0.7,
+            "high": 0.8,
+            "count": 0,
+            "correct": 0,
+            "accuracy": null,
+            "mean_confidence": null
+          },
+          {
+            "low": 0.8,
+            "high": 0.9,
+            "count": 0,
+            "correct": 0,
+            "accuracy": null,
+            "mean_confidence": null
+          },
+          {
+            "low": 0.9,
+            "high": 1.0,
+            "count": 0,
+            "correct": 0,
+            "accuracy": null,
+            "mean_confidence": null
+          }
+        ],
+        "mean_confidence": 0.2882455946952335,
+        "mean_top_two_margin": 0.03370408242321066,
+        "near_uniform_fraction": 0.835,
+        "tie_count": 0,
+        "mean_gold_probability": 0.2518684535139035,
+        "confusion_gold_rows": [
+          [
+            31,
+            0,
+            19,
+            0
+          ],
+          [
+            28,
+            0,
+            22,
+            0
+          ],
+          [
+            27,
+            0,
+            23,
+            0
+          ],
+          [
+            28,
+            0,
+            22,
+            0
+          ]
+        ],
+        "unrestricted_count": 200,
+        "unrestricted_correct": 0,
+        "unrestricted_accuracy": 0.0,
+        "valid_mass_count": 200,
+        "mean_valid_mass": 0.004184988485309251,
+        "raw_zero_gold_count": 0,
+        "raw_vocab_nll_nats": 6.861780230293794
+      },
+      "tasks": {
+        "lookup": {
+          "total": 200,
+          "correct": 54,
+          "accuracy": 0.27,
+          "nll_nats": 1.3852729970336504,
+          "zero_gold_probability_count": 0,
+          "nll_minus_uniform": -0.0010213640862402062,
+          "brier": 0.7493557019535132,
+          "brier_minus_uniform": -0.000644298046486802,
+          "ece_10": 0.018975083693527902,
+          "calibration_bins": [
+            {
+              "low": 0.0,
+              "high": 0.1,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            },
+            {
+              "low": 0.1,
+              "high": 0.2,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            },
+            {
+              "low": 0.2,
+              "high": 0.3,
+              "count": 168,
+              "correct": 48,
+              "accuracy": 0.2857142857142857,
+              "mean_confidence": 0.2852800660724438
+            },
+            {
+              "low": 0.3,
+              "high": 0.4,
+              "count": 32,
+              "correct": 6,
+              "accuracy": 0.1875,
+              "mean_confidence": 0.30381461996487935
+            },
+            {
+              "low": 0.4,
+              "high": 0.5,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            },
+            {
+              "low": 0.5,
+              "high": 0.6,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            },
+            {
+              "low": 0.6,
+              "high": 0.7,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            },
+            {
+              "low": 0.7,
+              "high": 0.8,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            },
+            {
+              "low": 0.8,
+              "high": 0.9,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            },
+            {
+              "low": 0.9,
+              "high": 1.0,
+              "count": 0,
+              "correct": 0,
+              "accuracy": null,
+              "mean_confidence": null
+            }
+          ],
+          "mean_confidence": 0.2882455946952335,
+          "mean_top_two_margin": 0.03370408242321066,
+          "near_uniform_fraction": 0.835,
+          "tie_count": 0,
+          "mean_gold_probability": 0.2518684535139035,
+          "confusion_gold_rows": [
+            [
+              31,
+              0,
+              19,
+              0
+            ],
+            [
+              28,
+              0,
+              22,
+              0
+            ],
+            [
+              27,
+              0,
+              23,
+              0
+            ],
+            [
+              28,
+              0,
+              22,
+              0
+            ]
+          ],
+          "unrestricted_count": 200,
+          "unrestricted_correct": 0,
+          "unrestricted_accuracy": 0.0,
+          "valid_mass_count": 200,
+          "mean_valid_mass": 0.004184988485309251,
+          "raw_zero_gold_count": 0,
+          "raw_vocab_nll_nats": 6.861780230293794
+        }
+      },
+      "lookup_correct": 54,
+      "lookup_total": 200
+    }
+  },
+  "primary": {
+    "panel": "lookup",
+    "metric": "lookup_correct",
+    "correct": 45,
+    "total": 200,
+    "required": 180,
+    "passed": false
+  },
+  "lookup_interventions": {
+    "cases": 200,
+    "all_three_correct": 0,
+    "tracks_both_mappings": 0,
+    "permuted": {
+      "correct_under_both": 27,
+      "same_selected_name": 115,
+      "tracks_printed_mapping": 115,
+      "gold_digit_changes": 0,
+      "selected_digit_changes": 85,
+      "keeps_display_position": 44
+    },
+    "remapped": {
+      "correct_under_both": 0,
+      "same_selected_name": 0,
+      "tracks_printed_mapping": 0,
+      "gold_digit_changes": 200,
+      "selected_digit_changes": 0,
+      "keeps_display_position": 0
+    }
+  },
+  "artifact_sha256": {
+    "items.jsonl.gz": "f19348897c9769c7265bd0edc15c5cbced7bd1dc3c99ea0e8ca4b5b2351b57da",
+    "cases.jsonl.gz": "67b6d7513c40981b2c031b6322e6f9d42d9bc0e21f0b983adab29ed7bc2f4b13",
+    "examples.json": "aedc1a6a8de9528e8c7f203f39f2d649ffbc40731c29986972c858727d3f8574",
+    "lookup_changes.jsonl.gz": "48cd765c42810a79404345488f75e805cf841709ae10b00c6203bcf7ebf9a390"
+  }
+}

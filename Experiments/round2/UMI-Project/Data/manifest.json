@@ -1,0 +1,446 @@
+{
+  "schema": "umi-round2-single-event-v1",
+  "seed": 247806151,
+  "installed_sources": {
+    "Data/tokens/tokenizer.json": "f510b0215d67b078c08e5c55aa95e059e6987d37aa17a2a82acede57db62cbf0",
+    "Data/control/manifest.json": "75582d0a08199409d4204f3ac9db42b26b8bc5cd326fa7c402150a96604dec63",
+    "Data/control/train.jsonl": "e1f3e18e8f091bd2409b64fc3b40617314b2863eac871bde4a82923cde7fc2a5",
+    "Data/books/chapters.jsonl": "b2fc0a01d443f40808497c5c09326641589d27cf80283c7aeffa291efee60df1",
+    "Data/data_manifest.json": "19a1176348e9bbcf0192364d7540a7d646517b2415a40dbec5122798fc215a92"
+  },
+  "single_name_roster": [
+    "Ada",
+    "Bea",
+    "Bo",
+    "Cora",
+    "Cy",
+    "Dean",
+    "Eli",
+    "Eva",
+    "Finn",
+    "Gia",
+    "Hugo",
+    "Ida",
+    "Iris",
+    "Jay",
+    "Kai",
+    "Lea",
+    "Liam",
+    "Liv",
+    "Max",
+    "Maya",
+    "Milo",
+    "Nia",
+    "Noah",
+    "Nora",
+    "Omar",
+    "Pia",
+    "Remy",
+    "Rosa",
+    "Theo",
+    "Vera",
+    "Yara",
+    "Zoe"
+  ],
+  "compound_old_roster": [
+    "Ada Ida",
+    "Ada Iris",
+    "Ada Jay",
+    "Ada Kai",
+    "Bea Ida",
+    "Bea Iris",
+    "Bea Jay",
+    "Bea Kai",
+    "Cora Ida",
+    "Cora Iris",
+    "Cora Jay",
+    "Cora Kai",
+    "Dean Ida",
+    "Dean Iris",
+    "Dean Jay",
+    "Dean Kai",
+    "Eli Lea",
+    "Eli Liam",
+    "Eli Liv",
+    "Eli Max",
+    "Finn Lea",
+    "Finn Liam",
+    "Finn Liv",
+    "Finn Max",
+    "Gia Lea",
+    "Gia Liam",
+    "Gia Liv",
+    "Gia Max",
+    "Hugo Lea",
+    "Hugo Liam",
+    "Hugo Liv",
+    "Hugo Max"
+  ],
+  "old_to_new_full_name": {
+    "Ada Ida": "Ada Lea",
+    "Ada Iris": "Ada Liam",
+    "Ada Jay": "Ada Liv",
+    "Ada Kai": "Ada Max",
+    "Bea Ida": "Bea Lea",
+    "Bea Iris": "Bea Liam",
+    "Bea Jay": "Bea Liv",
+    "Bea Kai": "Bea Max",
+    "Cora Ida": "Cora Lea",
+    "Cora Iris": "Cora Liam",
+    "Cora Jay": "Cora Liv",
+    "Cora Kai": "Cora Max",
+    "Dean Ida": "Dean Lea",
+    "Dean Iris": "Dean Liam",
+    "Dean Jay": "Dean Liv",
+    "Dean Kai": "Dean Max",
+    "Eli Lea": "Eli Ida",
+    "Eli Liam": "Eli Iris",
+    "Eli Liv": "Eli Jay",
+    "Eli Max": "Eli Kai",
+    "Finn Lea": "Finn Ida",
+    "Finn Liam": "Finn Iris",
+    "Finn Liv": "Finn Jay",
+    "Finn Max": "Finn Kai",
+    "Gia Lea": "Gia Ida",
+    "Gia Liam": "Gia Iris",
+    "Gia Liv": "Gia Jay",
+    "Gia Max": "Gia Kai",
+    "Hugo Lea": "Hugo Ida",
+    "Hugo Liam": "Hugo Iris",
+    "Hugo Liv": "Hugo Jay",
+    "Hugo Max": "Hugo Kai"
+  },
+  "input_supervision": {
+    "train": {
+      "rows": 7680,
+      "families": {
+        "compound": 3840,
+        "single": 3840
+      },
+      "tasks": {
+        "actor": {
+          "0": 720,
+          "1": 720,
+          "2": 720,
+          "3": 720
+        },
+        "patient": {
+          "0": 720,
+          "1": 720,
+          "2": 720,
+          "3": 720
+        },
+        "lookup": {
+          "0": 480,
+          "1": 480,
+          "2": 480,
+          "3": 480
+        }
+      }
+    },
+    "validation": {
+      "rows": 384,
+      "families": {
+        "compound": 192,
+        "single": 192
+      },
+      "tasks": {
+        "actor": {
+          "0": 32,
+          "1": 32,
+          "2": 32,
+          "3": 32
+        },
+        "patient": {
+          "0": 32,
+          "1": 32,
+          "2": 32,
+          "3": 32
+        },
+        "lookup": {
+          "0": 32,
+          "1": 32,
+          "2": 32,
+          "3": 32
+        }
+      }
+    }
+  },
+  "files": {
+    "train.jsonl": {
+      "sha256": "c5ccfd23675663975ee4b29872c3d5cf317b9b2181f1e44a25cec8ea44b494f2",
+      "bytes": 2892774,
+      "rows": 7680
+    },
+    "validation.jsonl": {
+      "sha256": "e4e713a45fbb37e9505ca7375cdec69b0879fc3be7c39b3ead2397ec5a3f632a",
+      "bytes": 224876,
+      "rows": 384
+    },
+    "gate_inputs.jsonl": {
+      "sha256": "4918f51e5dc838642717f9889271850d07a67f3abfb65f08c5fd277c56e68d44",
+      "bytes": 83892,
+      "rows": 600
+    },
+    "gate_key.jsonl": {
+      "sha256": "85f0cc297e061d790642cd5e8776f8ff895345257fdc6f699d0c6f6457890aa3",
+      "bytes": 248302,
+      "rows": 600
+    },
+    "transfer_inputs.jsonl": {
+      "sha256": "7f8dee3c2249e0a99cc8e41b9a4670259e75dadd172662a3206075392a039f47",
+      "bytes": 621924,
+      "rows": 3600
+    },
+    "transfer_key.jsonl": {
+      "sha256": "49be1be78613527265e68ddbc014ad147e4fc978b8bc51b9c5f9c530934e2e0b",
+      "bytes": 1684752,
+      "rows": 3600
+    }
+  },
+  "audit": {
+    "all_oracle_questions_checked": 12264,
+    "all_oracle_correct": true,
+    "unique_ids": 12264,
+    "unique_prompts": 12264,
+    "all_panels": {
+      "gate": {
+        "pairs": 100,
+        "queries": 600,
+        "numeric_labels_per_task": {
+          "actor": {
+            "0": 50,
+            "1": 50,
+            "2": 50,
+            "3": 50
+          },
+          "patient": {
+            "0": 50,
+            "1": 50,
+            "2": 50,
+            "3": 50
+          },
+          "lookup": {
+            "0": 50,
+            "1": 50,
+            "2": 50,
+            "3": 50
+          }
+        },
+        "lookup_distractor_targets_out_of_200": 86
+      },
+      "old_active": {
+        "pairs": 100,
+        "queries": 600,
+        "numeric_labels_per_task": {
+          "actor": {
+            "0": 50,
+            "1": 50,
+            "2": 50,
+            "3": 50
+          },
+          "patient": {
+            "0": 50,
+            "1": 50,
+            "2": 50,
+            "3": 50
+          },
+          "lookup": {
+            "0": 50,
+            "1": 50,
+            "2": 50,
+            "3": 50
+          }
+        },
+        "lookup_distractor_targets_out_of_200": 112
+      },
+      "old_passive": {
+        "pairs": 100,
+        "queries": 600,
+        "numeric_labels_per_task": {
+          "actor": {
+            "0": 50,
+            "1": 50,
+            "2": 50,
+            "3": 50
+          },
+          "patient": {
+            "0": 50,
+            "1": 50,
+            "2": 50,
+            "3": 50
+          },
+          "lookup": {
+            "0": 50,
+            "1": 50,
+            "2": 50,
+            "3": 50
+          }
+        },
+        "lookup_distractor_targets_out_of_200": 112
+      },
+      "new_focus": {
+        "pairs": 100,
+        "queries": 600,
+        "numeric_labels_per_task": {
+          "actor": {
+            "0": 50,
+            "1": 50,
+            "2": 50,
+            "3": 50
+          },
+          "patient": {
+            "0": 50,
+            "1": 50,
+            "2": 50,
+            "3": 50
+          },
+          "lookup": {
+            "0": 50,
+            "1": 50,
+            "2": 50,
+            "3": 50
+          }
+        },
+        "lookup_distractor_targets_out_of_200": 112
+      },
+      "old_focus": {
+        "pairs": 100,
+        "queries": 600,
+        "numeric_labels_per_task": {
+          "actor": {
+            "0": 50,
+            "1": 50,
+            "2": 50,
+            "3": 50
+          },
+          "patient": {
+            "0": 50,
+            "1": 50,
+            "2": 50,
+            "3": 50
+          },
+          "lookup": {
+            "0": 50,
+            "1": 50,
+            "2": 50,
+            "3": 50
+          }
+        },
+        "lookup_distractor_targets_out_of_200": 112
+      },
+      "new_passive": {
+        "pairs": 100,
+        "queries": 600,
+        "numeric_labels_per_task": {
+          "actor": {
+            "0": 50,
+            "1": 50,
+            "2": 50,
+            "3": 50
+          },
+          "patient": {
+            "0": 50,
+            "1": 50,
+            "2": 50,
+            "3": 50
+          },
+          "lookup": {
+            "0": 50,
+            "1": 50,
+            "2": 50,
+            "3": 50
+          }
+        },
+        "lookup_distractor_targets_out_of_200": 112
+      },
+      "new_active": {
+        "pairs": 100,
+        "queries": 600,
+        "numeric_labels_per_task": {
+          "actor": {
+            "0": 50,
+            "1": 50,
+            "2": 50,
+            "3": 50
+          },
+          "patient": {
+            "0": 50,
+            "1": 50,
+            "2": 50,
+            "3": 50
+          },
+          "lookup": {
+            "0": 50,
+            "1": 50,
+            "2": 50,
+            "3": 50
+          }
+        },
+        "lookup_distractor_targets_out_of_200": 112
+      }
+    },
+    "train_validation_held_unordered_pair_overlaps": 0,
+    "pair_rosters": {
+      "single": {
+        "held": 100,
+        "validation": 32,
+        "train": 364
+      },
+      "compound": {
+        "held": 100,
+        "validation": 32,
+        "train": 108
+      }
+    },
+    "matching": {
+      "compound_names": 32,
+      "new_full_names": 32,
+      "components_per_full_name": 2,
+      "old_and_new_weighted_component_marginals_equal_by_syntax_task_role_and_cast_position": true,
+      "matched_transfer_pairs": 100,
+      "training_natural_chapters_checked": 32,
+      "novel_full_name_matches_controlled_and_prior_natural_training": 0
+    },
+    "tokenization": {
+      "digits": {
+        "0": 17,
+        "1": 18,
+        "2": 19,
+        "3": 20
+      },
+      "corpora": {
+        "train": {
+          "min_prompt_tokens": 33,
+          "max_prompt_tokens": 44,
+          "single_append_checks": 30720,
+          "compound_name_occurrences_checked": 24000,
+          "one_token_name_occurrences_checked": 24000
+        },
+        "validation": {
+          "min_prompt_tokens": 33,
+          "max_prompt_tokens": 44,
+          "single_append_checks": 1536,
+          "compound_name_occurrences_checked": 1216,
+          "one_token_name_occurrences_checked": 1216
+        },
+        "gate": {
+          "min_prompt_tokens": 33,
+          "max_prompt_tokens": 37,
+          "single_append_checks": 2400,
+          "compound_name_occurrences_checked": 0,
+          "one_token_name_occurrences_checked": 3800
+        },
+        "transfer": {
+          "min_prompt_tokens": 39,
+          "max_prompt_tokens": 47,
+          "single_append_checks": 14400,
+          "compound_name_occurrences_checked": 22800,
+          "one_token_name_occurrences_checked": 0
+        }
+      },
+      "all_seen_and_recombined_compound_prompt_occurrences_exactly_two_BPE_tokens": true,
+      "matched_old_new_whole_prompt_BPE_length_mismatches": 0
+    }
+  }
+}

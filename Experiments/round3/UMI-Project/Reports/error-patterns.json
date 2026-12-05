@@ -1,0 +1,4676 @@
+{
+  "classification": "Post hoc descriptive error analysis of fixed scored predictions.",
+  "source_freeze_sha256": "72e805a83c8f09365382a148af16d4fe07025b51f5fe9bad726d64422a5a0145",
+  "analysis_script_sha256": "5d10d00a992d92e65d4dc92c6d536516f781d18e773971dae101523e612e17ee",
+  "definitions": {
+    "sentence_categories": "Two true distinct roles. Semantic_correct means both match. Fully_reversed means both exchanged. Same_person means identical answers. Other includes every remaining assignment.",
+    "pair_categories": "Both counterfactual members semantic_correct, both fully_reversed, or the remaining combinations.",
+    "surface_rule": "First distinct cast name in the original story body predicts actor; second predicts patient. Count both matches and each field separately.",
+    "distractor": "Either of the two cast identities absent from the original story.",
+    "lookup": "Scored independently of role accuracy; event counts can also be broken down by what the prompt asks to look up.",
+    "transitions": "Same case and counterfactual member; matrices run from source rows to destination columns. Full names including distractors map by the matched old-to-new bijection before checking identity retention.",
+    "examples": "One unconditional SHA-256(case_id) minimum across all conditions and runs. A second minimum is selected by the first nonempty prespecified outcome filter, with every candidate count shown. Each displayed case includes both members and all six panels.",
+    "scope": "Counts describe these stored predictions. There is no additional model fit, seed selection or promotion test."
+  },
+  "stages": {
+    "lookup": {
+      "status": "scored",
+      "public_inputs_sha256": "1bc7dca947c2a345f58599bae6d079a968007008c638c19471f06cd3f30b0a60",
+      "scoring_key_sha256": "a43e61b68d0d0a3bd450506a086a8d53d4eabbc6066fca6a4f3a5af51c949cf3",
+      "runs": {
+        "vocab-s17": {
+          "arm": "vocab",
+          "seed": 17,
+          "panels": {
+            "lookup": {
+              "cases": 200,
+              "lookup": {
+                "count": 50,
+                "total": 200,
+                "fraction": 0.25
+              },
+              "sentences": null,
+              "pairs": null,
+              "surface_rule": null
+            },
+            "permuted": {
+              "cases": 200,
+              "lookup": {
+                "count": 50,
+                "total": 200,
+                "fraction": 0.25
+              },
+              "sentences": null,
+              "pairs": null,
+              "surface_rule": null
+            },
+            "remapped": {
+              "cases": 200,
+              "lookup": {
+                "count": 50,
+                "total": 200,
+                "fraction": 0.25
+              },
+              "sentences": null,
+              "pairs": null,
+              "surface_rule": null
+            }
+          },
+          "transfer_comparisons": null,
+          "matched_examples": null,
+          "event_examples": null,
+          "verified_sha256": {
+            "summary.json": "a92245f1e3e0d1d5005488b4997de6798ceaf16045f70c713fd0e898c86bfce5",
+            "items.jsonl.gz": "a475bf99284530914f687ae40932f97be2015408921cdf47b2a8b21edf3d0c78",
+            "cases.jsonl.gz": "1ab505a83f70e058a306603b2f1a3f55de39fba26a801b1d6ae885f9c1598dcd"
+          }
+        },
+        "vocab-s41": {
+          "arm": "vocab",
+          "seed": 41,
+          "panels": {
+            "lookup": {
+              "cases": 200,
+              "lookup": {
+                "count": 50,
+                "total": 200,
+                "fraction": 0.25
+              },
+              "sentences": null,
+              "pairs": null,
+              "surface_rule": null
+            },
+            "permuted": {
+              "cases": 200,
+              "lookup": {
+                "count": 50,
+                "total": 200,
+                "fraction": 0.25
+              },
+              "sentences": null,
+              "pairs": null,
+              "surface_rule": null
+            },
+            "remapped": {
+              "cases": 200,
+              "lookup": {
+                "count": 50,
+                "total": 200,
+                "fraction": 0.25
+              },
+              "sentences": null,
+              "pairs": null,
+              "surface_rule": null
+            }
+          },
+          "transfer_comparisons": null,
+          "matched_examples": null,
+          "event_examples": null,
+          "verified_sha256": {
+            "summary.json": "ab6f9731bef2d78f9d8c1088970ba5788ab6efe01f104ef2e71bddc163fb72dd",
+            "items.jsonl.gz": "f886246dd52437e14570eb784b12e326fd9e5009ef1f9f397a0cbfccaf016294",
+            "cases.jsonl.gz": "27da2e95c44e11e615a88c68caf34f18cd1a4814a79431c9458480557a65a4b0"
+          }
+        },
+        "vocab-s73": {
+          "arm": "vocab",
+          "seed": 73,
+          "panels": {
+            "lookup": {
+              "cases": 200,
+              "lookup": {
+                "count": 50,
+                "total": 200,
+                "fraction": 0.25
+              },
+              "sentences": null,
+              "pairs": null,
+              "surface_rule": null
+            },
+            "permuted": {
+              "cases": 200,
+              "lookup": {
+                "count": 50,
+                "total": 200,
+                "fraction": 0.25
+              },
+              "sentences": null,
+              "pairs": null,
+              "surface_rule": null
+            },
+            "remapped": {
+              "cases": 200,
+              "lookup": {
+                "count": 50,
+                "total": 200,
+                "fraction": 0.25
+              },
+              "sentences": null,
+              "pairs": null,
+              "surface_rule": null
+            }
+          },
+          "transfer_comparisons": null,
+          "matched_examples": null,
+          "event_examples": null,
+          "verified_sha256": {
+            "summary.json": "099603101ea3347bc437c24ae013b0e8727ee1fdb8c28d6419a89c31068ed962",
+            "items.jsonl.gz": "821ba065849c799f748557c5a9de903e61563ebf9d04d93cf57a62ea4f26c9d9",
+            "cases.jsonl.gz": "27da2e95c44e11e615a88c68caf34f18cd1a4814a79431c9458480557a65a4b0"
+          }
+        },
+        "digits-s17": {
+          "arm": "digits",
+          "seed": 17,
+          "panels": {
+            "lookup": {
+              "cases": 200,
+              "lookup": {
+                "count": 50,
+                "total": 200,
+                "fraction": 0.25
+              },
+              "sentences": null,
+              "pairs": null,
+              "surface_rule": null
+            },
+            "permuted": {
+              "cases": 200,
+              "lookup": {
+                "count": 50,
+                "total": 200,
+                "fraction": 0.25
+              },
+              "sentences": null,
+              "pairs": null,
+              "surface_rule": null
+            },
+            "remapped": {
+              "cases": 200,
+              "lookup": {
+                "count": 50,
+                "total": 200,
+                "fraction": 0.25
+              },
+              "sentences": null,
+              "pairs": null,
+              "surface_rule": null
+            }
+          },
+          "transfer_comparisons": null,
+          "matched_examples": null,
+          "event_examples": null,
+          "verified_sha256": {
+            "summary.json": "8cab10de2a92dca58d5a2e9de50f56a3da28db4bc4b5474d3c52c7dbe5be4d8c",
+            "items.jsonl.gz": "bfa9774d7c7ca7212fe0f869668eb2e483b0ba0fc865d1ac571862c9a5b5ea2f",
+            "cases.jsonl.gz": "1ab505a83f70e058a306603b2f1a3f55de39fba26a801b1d6ae885f9c1598dcd"
+          }
+        },
+        "digits-s41": {
+          "arm": "digits",
+          "seed": 41,
+          "panels": {
+            "lookup": {
+              "cases": 200,
+              "lookup": {
+                "count": 49,
+                "total": 200,
+                "fraction": 0.245
+              },
+              "sentences": null,
+              "pairs": null,
+              "surface_rule": null
+            },
+            "permuted": {
+              "cases": 200,
+              "lookup": {
+                "count": 50,
+                "total": 200,
+                "fraction": 0.25
+              },
+              "sentences": null,
+              "pairs": null,
+              "surface_rule": null
+            },
+            "remapped": {
+              "cases": 200,
+              "lookup": {
+                "count": 45,
+                "total": 200,
+                "fraction": 0.225
+              },
+              "sentences": null,
+              "pairs": null,
+              "surface_rule": null
+            }
+          },
+          "transfer_comparisons": null,
+          "matched_examples": null,
+          "event_examples": null,
+          "verified_sha256": {
+            "summary.json": "c20284446cec97133c1d9b39373600a0f0cd534e823da0836d084c68d4b10a24",
+            "items.jsonl.gz": "e4f3c19da66bc6e43ac53c5ec555137bc8f5261ef1702988b56807369b4324b4",
+            "cases.jsonl.gz": "bfc48c3ba9e3916f890d0445305216232162ba11f6734ed3ae85fd776c3630e6"
+          }
+        },
+        "digits-s73": {
+          "arm": "digits",
+          "seed": 73,
+          "panels": {
+            "lookup": {
+              "cases": 200,
+              "lookup": {
+                "count": 45,
+                "total": 200,
+                "fraction": 0.225
+              },
+              "sentences": null,
+              "pairs": null,
+              "surface_rule": null
+            },
+            "permuted": {
+              "cases": 200,
+              "lookup": {
+                "count": 47,
+                "total": 200,
+                "fraction": 0.235
+              },
+              "sentences": null,
+              "pairs": null,
+              "surface_rule": null
+            },
+            "remapped": {
+              "cases": 200,
+              "lookup": {
+                "count": 54,
+                "total": 200,
+                "fraction": 0.27
+              },
+              "sentences": null,
+              "pairs": null,
+              "surface_rule": null
+            }
+          },
+          "transfer_comparisons": null,
+          "matched_examples": null,
+          "event_examples": null,
+          "verified_sha256": {
+            "summary.json": "97d1527041972ffac428e24f6db5c7fffb8f016374640d6af341833b13b686c5",
+            "items.jsonl.gz": "f19348897c9769c7265bd0edc15c5cbced7bd1dc3c99ea0e8ca4b5b2351b57da",
+            "cases.jsonl.gz": "67b6d7513c40981b2c031b6322e6f9d42d9bc0e21f0b983adab29ed7bc2f4b13"
+          }
+        },
+        "content-s17": {
+          "arm": "content",
+          "seed": 17,
+          "panels": {
+            "lookup": {
+              "cases": 200,
+              "lookup": {
+                "count": 200,
+                "total": 200,
+                "fraction": 1.0
+              },
+              "sentences": null,
+              "pairs": null,
+              "surface_rule": null
+            },
+            "permuted": {
+              "cases": 200,
+              "lookup": {
+                "count": 200,
+                "total": 200,
+                "fraction": 1.0
+              },
+              "sentences": null,
+              "pairs": null,
+              "surface_rule": null
+            },
+            "remapped": {
+              "cases": 200,
+              "lookup": {
+                "count": 200,
+                "total": 200,
+                "fraction": 1.0
+              },
+              "sentences": null,
+              "pairs": null,
+              "surface_rule": null
+            }
+          },
+          "transfer_comparisons": null,
+          "matched_examples": null,
+          "event_examples": null,
+          "verified_sha256": {
+            "summary.json": "99a8aef272bbab2303b31a36a179d934b3dbeec97e3183327064d6a0dacb706b",
+            "items.jsonl.gz": "636a12a7cb49d18be0eca917e43e06046fb6d2394a3056ae1b68ff5d721b855f",
+            "cases.jsonl.gz": "99d9a74f9b8ba60dc82f7bfac72d35cab2f677a08ad742c26491ca225e1bdc5a"
+          }
+        },
+        "content-s41": {
+          "arm": "content",
+          "seed": 41,
+          "panels": {
+            "lookup": {
+              "cases": 200,
+              "lookup": {
+                "count": 200,
+                "total": 200,
+                "fraction": 1.0
+              },
+              "sentences": null,
+              "pairs": null,
+              "surface_rule": null
+            },
+            "permuted": {
+              "cases": 200,
+              "lookup": {
+                "count": 200,
+                "total": 200,
+                "fraction": 1.0
+              },
+              "sentences": null,
+              "pairs": null,
+              "surface_rule": null
+            },
+            "remapped": {
+              "cases": 200,
+              "lookup": {
+                "count": 200,
+                "total": 200,
+                "fraction": 1.0
+              },
+              "sentences": null,
+              "pairs": null,
+              "surface_rule": null
+            }
+          },
+          "transfer_comparisons": null,
+          "matched_examples": null,
+          "event_examples": null,
+          "verified_sha256": {
+            "summary.json": "0284bbbf61d516f30321c9c124edc0a578053157523a81a98824f2609235bc70",
+            "items.jsonl.gz": "af06cbbb13ce1c3d1feb04b2b33a4692654a7681db18d44b87034f37b3f2657c",
+            "cases.jsonl.gz": "99d9a74f9b8ba60dc82f7bfac72d35cab2f677a08ad742c26491ca225e1bdc5a"
+          }
+        },
+        "content-s73": {
+          "arm": "content",
+          "seed": 73,
+          "panels": {
+            "lookup": {
+              "cases": 200,
+              "lookup": {
+                "count": 200,
+                "total": 200,
+                "fraction": 1.0
+              },
+              "sentences": null,
+              "pairs": null,
+              "surface_rule": null
+            },
+            "permuted": {
+              "cases": 200,
+              "lookup": {
+                "count": 200,
+                "total": 200,
+                "fraction": 1.0
+              },
+              "sentences": null,
+              "pairs": null,
+              "surface_rule": null
+            },
+            "remapped": {
+              "cases": 200,
+              "lookup": {
+                "count": 200,
+                "total": 200,
+                "fraction": 1.0
+              },
+              "sentences": null,
+              "pairs": null,
+              "surface_rule": null
+            }
+          },
+          "transfer_comparisons": null,
+          "matched_examples": null,
+          "event_examples": null,
+          "verified_sha256": {
+            "summary.json": "e434dfa99da57c9d72c02c10bce3032c46bcc1b3530234fc1d7d5dfd10b81e39",
+            "items.jsonl.gz": "1cf9f471a796c15a66d940361d4d32d18152f5a5c5d7ea7d75d95c7e0e927ab7",
+            "cases.jsonl.gz": "99d9a74f9b8ba60dc82f7bfac72d35cab2f677a08ad742c26491ca225e1bdc5a"
+          }
+        },
+        "position-s17": {
+          "arm": "position",
+          "seed": 17,
+          "panels": {
+            "lookup": {
+              "cases": 200,
+              "lookup": {
+                "count": 96,
+                "total": 200,
+                "fraction": 0.48
+              },
+              "sentences": null,
+              "pairs": null,
+              "surface_rule": null
+            },
+            "permuted": {
+              "cases": 200,
+              "lookup": {
+                "count": 87,
+                "total": 200,
+                "fraction": 0.435
+              },
+              "sentences": null,
+              "pairs": null,
+              "surface_rule": null
+            },
+            "remapped": {
+              "cases": 200,
+              "lookup": {
+                "count": 96,
+                "total": 200,
+                "fraction": 0.48
+              },
+              "sentences": null,
+              "pairs": null,
+              "surface_rule": null
+            }
+          },
+          "transfer_comparisons": null,
+          "matched_examples": null,
+          "event_examples": null,
+          "verified_sha256": {
+            "summary.json": "2946ebde25ee2359d20efccbb98826295aacd356e3c23b6ace1a3220ec610313",
+            "items.jsonl.gz": "1e4898585f9d0cfa07811045e4e8d3e636fd7161905099a7fbeeba00ee274863",
+            "cases.jsonl.gz": "4d54fe3f65a05ea7e90cbfd465adc3055c0e8243f33952d561103e0a35e789ea"
+          }
+        },
+        "position-s41": {
+          "arm": "position",
+          "seed": 41,
+          "panels": {
+            "lookup": {
+              "cases": 200,
+              "lookup": {
+                "count": 96,
+                "total": 200,
+                "fraction": 0.48
+              },
+              "sentences": null,
+              "pairs": null,
+              "surface_rule": null
+            },
+            "permuted": {
+              "cases": 200,
+              "lookup": {
+                "count": 92,
+                "total": 200,
+                "fraction": 0.46
+              },
+              "sentences": null,
+              "pairs": null,
+              "surface_rule": null
+            },
+            "remapped": {
+              "cases": 200,
+              "lookup": {
+                "count": 97,
+                "total": 200,
+                "fraction": 0.485
+              },
+              "sentences": null,
+              "pairs": null,
+              "surface_rule": null
+            }
+          },
+          "transfer_comparisons": null,
+          "matched_examples": null,
+          "event_examples": null,
+          "verified_sha256": {
+            "summary.json": "7e7290c80ac55edaa5d581a9bf350ba40ae90682e5d208630b70ea879a6f93e7",
+            "items.jsonl.gz": "e9e78b787893e77623b5ecb1e9e3949e248055f909c0b6d826126c2eae1acdc5",
+            "cases.jsonl.gz": "84a6d1eef22bdac9fa7220ea1165cf81e8dd37fff17d10a543171e215400955a"
+          }
+        },
+        "position-s73": {
+          "arm": "position",
+          "seed": 73,
+          "panels": {
+            "lookup": {
+              "cases": 200,
+              "lookup": {
+                "count": 83,
+                "total": 200,
+                "fraction": 0.415
+              },
+              "sentences": null,
+              "pairs": null,
+              "surface_rule": null
+            },
+            "permuted": {
+              "cases": 200,
+              "lookup": {
+                "count": 80,
+                "total": 200,
+                "fraction": 0.4
+              },
+              "sentences": null,
+              "pairs": null,
+              "surface_rule": null
+            },
+            "remapped": {
+              "cases": 200,
+              "lookup": {
+                "count": 90,
+                "total": 200,
+                "fraction": 0.45
+              },
+              "sentences": null,
+              "pairs": null,
+              "surface_rule": null
+            }
+          },
+          "transfer_comparisons": null,
+          "matched_examples": null,
+          "event_examples": null,
+          "verified_sha256": {
+            "summary.json": "06d9a1e813f72166a71efef88cb49457b05b087c636a8c72bb9e68803652a50b",
+            "items.jsonl.gz": "93a92067fe65651ff09ebb1634a95a7af9d90b48663822ea1807fb2e694909e4",
+            "cases.jsonl.gz": "96f5f05294188eb933ba6accccb2dd4e731a2c0708494dcf2787ea9314a91e51"
+          }
+        }
+      },
+      "decision_sha256": "e6b298bcdfd23464fd4a397e2956e6e2e710426278bc529d43cb7792960f534c"
+    },
+    "event": {
+      "status": "scored",
+      "public_inputs_sha256": "141c662f2e41b9a91d8efd47a3fa5a989e90a309fb457f3e9bef30ee193286f4",
+      "scoring_key_sha256": "68cf716fb9cbee1d1a13fdba66a2882656044bff30a18710e3befa6a5aa34ba9",
+      "runs": {
+        "vocab-s17": {
+          "arm": "vocab",
+          "seed": 17,
+          "panels": {
+            "active": {
+              "cases": 100,
+              "sentences": {
+                "semantic_correct": {
+                  "count": 0,
+                  "total": 200,
+                  "fraction": 0.0
+                },
+                "fully_reversed": {
+                  "count": 0,
+                  "total": 200,
+                  "fraction": 0.0
+                },
+                "same_person": {
+                  "count": 200,
+                  "total": 200,
+                  "fraction": 1.0
+                },
+                "other": {
+                  "count": 0,
+                  "total": 200,
+                  "fraction": 0.0
+                }
+              },
+              "pairs": {
+                "both_semantic_correct": {
+                  "count": 0,
+                  "total": 100,
+                  "fraction": 0.0
+                },
+                "both_fully_reversed": {
+                  "count": 0,
+                  "total": 100,
+                  "fraction": 0.0
+                },
+                "other": {
+                  "count": 100,
+                  "total": 100,
+                  "fraction": 1.0
+                }
+              },
+              "surface_rule": {
+                "both_role_answers": {
+                  "count": 0,
+                  "total": 200,
+                  "fraction": 0.0
+                },
+                "actor_answer_is_first_mention": {
+                  "count": 50,
+                  "total": 200,
+                  "fraction": 0.25
+                },
+                "patient_answer_is_second_mention": {
+                  "count": 50,
+                  "total": 200,
+                  "fraction": 0.25
+                },
+                "both_members_follow_rule": {
+                  "count": 0,
+                  "total": 100,
+                  "fraction": 0.0
+                }
+              },
+              "distractor_role_answers": {
+                "count": 200,
+                "total": 400,
+                "fraction": 0.5
+              },
+              "lookup": {
+                "count": 50,
+                "total": 200,
+                "fraction": 0.25,
+                "by_target": {
+                  "actor": {
+                    "count": 9,
+                    "total": 36,
+                    "fraction": 0.25
+                  },
+                  "patient": {
+                    "count": 9,
+                    "total": 36,
+                    "fraction": 0.25
+                  },
+                  "distractor": {
+                    "count": 32,
+                    "total": 128,
+                    "fraction": 0.25
+                  }
+                }
+              },
+              "sentence_category_by_lookup_correctness": {
+                "semantic_correct": {
+                  "correct": 0,
+                  "wrong": 0
+                },
+                "fully_reversed": {
+                  "correct": 0,
+                  "wrong": 0
+                },
+                "same_person": {
+                  "correct": 50,
+                  "wrong": 150
+                },
+                "other": {
+                  "correct": 0,
+                  "wrong": 0
+                }
+              }
+            }
+          },
+          "transfer_comparisons": null,
+          "matched_examples": null,
+          "event_examples": {
+            "rule": "Smallest SHA-256(case_id) unconditionally and within each nonempty pair or member category.",
+            "case_count_by_filter": {
+              "unconditional": 100,
+              "both_semantic_correct": 0,
+              "both_fully_reversed": 0,
+              "other": 100,
+              "member_semantic_correct": 0,
+              "member_fully_reversed": 0,
+              "member_same_person": 100,
+              "member_other": 0
+            },
+            "case_id_by_filter": {
+              "unconditional": "e5d3e61a3938c3a46e2ebbaf70579706",
+              "both_semantic_correct": null,
+              "both_fully_reversed": null,
+              "other": "e5d3e61a3938c3a46e2ebbaf70579706",
+              "member_semantic_correct": null,
+              "member_fully_reversed": null,
+              "member_same_person": "e5d3e61a3938c3a46e2ebbaf70579706",
+              "member_other": null
+            },
+            "cases": {
+              "e5d3e61a3938c3a46e2ebbaf70579706": {
+                "case_id_sha256": "02fb31eaf79cba3b0c68f3c3e1a637d212dd4c62c04468f3b640af3be521e527",
+                "members": [
+                  {
+                    "member": 0,
+                    "story": "Finn called Milo.",
+                    "cast_by_digit": [
+                      "Liv",
+                      "Eli",
+                      "Finn",
+                      "Milo"
+                    ],
+                    "display_order": [
+                      "2",
+                      "1",
+                      "0",
+                      "3"
+                    ],
+                    "source_argument_order": [
+                      "Finn",
+                      "Milo"
+                    ],
+                    "item_ids": {
+                      "actor": "a9982bfd02f15c1fc9181fa4e846eac5",
+                      "patient": "ccfbec3056e05efcb1bf25fa5e9b7ab8",
+                      "lookup": "b7a04798cd0be9d4efabeed28d3a487d"
+                    },
+                    "gold_digits": {
+                      "actor": "2",
+                      "patient": "3",
+                      "lookup": "2"
+                    },
+                    "predicted_digits": {
+                      "actor": "0",
+                      "patient": "0",
+                      "lookup": "0"
+                    },
+                    "gold_names": {
+                      "actor": "Finn",
+                      "patient": "Milo",
+                      "lookup": "Finn"
+                    },
+                    "predicted_names": {
+                      "actor": "Liv",
+                      "patient": "Liv",
+                      "lookup": "Liv"
+                    },
+                    "semantic_category": "same_person",
+                    "matches_surface_rule": false,
+                    "actor_matches_first": false,
+                    "patient_matches_second": false,
+                    "distractor_choices": 2,
+                    "lookup_correct": false,
+                    "lookup_target_type": "actor"
+                  },
+                  {
+                    "member": 1,
+                    "story": "Milo called Finn.",
+                    "cast_by_digit": [
+                      "Liv",
+                      "Eli",
+                      "Finn",
+                      "Milo"
+                    ],
+                    "display_order": [
+                      "2",
+                      "1",
+                      "0",
+                      "3"
+                    ],
+                    "source_argument_order": [
+                      "Milo",
+                      "Finn"
+                    ],
+                    "item_ids": {
+                      "actor": "2d9d8bb2e667bea927949ffa5dc1548a",
+                      "patient": "5fa501408c78738153062814b0892ec0",
+                      "lookup": "e613aed5a43af88f4f28e1de3b1b37df"
+                    },
+                    "gold_digits": {
+                      "actor": "3",
+                      "patient": "2",
+                      "lookup": "2"
+                    },
+                    "predicted_digits": {
+                      "actor": "0",
+                      "patient": "0",
+                      "lookup": "0"
+                    },
+                    "gold_names": {
+                      "actor": "Milo",
+                      "patient": "Finn",
+                      "lookup": "Finn"
+                    },
+                    "predicted_names": {
+                      "actor": "Liv",
+                      "patient": "Liv",
+                      "lookup": "Liv"
+                    },
+                    "semantic_category": "same_person",
+                    "matches_surface_rule": false,
+                    "actor_matches_first": false,
+                    "patient_matches_second": false,
+                    "distractor_choices": 2,
+                    "lookup_correct": false,
+                    "lookup_target_type": "patient"
+                  }
+                ],
+                "pair_category": "other"
+              }
+            }
+          },
+          "verified_sha256": {
+            "summary.json": "549eee0f33f6c60a220b31c3df4783800bb468bbc3446c2bd02add107c1fb256",
+            "items.jsonl.gz": "4701db9bb9cd63c2720705a71c209d445f70e7483632e77e124e73b390840edb",
+            "cases.jsonl.gz": "fb1a043011bf817a8bf6299f2ffb51c63890da62dc8e9643740884b2ffa56db6"
+          }
+        },
+        "vocab-s41": {
+          "arm": "vocab",
+          "seed": 41,
+          "panels": {
+            "active": {
+              "cases": 100,
+              "sentences": {
+                "semantic_correct": {
+                  "count": 0,
+                  "total": 200,
+                  "fraction": 0.0
+                },
+                "fully_reversed": {
+                  "count": 0,
+                  "total": 200,
+                  "fraction": 0.0
+                },
+                "same_person": {
+                  "count": 200,
+                  "total": 200,
+                  "fraction": 1.0
+                },
+                "other": {
+                  "count": 0,
+                  "total": 200,
+                  "fraction": 0.0
+                }
+              },
+              "pairs": {
+                "both_semantic_correct": {
+                  "count": 0,
+                  "total": 100,
+                  "fraction": 0.0
+                },
+                "both_fully_reversed": {
+                  "count": 0,
+                  "total": 100,
+                  "fraction": 0.0
+                },
+                "other": {
+                  "count": 100,
+                  "total": 100,
+                  "fraction": 1.0
+                }
+              },
+              "surface_rule": {
+                "both_role_answers": {
+                  "count": 0,
+                  "total": 200,
+                  "fraction": 0.0
+                },
+                "actor_answer_is_first_mention": {
+                  "count": 50,
+                  "total": 200,
+                  "fraction": 0.25
+                },
+                "patient_answer_is_second_mention": {
+                  "count": 50,
+                  "total": 200,
+                  "fraction": 0.25
+                },
+                "both_members_follow_rule": {
+                  "count": 0,
+                  "total": 100,
+                  "fraction": 0.0
+                }
+              },
+              "distractor_role_answers": {
+                "count": 200,
+                "total": 400,
+                "fraction": 0.5
+              },
+              "lookup": {
+                "count": 50,
+                "total": 200,
+                "fraction": 0.25,
+                "by_target": {
+                  "actor": {
+                    "count": 9,
+                    "total": 36,
+                    "fraction": 0.25
+                  },
+                  "patient": {
+                    "count": 9,
+                    "total": 36,
+                    "fraction": 0.25
+                  },
+                  "distractor": {
+                    "count": 32,
+                    "total": 128,
+                    "fraction": 0.25
+                  }
+                }
+              },
+              "sentence_category_by_lookup_correctness": {
+                "semantic_correct": {
+                  "correct": 0,
+                  "wrong": 0
+                },
+                "fully_reversed": {
+                  "correct": 0,
+                  "wrong": 0
+                },
+                "same_person": {
+                  "correct": 50,
+                  "wrong": 150
+                },
+                "other": {
+                  "correct": 0,
+                  "wrong": 0
+                }
+              }
+            }
+          },
+          "transfer_comparisons": null,
+          "matched_examples": null,
+          "event_examples": {
+            "rule": "Smallest SHA-256(case_id) unconditionally and within each nonempty pair or member category.",
+            "case_count_by_filter": {
+              "unconditional": 100,
+              "both_semantic_correct": 0,
+              "both_fully_reversed": 0,
+              "other": 100,
+              "member_semantic_correct": 0,
+              "member_fully_reversed": 0,
+              "member_same_person": 100,
+              "member_other": 0
+            },
+            "case_id_by_filter": {
+              "unconditional": "e5d3e61a3938c3a46e2ebbaf70579706",
+              "both_semantic_correct": null,
+              "both_fully_reversed": null,
+              "other": "e5d3e61a3938c3a46e2ebbaf70579706",
+              "member_semantic_correct": null,
+              "member_fully_reversed": null,
+              "member_same_person": "e5d3e61a3938c3a46e2ebbaf70579706",
+              "member_other": null
+            },
+            "cases": {
+              "e5d3e61a3938c3a46e2ebbaf70579706": {
+                "case_id_sha256": "02fb31eaf79cba3b0c68f3c3e1a637d212dd4c62c04468f3b640af3be521e527",
+                "members": [
+                  {
+                    "member": 0,
+                    "story": "Finn called Milo.",
+                    "cast_by_digit": [
+                      "Liv",
+                      "Eli",
+                      "Finn",
+                      "Milo"
+                    ],
+                    "display_order": [
+                      "2",
+                      "1",
+                      "0",
+                      "3"
+                    ],
+                    "source_argument_order": [
+                      "Finn",
+                      "Milo"
+                    ],
+                    "item_ids": {
+                      "actor": "a9982bfd02f15c1fc9181fa4e846eac5",
+                      "patient": "ccfbec3056e05efcb1bf25fa5e9b7ab8",
+                      "lookup": "b7a04798cd0be9d4efabeed28d3a487d"
+                    },
+                    "gold_digits": {
+                      "actor": "2",
+                      "patient": "3",
+                      "lookup": "2"
+                    },
+                    "predicted_digits": {
+                      "actor": "1",
+                      "patient": "1",
+                      "lookup": "1"
+                    },
+                    "gold_names": {
+                      "actor": "Finn",
+                      "patient": "Milo",
+                      "lookup": "Finn"
+                    },
+                    "predicted_names": {
+                      "actor": "Eli",
+                      "patient": "Eli",
+                      "lookup": "Eli"
+                    },
+                    "semantic_category": "same_person",
+                    "matches_surface_rule": false,
+                    "actor_matches_first": false,
+                    "patient_matches_second": false,
+                    "distractor_choices": 2,
+                    "lookup_correct": false,
+                    "lookup_target_type": "actor"
+                  },
+                  {
+                    "member": 1,
+                    "story": "Milo called Finn.",
+                    "cast_by_digit": [
+                      "Liv",
+                      "Eli",
+                      "Finn",
+                      "Milo"
+                    ],
+                    "display_order": [
+                      "2",
+                      "1",
+                      "0",
+                      "3"
+                    ],
+                    "source_argument_order": [
+                      "Milo",
+                      "Finn"
+                    ],
+                    "item_ids": {
+                      "actor": "2d9d8bb2e667bea927949ffa5dc1548a",
+                      "patient": "5fa501408c78738153062814b0892ec0",
+                      "lookup": "e613aed5a43af88f4f28e1de3b1b37df"
+                    },
+                    "gold_digits": {
+                      "actor": "3",
+                      "patient": "2",
+                      "lookup": "2"
+                    },
+                    "predicted_digits": {
+                      "actor": "1",
+                      "patient": "1",
+                      "lookup": "1"
+                    },
+                    "gold_names": {
+                      "actor": "Milo",
+                      "patient": "Finn",
+                      "lookup": "Finn"
+                    },
+                    "predicted_names": {
+                      "actor": "Eli",
+                      "patient": "Eli",
+                      "lookup": "Eli"
+                    },
+                    "semantic_category": "same_person",
+                    "matches_surface_rule": false,
+                    "actor_matches_first": false,
+                    "patient_matches_second": false,
+                    "distractor_choices": 2,
+                    "lookup_correct": false,
+                    "lookup_target_type": "patient"
+                  }
+                ],
+                "pair_category": "other"
+              }
+            }
+          },
+          "verified_sha256": {
+            "summary.json": "d203a416149bc234f4ae191276a13b848073be60d38e78eea2f130602fa08679",
+            "items.jsonl.gz": "2b862a63b6e00c06505bc7c875558ed60841910ece48d24151382147614c374f",
+            "cases.jsonl.gz": "429221aa2c3f7b0f4af6c4ceecd3eb96454b9b665febab55ba13bededf8298a6"
+          }
+        },
+        "vocab-s73": {
+          "arm": "vocab",
+          "seed": 73,
+          "panels": {
+            "active": {
+              "cases": 100,
+              "sentences": {
+                "semantic_correct": {
+                  "count": 0,
+                  "total": 200,
+                  "fraction": 0.0
+                },
+                "fully_reversed": {
+                  "count": 0,
+                  "total": 200,
+                  "fraction": 0.0
+                },
+                "same_person": {
+                  "count": 200,
+                  "total": 200,
+                  "fraction": 1.0
+                },
+                "other": {
+                  "count": 0,
+                  "total": 200,
+                  "fraction": 0.0
+                }
+              },
+              "pairs": {
+                "both_semantic_correct": {
+                  "count": 0,
+                  "total": 100,
+                  "fraction": 0.0
+                },
+                "both_fully_reversed": {
+                  "count": 0,
+                  "total": 100,
+                  "fraction": 0.0
+                },
+                "other": {
+                  "count": 100,
+                  "total": 100,
+                  "fraction": 1.0
+                }
+              },
+              "surface_rule": {
+                "both_role_answers": {
+                  "count": 0,
+                  "total": 200,
+                  "fraction": 0.0
+                },
+                "actor_answer_is_first_mention": {
+                  "count": 50,
+                  "total": 200,
+                  "fraction": 0.25
+                },
+                "patient_answer_is_second_mention": {
+                  "count": 50,
+                  "total": 200,
+                  "fraction": 0.25
+                },
+                "both_members_follow_rule": {
+                  "count": 0,
+                  "total": 100,
+                  "fraction": 0.0
+                }
+              },
+              "distractor_role_answers": {
+                "count": 200,
+                "total": 400,
+                "fraction": 0.5
+              },
+              "lookup": {
+                "count": 50,
+                "total": 200,
+                "fraction": 0.25,
+                "by_target": {
+                  "actor": {
+                    "count": 9,
+                    "total": 36,
+                    "fraction": 0.25
+                  },
+                  "patient": {
+                    "count": 9,
+                    "total": 36,
+                    "fraction": 0.25
+                  },
+                  "distractor": {
+                    "count": 32,
+                    "total": 128,
+                    "fraction": 0.25
+                  }
+                }
+              },
+              "sentence_category_by_lookup_correctness": {
+                "semantic_correct": {
+                  "correct": 0,
+                  "wrong": 0
+                },
+                "fully_reversed": {
+                  "correct": 0,
+                  "wrong": 0
+                },
+                "same_person": {
+                  "correct": 50,
+                  "wrong": 150
+                },
+                "other": {
+                  "correct": 0,
+                  "wrong": 0
+                }
+              }
+            }
+          },
+          "transfer_comparisons": null,
+          "matched_examples": null,
+          "event_examples": {
+            "rule": "Smallest SHA-256(case_id) unconditionally and within each nonempty pair or member category.",
+            "case_count_by_filter": {
+              "unconditional": 100,
+              "both_semantic_correct": 0,
+              "both_fully_reversed": 0,
+              "other": 100,
+              "member_semantic_correct": 0,
+              "member_fully_reversed": 0,
+              "member_same_person": 100,
+              "member_other": 0
+            },
+            "case_id_by_filter": {
+              "unconditional": "e5d3e61a3938c3a46e2ebbaf70579706",
+              "both_semantic_correct": null,
+              "both_fully_reversed": null,
+              "other": "e5d3e61a3938c3a46e2ebbaf70579706",
+              "member_semantic_correct": null,
+              "member_fully_reversed": null,
+              "member_same_person": "e5d3e61a3938c3a46e2ebbaf70579706",
+              "member_other": null
+            },
+            "cases": {
+              "e5d3e61a3938c3a46e2ebbaf70579706": {
+                "case_id_sha256": "02fb31eaf79cba3b0c68f3c3e1a637d212dd4c62c04468f3b640af3be521e527",
+                "members": [
+                  {
+                    "member": 0,
+                    "story": "Finn called Milo.",
+                    "cast_by_digit": [
+                      "Liv",
+                      "Eli",
+                      "Finn",
+                      "Milo"
+                    ],
+                    "display_order": [
+                      "2",
+                      "1",
+                      "0",
+                      "3"
+                    ],
+                    "source_argument_order": [
+                      "Finn",
+                      "Milo"
+                    ],
+                    "item_ids": {
+                      "actor": "a9982bfd02f15c1fc9181fa4e846eac5",
+                      "patient": "ccfbec3056e05efcb1bf25fa5e9b7ab8",
+                      "lookup": "b7a04798cd0be9d4efabeed28d3a487d"
+                    },
+                    "gold_digits": {
+                      "actor": "2",
+                      "patient": "3",
+                      "lookup": "2"
+                    },
+                    "predicted_digits": {
+                      "actor": "0",
+                      "patient": "0",
+                      "lookup": "0"
+                    },
+                    "gold_names": {
+                      "actor": "Finn",
+                      "patient": "Milo",
+                      "lookup": "Finn"
+                    },
+                    "predicted_names": {
+                      "actor": "Liv",
+                      "patient": "Liv",
+                      "lookup": "Liv"
+                    },
+                    "semantic_category": "same_person",
+                    "matches_surface_rule": false,
+                    "actor_matches_first": false,
+                    "patient_matches_second": false,
+                    "distractor_choices": 2,
+                    "lookup_correct": false,
+                    "lookup_target_type": "actor"
+                  },
+                  {
+                    "member": 1,
+                    "story": "Milo called Finn.",
+                    "cast_by_digit": [
+                      "Liv",
+                      "Eli",
+                      "Finn",
+                      "Milo"
+                    ],
+                    "display_order": [
+                      "2",
+                      "1",
+                      "0",
+                      "3"
+                    ],
+                    "source_argument_order": [
+                      "Milo",
+                      "Finn"
+                    ],
+                    "item_ids": {
+                      "actor": "2d9d8bb2e667bea927949ffa5dc1548a",
+                      "patient": "5fa501408c78738153062814b0892ec0",
+                      "lookup": "e613aed5a43af88f4f28e1de3b1b37df"
+                    },
+                    "gold_digits": {
+                      "actor": "3",
+                      "patient": "2",
+                      "lookup": "2"
+                    },
+                    "predicted_digits": {
+                      "actor": "0",
+                      "patient": "0",
+                      "lookup": "0"
+                    },
+                    "gold_names": {
+                      "actor": "Milo",
+                      "patient": "Finn",
+                      "lookup": "Finn"
+                    },
+                    "predicted_names": {
+                      "actor": "Liv",
+                      "patient": "Liv",
+                      "lookup": "Liv"
+                    },
+                    "semantic_category": "same_person",
+                    "matches_surface_rule": false,
+                    "actor_matches_first": false,
+                    "patient_matches_second": false,
+                    "distractor_choices": 2,
+                    "lookup_correct": false,
+                    "lookup_target_type": "patient"
+                  }
+                ],
+                "pair_category": "other"
+              }
+            }
+          },
+          "verified_sha256": {
+            "summary.json": "301e202651239e02f16e81aedd526907e096dbf0804c8f3e4dfd12bd3a010c38",
+            "items.jsonl.gz": "96d6928a3af4fcb4e0a684d7acefcffbb7eba26730129c34aa9b3c1cca554a41",
+            "cases.jsonl.gz": "fb1a043011bf817a8bf6299f2ffb51c63890da62dc8e9643740884b2ffa56db6"
+          }
+        },
+        "digits-s17": {
+          "arm": "digits",
+          "seed": 17,
+          "panels": {
+            "active": {
+              "cases": 100,
+              "sentences": {
+                "semantic_correct": {
+                  "count": 0,
+                  "total": 200,
+                  "fraction": 0.0
+                },
+                "fully_reversed": {
+                  "count": 0,
+                  "total": 200,
+                  "fraction": 0.0
+                },
+                "same_person": {
+                  "count": 199,
+                  "total": 200,
+                  "fraction": 0.995
+                },
+                "other": {
+                  "count": 1,
+                  "total": 200,
+                  "fraction": 0.005
+                }
+              },
+              "pairs": {
+                "both_semantic_correct": {
+                  "count": 0,
+                  "total": 100,
+                  "fraction": 0.0
+                },
+                "both_fully_reversed": {
+                  "count": 0,
+                  "total": 100,
+                  "fraction": 0.0
+                },
+                "other": {
+                  "count": 100,
+                  "total": 100,
+                  "fraction": 1.0
+                }
+              },
+              "surface_rule": {
+                "both_role_answers": {
+                  "count": 0,
+                  "total": 200,
+                  "fraction": 0.0
+                },
+                "actor_answer_is_first_mention": {
+                  "count": 48,
+                  "total": 200,
+                  "fraction": 0.24
+                },
+                "patient_answer_is_second_mention": {
+                  "count": 48,
+                  "total": 200,
+                  "fraction": 0.24
+                },
+                "both_members_follow_rule": {
+                  "count": 0,
+                  "total": 100,
+                  "fraction": 0.0
+                }
+              },
+              "distractor_role_answers": {
+                "count": 209,
+                "total": 400,
+                "fraction": 0.5225
+              },
+              "lookup": {
+                "count": 53,
+                "total": 200,
+                "fraction": 0.265,
+                "by_target": {
+                  "actor": {
+                    "count": 9,
+                    "total": 36,
+                    "fraction": 0.25
+                  },
+                  "patient": {
+                    "count": 8,
+                    "total": 36,
+                    "fraction": 0.2222222222222222
+                  },
+                  "distractor": {
+                    "count": 36,
+                    "total": 128,
+                    "fraction": 0.28125
+                  }
+                }
+              },
+              "sentence_category_by_lookup_correctness": {
+                "semantic_correct": {
+                  "correct": 0,
+                  "wrong": 0
+                },
+                "fully_reversed": {
+                  "correct": 0,
+                  "wrong": 0
+                },
+                "same_person": {
+                  "correct": 53,
+                  "wrong": 146
+                },
+                "other": {
+                  "correct": 0,
+                  "wrong": 1
+                }
+              }
+            }
+          },
+          "transfer_comparisons": null,
+          "matched_examples": null,
+          "event_examples": {
+            "rule": "Smallest SHA-256(case_id) unconditionally and within each nonempty pair or member category.",
+            "case_count_by_filter": {
+              "unconditional": 100,
+              "both_semantic_correct": 0,
+              "both_fully_reversed": 0,
+              "other": 100,
+              "member_semantic_correct": 0,
+              "member_fully_reversed": 0,
+              "member_same_person": 100,
+              "member_other": 1
+            },
+            "case_id_by_filter": {
+              "unconditional": "e5d3e61a3938c3a46e2ebbaf70579706",
+              "both_semantic_correct": null,
+              "both_fully_reversed": null,
+              "other": "e5d3e61a3938c3a46e2ebbaf70579706",
+              "member_semantic_correct": null,
+              "member_fully_reversed": null,
+              "member_same_person": "e5d3e61a3938c3a46e2ebbaf70579706",
+              "member_other": "9c1e8d07206af4db3f500a546d521893"
+            },
+            "cases": {
+              "9c1e8d07206af4db3f500a546d521893": {
+                "case_id_sha256": "9344d399e50f08aa91331ece8d5ba8acfaa584e477a4adecdf4ad7c0ef80359e",
+                "members": [
+                  {
+                    "member": 0,
+                    "story": "Lea followed Eva.",
+                    "cast_by_digit": [
+                      "Rosa",
+                      "Eva",
+                      "Iris",
+                      "Lea"
+                    ],
+                    "display_order": [
+                      "0",
+                      "1",
+                      "3",
+                      "2"
+                    ],
+                    "source_argument_order": [
+                      "Lea",
+                      "Eva"
+                    ],
+                    "item_ids": {
+                      "actor": "42295de6596502cdf09f02f8fc502537",
+                      "patient": "ec26bbc807ad672be30d80dbd39955c0",
+                      "lookup": "526df94705060d5dafb82824bf73b453"
+                    },
+                    "gold_digits": {
+                      "actor": "3",
+                      "patient": "1",
+                      "lookup": "2"
+                    },
+                    "predicted_digits": {
+                      "actor": "2",
+                      "patient": "2",
+                      "lookup": "2"
+                    },
+                    "gold_names": {
+                      "actor": "Lea",
+                      "patient": "Eva",
+                      "lookup": "Iris"
+                    },
+                    "predicted_names": {
+                      "actor": "Iris",
+                      "patient": "Iris",
+                      "lookup": "Iris"
+                    },
+                    "semantic_category": "same_person",
+                    "matches_surface_rule": false,
+                    "actor_matches_first": false,
+                    "patient_matches_second": false,
+                    "distractor_choices": 2,
+                    "lookup_correct": true,
+                    "lookup_target_type": "distractor"
+                  },
+                  {
+                    "member": 1,
+                    "story": "Eva followed Lea.",
+                    "cast_by_digit": [
+                      "Rosa",
+                      "Eva",
+                      "Iris",
+                      "Lea"
+                    ],
+                    "display_order": [
+                      "0",
+                      "1",
+                      "3",
+                      "2"
+                    ],
+                    "source_argument_order": [
+                      "Eva",
+                      "Lea"
+                    ],
+                    "item_ids": {
+                      "actor": "3dae8be024514221581388cf4bdec502",
+                      "patient": "62f0d2eb40dd621a5559f8c50452117a",
+                      "lookup": "b2b7d87211df13ae27ce3be132b8f12a"
+                    },
+                    "gold_digits": {
+                      "actor": "1",
+                      "patient": "3",
+                      "lookup": "2"
+                    },
+                    "predicted_digits": {
+                      "actor": "2",
+                      "patient": "3",
+                      "lookup": "3"
+                    },
+                    "gold_names": {
+                      "actor": "Eva",
+                      "patient": "Lea",
+                      "lookup": "Iris"
+                    },
+                    "predicted_names": {
+                      "actor": "Iris",
+                      "patient": "Lea",
+                      "lookup": "Lea"
+                    },
+                    "semantic_category": "other",
+                    "matches_surface_rule": false,
+                    "actor_matches_first": false,
+                    "patient_matches_second": true,
+                    "distractor_choices": 1,
+                    "lookup_correct": false,
+                    "lookup_target_type": "distractor"
+                  }
+                ],
+                "pair_category": "other"
+              },
+              "e5d3e61a3938c3a46e2ebbaf70579706": {
+                "case_id_sha256": "02fb31eaf79cba3b0c68f3c3e1a637d212dd4c62c04468f3b640af3be521e527",
+                "members": [
+                  {
+                    "member": 0,
+                    "story": "Finn called Milo.",
+                    "cast_by_digit": [
+                      "Liv",
+                      "Eli",
+                      "Finn",
+                      "Milo"
+                    ],
+                    "display_order": [
+                      "2",
+                      "1",
+                      "0",
+                      "3"
+                    ],
+                    "source_argument_order": [
+                      "Finn",
+                      "Milo"
+                    ],
+                    "item_ids": {
+                      "actor": "a9982bfd02f15c1fc9181fa4e846eac5",
+                      "patient": "ccfbec3056e05efcb1bf25fa5e9b7ab8",
+                      "lookup": "b7a04798cd0be9d4efabeed28d3a487d"
+                    },
+                    "gold_digits": {
+                      "actor": "2",
+                      "patient": "3",
+                      "lookup": "2"
+                    },
+                    "predicted_digits": {
+                      "actor": "3",
+                      "patient": "3",
+                      "lookup": "2"
+                    },
+                    "gold_names": {
+                      "actor": "Finn",
+                      "patient": "Milo",
+                      "lookup": "Finn"
+                    },
+                    "predicted_names": {
+                      "actor": "Milo",
+                      "patient": "Milo",
+                      "lookup": "Finn"
+                    },
+                    "semantic_category": "same_person",
+                    "matches_surface_rule": false,
+                    "actor_matches_first": false,
+                    "patient_matches_second": true,
+                    "distractor_choices": 0,
+                    "lookup_correct": true,
+                    "lookup_target_type": "actor"
+                  },
+                  {
+                    "member": 1,
+                    "story": "Milo called Finn.",
+                    "cast_by_digit": [
+                      "Liv",
+                      "Eli",
+                      "Finn",
+                      "Milo"
+                    ],
+                    "display_order": [
+                      "2",
+                      "1",
+                      "0",
+                      "3"
+                    ],
+                    "source_argument_order": [
+                      "Milo",
+                      "Finn"
+                    ],
+                    "item_ids": {
+                      "actor": "2d9d8bb2e667bea927949ffa5dc1548a",
+                      "patient": "5fa501408c78738153062814b0892ec0",
+                      "lookup": "e613aed5a43af88f4f28e1de3b1b37df"
+                    },
+                    "gold_digits": {
+                      "actor": "3",
+                      "patient": "2",
+                      "lookup": "2"
+                    },
+                    "predicted_digits": {
+                      "actor": "3",
+                      "patient": "3",
+                      "lookup": "2"
+                    },
+                    "gold_names": {
+                      "actor": "Milo",
+                      "patient": "Finn",
+                      "lookup": "Finn"
+                    },
+                    "predicted_names": {
+                      "actor": "Milo",
+                      "patient": "Milo",
+                      "lookup": "Finn"
+                    },
+                    "semantic_category": "same_person",
+                    "matches_surface_rule": false,
+                    "actor_matches_first": true,
+                    "patient_matches_second": false,
+                    "distractor_choices": 0,
+                    "lookup_correct": true,
+                    "lookup_target_type": "patient"
+                  }
+                ],
+                "pair_category": "other"
+              }
+            }
+          },
+          "verified_sha256": {
+            "summary.json": "9dd18fec33be03dc44f9c979b26ba6d517a2b5ff633bf7545e220e018c2157ba",
+            "items.jsonl.gz": "2a69c3dc2edc03f820bb7cd984609825f15f3a6c0d79205cba497ba595dd4bdc",
+            "cases.jsonl.gz": "1b23d450341758198b269222904db6ad1a85e78f00ae2991b9409cc13e1373b5"
+          }
+        },
+        "digits-s41": {
+          "arm": "digits",
+          "seed": 41,
+          "panels": {
+            "active": {
+              "cases": 100,
+              "sentences": {
+                "semantic_correct": {
+                  "count": 0,
+                  "total": 200,
+                  "fraction": 0.0
+                },
+                "fully_reversed": {
+                  "count": 0,
+                  "total": 200,
+                  "fraction": 0.0
+                },
+                "same_person": {
+                  "count": 198,
+                  "total": 200,
+                  "fraction": 0.99
+                },
+                "other": {
+                  "count": 2,
+                  "total": 200,
+                  "fraction": 0.01
+                }
+              },
+              "pairs": {
+                "both_semantic_correct": {
+                  "count": 0,
+                  "total": 100,
+                  "fraction": 0.0
+                },
+                "both_fully_reversed": {
+                  "count": 0,
+                  "total": 100,
+                  "fraction": 0.0
+                },
+                "other": {
+                  "count": 100,
+                  "total": 100,
+                  "fraction": 1.0
+                }
+              },
+              "surface_rule": {
+                "both_role_answers": {
+                  "count": 0,
+                  "total": 200,
+                  "fraction": 0.0
+                },
+                "actor_answer_is_first_mention": {
+                  "count": 58,
+                  "total": 200,
+                  "fraction": 0.29
+                },
+                "patient_answer_is_second_mention": {
+                  "count": 46,
+                  "total": 200,
+                  "fraction": 0.23
+                },
+                "both_members_follow_rule": {
+                  "count": 0,
+                  "total": 100,
+                  "fraction": 0.0
+                }
+              },
+              "distractor_role_answers": {
+                "count": 191,
+                "total": 400,
+                "fraction": 0.4775
+              },
+              "lookup": {
+                "count": 56,
+                "total": 200,
+                "fraction": 0.28,
+                "by_target": {
+                  "actor": {
+                    "count": 13,
+                    "total": 36,
+                    "fraction": 0.3611111111111111
+                  },
+                  "patient": {
+                    "count": 10,
+                    "total": 36,
+                    "fraction": 0.2777777777777778
+                  },
+                  "distractor": {
+                    "count": 33,
+                    "total": 128,
+                    "fraction": 0.2578125
+                  }
+                }
+              },
+              "sentence_category_by_lookup_correctness": {
+                "semantic_correct": {
+                  "correct": 0,
+                  "wrong": 0
+                },
+                "fully_reversed": {
+                  "correct": 0,
+                  "wrong": 0
+                },
+                "same_person": {
+                  "correct": 56,
+                  "wrong": 142
+                },
+                "other": {
+                  "correct": 0,
+                  "wrong": 2
+                }
+              }
+            }
+          },
+          "transfer_comparisons": null,
+          "matched_examples": null,
+          "event_examples": {
+            "rule": "Smallest SHA-256(case_id) unconditionally and within each nonempty pair or member category.",
+            "case_count_by_filter": {
+              "unconditional": 100,
+              "both_semantic_correct": 0,
+              "both_fully_reversed": 0,
+              "other": 100,
+              "member_semantic_correct": 0,
+              "member_fully_reversed": 0,
+              "member_same_person": 100,
+              "member_other": 2
+            },
+            "case_id_by_filter": {
+              "unconditional": "e5d3e61a3938c3a46e2ebbaf70579706",
+              "both_semantic_correct": null,
+              "both_fully_reversed": null,
+              "other": "e5d3e61a3938c3a46e2ebbaf70579706",
+              "member_semantic_correct": null,
+              "member_fully_reversed": null,
+              "member_same_person": "e5d3e61a3938c3a46e2ebbaf70579706",
+              "member_other": "1fa1872412fa2e0cb5dd701a73d298c5"
+            },
+            "cases": {
+              "1fa1872412fa2e0cb5dd701a73d298c5": {
+                "case_id_sha256": "725c88cea265a26282bbda55f4e64f0a294a0b80b4d1faea4f1b827e2b7f8e33",
+                "members": [
+                  {
+                    "member": 0,
+                    "story": "Milo followed Liv.",
+                    "cast_by_digit": [
+                      "Milo",
+                      "Rosa",
+                      "Liv",
+                      "Iris"
+                    ],
+                    "display_order": [
+                      "1",
+                      "0",
+                      "2",
+                      "3"
+                    ],
+                    "source_argument_order": [
+                      "Milo",
+                      "Liv"
+                    ],
+                    "item_ids": {
+                      "actor": "d821bef9370f26adf2d80641be19b1e7",
+                      "patient": "acab916cca6ef020087021cd18b6dac5",
+                      "lookup": "ece61f8ba9f955baefc567b268a6720c"
+                    },
+                    "gold_digits": {
+                      "actor": "0",
+                      "patient": "2",
+                      "lookup": "1"
+                    },
+                    "predicted_digits": {
+                      "actor": "1",
+                      "patient": "1",
+                      "lookup": "1"
+                    },
+                    "gold_names": {
+                      "actor": "Milo",
+                      "patient": "Liv",
+                      "lookup": "Rosa"
+                    },
+                    "predicted_names": {
+                      "actor": "Rosa",
+                      "patient": "Rosa",
+                      "lookup": "Rosa"
+                    },
+                    "semantic_category": "same_person",
+                    "matches_surface_rule": false,
+                    "actor_matches_first": false,
+                    "patient_matches_second": false,
+                    "distractor_choices": 2,
+                    "lookup_correct": true,
+                    "lookup_target_type": "distractor"
+                  },
+                  {
+                    "member": 1,
+                    "story": "Liv followed Milo.",
+                    "cast_by_digit": [
+                      "Milo",
+                      "Rosa",
+                      "Liv",
+                      "Iris"
+                    ],
+                    "display_order": [
+                      "1",
+                      "0",
+                      "2",
+                      "3"
+                    ],
+                    "source_argument_order": [
+                      "Liv",
+                      "Milo"
+                    ],
+                    "item_ids": {
+                      "actor": "a50abba1d86ffeda53882bfc840c4314",
+                      "patient": "61d1e7271558923815eae6d20638307f",
+                      "lookup": "a775a60b7ff86326db46c5ed0936845f"
+                    },
+                    "gold_digits": {
+                      "actor": "2",
+                      "patient": "0",
+                      "lookup": "1"
+                    },
+                    "predicted_digits": {
+                      "actor": "0",
+                      "patient": "1",
+                      "lookup": "0"
+                    },
+                    "gold_names": {
+                      "actor": "Liv",
+                      "patient": "Milo",
+                      "lookup": "Rosa"
+                    },
+                    "predicted_names": {
+                      "actor": "Milo",
+                      "patient": "Rosa",
+                      "lookup": "Milo"
+                    },
+                    "semantic_category": "other",
+                    "matches_surface_rule": false,
+                    "actor_matches_first": false,
+                    "patient_matches_second": false,
+                    "distractor_choices": 1,
+                    "lookup_correct": false,
+                    "lookup_target_type": "distractor"
+                  }
+                ],
+                "pair_category": "other"
+              },
+              "e5d3e61a3938c3a46e2ebbaf70579706": {
+                "case_id_sha256": "02fb31eaf79cba3b0c68f3c3e1a637d212dd4c62c04468f3b640af3be521e527",
+                "members": [
+                  {
+                    "member": 0,
+                    "story": "Finn called Milo.",
+                    "cast_by_digit": [
+                      "Liv",
+                      "Eli",
+                      "Finn",
+                      "Milo"
+                    ],
+                    "display_order": [
+                      "2",
+                      "1",
+                      "0",
+                      "3"
+                    ],
+                    "source_argument_order": [
+                      "Finn",
+                      "Milo"
+                    ],
+                    "item_ids": {
+                      "actor": "a9982bfd02f15c1fc9181fa4e846eac5",
+                      "patient": "ccfbec3056e05efcb1bf25fa5e9b7ab8",
+                      "lookup": "b7a04798cd0be9d4efabeed28d3a487d"
+                    },
+                    "gold_digits": {
+                      "actor": "2",
+                      "patient": "3",
+                      "lookup": "2"
+                    },
+                    "predicted_digits": {
+                      "actor": "1",
+                      "patient": "1",
+                      "lookup": "1"
+                    },
+                    "gold_names": {
+                      "actor": "Finn",
+                      "patient": "Milo",
+                      "lookup": "Finn"
+                    },
+                    "predicted_names": {
+                      "actor": "Eli",
+                      "patient": "Eli",
+                      "lookup": "Eli"
+                    },
+                    "semantic_category": "same_person",
+                    "matches_surface_rule": false,
+                    "actor_matches_first": false,
+                    "patient_matches_second": false,
+                    "distractor_choices": 2,
+                    "lookup_correct": false,
+                    "lookup_target_type": "actor"
+                  },
+                  {
+                    "member": 1,
+                    "story": "Milo called Finn.",
+                    "cast_by_digit": [
+                      "Liv",
+                      "Eli",
+                      "Finn",
+                      "Milo"
+                    ],
+                    "display_order": [
+                      "2",
+                      "1",
+                      "0",
+                      "3"
+                    ],
+                    "source_argument_order": [
+                      "Milo",
+                      "Finn"
+                    ],
+                    "item_ids": {
+                      "actor": "2d9d8bb2e667bea927949ffa5dc1548a",
+                      "patient": "5fa501408c78738153062814b0892ec0",
+                      "lookup": "e613aed5a43af88f4f28e1de3b1b37df"
+                    },
+                    "gold_digits": {
+                      "actor": "3",
+                      "patient": "2",
+                      "lookup": "2"
+                    },
+                    "predicted_digits": {
+                      "actor": "3",
+                      "patient": "3",
+                      "lookup": "3"
+                    },
+                    "gold_names": {
+                      "actor": "Milo",
+                      "patient": "Finn",
+                      "lookup": "Finn"
+                    },
+                    "predicted_names": {
+                      "actor": "Milo",
+                      "patient": "Milo",
+                      "lookup": "Milo"
+                    },
+                    "semantic_category": "same_person",
+                    "matches_surface_rule": false,
+                    "actor_matches_first": true,
+                    "patient_matches_second": false,
+                    "distractor_choices": 0,
+                    "lookup_correct": false,
+                    "lookup_target_type": "patient"
+                  }
+                ],
+                "pair_category": "other"
+              }
+            }
+          },
+          "verified_sha256": {
+            "summary.json": "eac36e0e98d53cbd599cf5c90b9e75ca867a72d771443b315cacef5052669f6d",
+            "items.jsonl.gz": "0fb20ca10def5022dd5dfdda8c4ead1a4d11bbf30d7d1db4ea3b1e17d303fa42",
+            "cases.jsonl.gz": "b0476b6fbb99732abd9d67a930434940de6f5b2c39f41002c703c7c301502fc2"
+          }
+        },
+        "digits-s73": {
+          "arm": "digits",
+          "seed": 73,
+          "panels": {
+            "active": {
+              "cases": 100,
+              "sentences": {
+                "semantic_correct": {
+                  "count": 0,
+                  "total": 200,
+                  "fraction": 0.0
+                },
+                "fully_reversed": {
+                  "count": 0,
+                  "total": 200,
+                  "fraction": 0.0
+                },
+                "same_person": {
+                  "count": 198,
+                  "total": 200,
+                  "fraction": 0.99
+                },
+                "other": {
+                  "count": 2,
+                  "total": 200,
+                  "fraction": 0.01
+                }
+              },
+              "pairs": {
+                "both_semantic_correct": {
+                  "count": 0,
+                  "total": 100,
+                  "fraction": 0.0
+                },
+                "both_fully_reversed": {
+                  "count": 0,
+                  "total": 100,
+                  "fraction": 0.0
+                },
+                "other": {
+                  "count": 100,
+                  "total": 100,
+                  "fraction": 1.0
+                }
+              },
+              "surface_rule": {
+                "both_role_answers": {
+                  "count": 0,
+                  "total": 200,
+                  "fraction": 0.0
+                },
+                "actor_answer_is_first_mention": {
+                  "count": 51,
+                  "total": 200,
+                  "fraction": 0.255
+                },
+                "patient_answer_is_second_mention": {
+                  "count": 55,
+                  "total": 200,
+                  "fraction": 0.275
+                },
+                "both_members_follow_rule": {
+                  "count": 0,
+                  "total": 100,
+                  "fraction": 0.0
+                }
+              },
+              "distractor_role_answers": {
+                "count": 188,
+                "total": 400,
+                "fraction": 0.47
+              },
+              "lookup": {
+                "count": 52,
+                "total": 200,
+                "fraction": 0.26,
+                "by_target": {
+                  "actor": {
+                    "count": 10,
+                    "total": 36,
+                    "fraction": 0.2777777777777778
+                  },
+                  "patient": {
+                    "count": 10,
+                    "total": 36,
+                    "fraction": 0.2777777777777778
+                  },
+                  "distractor": {
+                    "count": 32,
+                    "total": 128,
+                    "fraction": 0.25
+                  }
+                }
+              },
+              "sentence_category_by_lookup_correctness": {
+                "semantic_correct": {
+                  "correct": 0,
+                  "wrong": 0
+                },
+                "fully_reversed": {
+                  "correct": 0,
+                  "wrong": 0
+                },
+                "same_person": {
+                  "correct": 52,
+                  "wrong": 146
+                },
+                "other": {
+                  "correct": 0,
+                  "wrong": 2
+                }
+              }
+            }
+          },
+          "transfer_comparisons": null,
+          "matched_examples": null,
+          "event_examples": {
+            "rule": "Smallest SHA-256(case_id) unconditionally and within each nonempty pair or member category.",
+            "case_count_by_filter": {
+              "unconditional": 100,
+              "both_semantic_correct": 0,
+              "both_fully_reversed": 0,
+              "other": 100,
+              "member_semantic_correct": 0,
+              "member_fully_reversed": 0,
+              "member_same_person": 99,
+              "member_other": 1
+            },
+            "case_id_by_filter": {
+              "unconditional": "e5d3e61a3938c3a46e2ebbaf70579706",
+              "both_semantic_correct": null,
+              "both_fully_reversed": null,
+              "other": "e5d3e61a3938c3a46e2ebbaf70579706",
+              "member_semantic_correct": null,
+              "member_fully_reversed": null,
+              "member_same_person": "e5d3e61a3938c3a46e2ebbaf70579706",
+              "member_other": "10371021d6d0d48a7fbc1aa1874990fb"
+            },
+            "cases": {
+              "10371021d6d0d48a7fbc1aa1874990fb": {
+                "case_id_sha256": "4579fa19a415750e26c5fc3d804509b5c3e0cdeb23ed37603eaeeb273ff476ae",
+                "members": [
+                  {
+                    "member": 0,
+                    "story": "Maya followed Lea.",
+                    "cast_by_digit": [
+                      "Lea",
+                      "Maya",
+                      "Jay",
+                      "Theo"
+                    ],
+                    "display_order": [
+                      "3",
+                      "1",
+                      "0",
+                      "2"
+                    ],
+                    "source_argument_order": [
+                      "Maya",
+                      "Lea"
+                    ],
+                    "item_ids": {
+                      "actor": "eb929ca46d7f0c315af2f3ff4801b74e",
+                      "patient": "73050efdfb96ddb8fac0ea97e3818f0c",
+                      "lookup": "ed2dedc21229c7bc005f7a224a79fa64"
+                    },
+                    "gold_digits": {
+                      "actor": "1",
+                      "patient": "0",
+                      "lookup": "3"
+                    },
+                    "predicted_digits": {
+                      "actor": "2",
+                      "patient": "0",
+                      "lookup": "2"
+                    },
+                    "gold_names": {
+                      "actor": "Maya",
+                      "patient": "Lea",
+                      "lookup": "Theo"
+                    },
+                    "predicted_names": {
+                      "actor": "Jay",
+                      "patient": "Lea",
+                      "lookup": "Jay"
+                    },
+                    "semantic_category": "other",
+                    "matches_surface_rule": false,
+                    "actor_matches_first": false,
+                    "patient_matches_second": true,
+                    "distractor_choices": 1,
+                    "lookup_correct": false,
+                    "lookup_target_type": "distractor"
+                  },
+                  {
+                    "member": 1,
+                    "story": "Lea followed Maya.",
+                    "cast_by_digit": [
+                      "Lea",
+                      "Maya",
+                      "Jay",
+                      "Theo"
+                    ],
+                    "display_order": [
+                      "3",
+                      "1",
+                      "0",
+                      "2"
+                    ],
+                    "source_argument_order": [
+                      "Lea",
+                      "Maya"
+                    ],
+                    "item_ids": {
+                      "actor": "62122f36c54557033634d97c14a958cf",
+                      "patient": "2635f4d87c2929e62044766e2f1e8eef",
+                      "lookup": "7074247644a83c325d35a5420c195250"
+                    },
+                    "gold_digits": {
+                      "actor": "0",
+                      "patient": "1",
+                      "lookup": "3"
+                    },
+                    "predicted_digits": {
+                      "actor": "2",
+                      "patient": "0",
+                      "lookup": "2"
+                    },
+                    "gold_names": {
+                      "actor": "Lea",
+                      "patient": "Maya",
+                      "lookup": "Theo"
+                    },
+                    "predicted_names": {
+                      "actor": "Jay",
+                      "patient": "Lea",
+                      "lookup": "Jay"
+                    },
+                    "semantic_category": "other",
+                    "matches_surface_rule": false,
+                    "actor_matches_first": false,
+                    "patient_matches_second": false,
+                    "distractor_choices": 1,
+                    "lookup_correct": false,
+                    "lookup_target_type": "distractor"
+                  }
+                ],
+                "pair_category": "other"
+              },
+              "e5d3e61a3938c3a46e2ebbaf70579706": {
+                "case_id_sha256": "02fb31eaf79cba3b0c68f3c3e1a637d212dd4c62c04468f3b640af3be521e527",
+                "members": [
+                  {
+                    "member": 0,
+                    "story": "Finn called Milo.",
+                    "cast_by_digit": [
+                      "Liv",
+                      "Eli",
+                      "Finn",
+                      "Milo"
+                    ],
+                    "display_order": [
+                      "2",
+                      "1",
+                      "0",
+                      "3"
+                    ],
+                    "source_argument_order": [
+                      "Finn",
+                      "Milo"
+                    ],
+                    "item_ids": {
+                      "actor": "a9982bfd02f15c1fc9181fa4e846eac5",
+                      "patient": "ccfbec3056e05efcb1bf25fa5e9b7ab8",
+                      "lookup": "b7a04798cd0be9d4efabeed28d3a487d"
+                    },
+                    "gold_digits": {
+                      "actor": "2",
+                      "patient": "3",
+                      "lookup": "2"
+                    },
+                    "predicted_digits": {
+                      "actor": "2",
+                      "patient": "2",
+                      "lookup": "2"
+                    },
+                    "gold_names": {
+                      "actor": "Finn",
+                      "patient": "Milo",
+                      "lookup": "Finn"
+                    },
+                    "predicted_names": {
+                      "actor": "Finn",
+                      "patient": "Finn",
+                      "lookup": "Finn"
+                    },
+                    "semantic_category": "same_person",
+                    "matches_surface_rule": false,
+                    "actor_matches_first": true,
+                    "patient_matches_second": false,
+                    "distractor_choices": 0,
+                    "lookup_correct": true,
+                    "lookup_target_type": "actor"
+                  },
+                  {
+                    "member": 1,
+                    "story": "Milo called Finn.",
+                    "cast_by_digit": [
+                      "Liv",
+                      "Eli",
+                      "Finn",
+                      "Milo"
+                    ],
+                    "display_order": [
+                      "2",
+                      "1",
+                      "0",
+                      "3"
+                    ],
+                    "source_argument_order": [
+                      "Milo",
+                      "Finn"
+                    ],
+                    "item_ids": {
+                      "actor": "2d9d8bb2e667bea927949ffa5dc1548a",
+                      "patient": "5fa501408c78738153062814b0892ec0",
+                      "lookup": "e613aed5a43af88f4f28e1de3b1b37df"
+                    },
+                    "gold_digits": {
+                      "actor": "3",
+                      "patient": "2",
+                      "lookup": "2"
+                    },
+                    "predicted_digits": {
+                      "actor": "2",
+                      "patient": "2",
+                      "lookup": "2"
+                    },
+                    "gold_names": {
+                      "actor": "Milo",
+                      "patient": "Finn",
+                      "lookup": "Finn"
+                    },
+                    "predicted_names": {
+                      "actor": "Finn",
+                      "patient": "Finn",
+                      "lookup": "Finn"
+                    },
+                    "semantic_category": "same_person",
+                    "matches_surface_rule": false,
+                    "actor_matches_first": false,
+                    "patient_matches_second": true,
+                    "distractor_choices": 0,
+                    "lookup_correct": true,
+                    "lookup_target_type": "patient"
+                  }
+                ],
+                "pair_category": "other"
+              }
+            }
+          },
+          "verified_sha256": {
+            "summary.json": "637cad9e1baf8dfcaa3fc9d770b70b8f0af49487b9787ae286b1329ef5be2874",
+            "items.jsonl.gz": "0f00b44c8b98adc273817ce25b9bd78c3120d2f80089e536ebc92211ac6f890b",
+            "cases.jsonl.gz": "01bd820f3fd9c7ddc15295f342a5d764f205a66490ae07c37007447da30169aa"
+          }
+        },
+        "content-s17": {
+          "arm": "content",
+          "seed": 17,
+          "panels": {
+            "active": {
+              "cases": 100,
+              "sentences": {
+                "semantic_correct": {
+                  "count": 200,
+                  "total": 200,
+                  "fraction": 1.0
+                },
+                "fully_reversed": {
+                  "count": 0,
+                  "total": 200,
+                  "fraction": 0.0
+                },
+                "same_person": {
+                  "count": 0,
+                  "total": 200,
+                  "fraction": 0.0
+                },
+                "other": {
+                  "count": 0,
+                  "total": 200,
+                  "fraction": 0.0
+                }
+              },
+              "pairs": {
+                "both_semantic_correct": {
+                  "count": 100,
+                  "total": 100,
+                  "fraction": 1.0
+                },
+                "both_fully_reversed": {
+                  "count": 0,
+                  "total": 100,
+                  "fraction": 0.0
+                },
+                "other": {
+                  "count": 0,
+                  "total": 100,
+                  "fraction": 0.0
+                }
+              },
+              "surface_rule": {
+                "both_role_answers": {
+                  "count": 200,
+                  "total": 200,
+                  "fraction": 1.0
+                },
+                "actor_answer_is_first_mention": {
+                  "count": 200,
+                  "total": 200,
+                  "fraction": 1.0
+                },
+                "patient_answer_is_second_mention": {
+                  "count": 200,
+                  "total": 200,
+                  "fraction": 1.0
+                },
+                "both_members_follow_rule": {
+                  "count": 100,
+                  "total": 100,
+                  "fraction": 1.0
+                }
+              },
+              "distractor_role_answers": {
+                "count": 0,
+                "total": 400,
+                "fraction": 0.0
+              },
+              "lookup": {
+                "count": 200,
+                "total": 200,
+                "fraction": 1.0,
+                "by_target": {
+                  "actor": {
+                    "count": 36,
+                    "total": 36,
+                    "fraction": 1.0
+                  },
+                  "patient": {
+                    "count": 36,
+                    "total": 36,
+                    "fraction": 1.0
+                  },
+                  "distractor": {
+                    "count": 128,
+                    "total": 128,
+                    "fraction": 1.0
+                  }
+                }
+              },
+              "sentence_category_by_lookup_correctness": {
+                "semantic_correct": {
+                  "correct": 200,
+                  "wrong": 0
+                },
+                "fully_reversed": {
+                  "correct": 0,
+                  "wrong": 0
+                },
+                "same_person": {
+                  "correct": 0,
+                  "wrong": 0
+                },
+                "other": {
+                  "correct": 0,
+                  "wrong": 0
+                }
+              }
+            }
+          },
+          "transfer_comparisons": null,
+          "matched_examples": null,
+          "event_examples": {
+            "rule": "Smallest SHA-256(case_id) unconditionally and within each nonempty pair or member category.",
+            "case_count_by_filter": {
+              "unconditional": 100,
+              "both_semantic_correct": 100,
+              "both_fully_reversed": 0,
+              "other": 0,
+              "member_semantic_correct": 100,
+              "member_fully_reversed": 0,
+              "member_same_person": 0,
+              "member_other": 0
+            },
+            "case_id_by_filter": {
+              "unconditional": "e5d3e61a3938c3a46e2ebbaf70579706",
+              "both_semantic_correct": "e5d3e61a3938c3a46e2ebbaf70579706",
+              "both_fully_reversed": null,
+              "other": null,
+              "member_semantic_correct": "e5d3e61a3938c3a46e2ebbaf70579706",
+              "member_fully_reversed": null,
+              "member_same_person": null,
+              "member_other": null
+            },
+            "cases": {
+              "e5d3e61a3938c3a46e2ebbaf70579706": {
+                "case_id_sha256": "02fb31eaf79cba3b0c68f3c3e1a637d212dd4c62c04468f3b640af3be521e527",
+                "members": [
+                  {
+                    "member": 0,
+                    "story": "Finn called Milo.",
+                    "cast_by_digit": [
+                      "Liv",
+                      "Eli",
+                      "Finn",
+                      "Milo"
+                    ],
+                    "display_order": [
+                      "2",
+                      "1",
+                      "0",
+                      "3"
+                    ],
+                    "source_argument_order": [
+                      "Finn",
+                      "Milo"
+                    ],
+                    "item_ids": {
+                      "actor": "a9982bfd02f15c1fc9181fa4e846eac5",
+                      "patient": "ccfbec3056e05efcb1bf25fa5e9b7ab8",
+                      "lookup": "b7a04798cd0be9d4efabeed28d3a487d"
+                    },
+                    "gold_digits": {
+                      "actor": "2",
+                      "patient": "3",
+                      "lookup": "2"
+                    },
+                    "predicted_digits": {
+                      "actor": "2",
+                      "patient": "3",
+                      "lookup": "2"
+                    },
+                    "gold_names": {
+                      "actor": "Finn",
+                      "patient": "Milo",
+                      "lookup": "Finn"
+                    },
+                    "predicted_names": {
+                      "actor": "Finn",
+                      "patient": "Milo",
+                      "lookup": "Finn"
+                    },
+                    "semantic_category": "semantic_correct",
+                    "matches_surface_rule": true,
+                    "actor_matches_first": true,
+                    "patient_matches_second": true,
+                    "distractor_choices": 0,
+                    "lookup_correct": true,
+                    "lookup_target_type": "actor"
+                  },
+                  {
+                    "member": 1,
+                    "story": "Milo called Finn.",
+                    "cast_by_digit": [
+                      "Liv",
+                      "Eli",
+                      "Finn",
+                      "Milo"
+                    ],
+                    "display_order": [
+                      "2",
+                      "1",
+                      "0",
+                      "3"
+                    ],
+                    "source_argument_order": [
+                      "Milo",
+                      "Finn"
+                    ],
+                    "item_ids": {
+                      "actor": "2d9d8bb2e667bea927949ffa5dc1548a",
+                      "patient": "5fa501408c78738153062814b0892ec0",
+                      "lookup": "e613aed5a43af88f4f28e1de3b1b37df"
+                    },
+                    "gold_digits": {
+                      "actor": "3",
+                      "patient": "2",
+                      "lookup": "2"
+                    },
+                    "predicted_digits": {
+                      "actor": "3",
+                      "patient": "2",
+                      "lookup": "2"
+                    },
+                    "gold_names": {
+                      "actor": "Milo",
+                      "patient": "Finn",
+                      "lookup": "Finn"
+                    },
+                    "predicted_names": {
+                      "actor": "Milo",
+                      "patient": "Finn",
+                      "lookup": "Finn"
+                    },
+                    "semantic_category": "semantic_correct",
+                    "matches_surface_rule": true,
+                    "actor_matches_first": true,
+                    "patient_matches_second": true,
+                    "distractor_choices": 0,
+                    "lookup_correct": true,
+                    "lookup_target_type": "patient"
+                  }
+                ],
+                "pair_category": "both_semantic_correct"
+              }
+            }
+          },
+          "verified_sha256": {
+            "summary.json": "b8597a0079ce10081a8c10a114b2e96649db40a28004ddb1535884a74905465a",
+            "items.jsonl.gz": "ba70314569210950f52fed5843d2006fddee2a9166dcd9e1fbaa6245f94bac51",
+            "cases.jsonl.gz": "e8fa3acc8fc7e587e3395d7e4e7dc238fa4ab4ef8fd3d0e1998b9a08b6e2667e"
+          }
+        },
+        "content-s41": {
+          "arm": "content",
+          "seed": 41,
+          "panels": {
+            "active": {
+              "cases": 100,
+              "sentences": {
+                "semantic_correct": {
+                  "count": 7,
+                  "total": 200,
+                  "fraction": 0.035
+                },
+                "fully_reversed": {
+                  "count": 0,
+                  "total": 200,
+                  "fraction": 0.0
+                },
+                "same_person": {
+                  "count": 193,
+                  "total": 200,
+                  "fraction": 0.965
+                },
+                "other": {
+                  "count": 0,
+                  "total": 200,
+                  "fraction": 0.0
+                }
+              },
+              "pairs": {
+                "both_semantic_correct": {
+                  "count": 0,
+                  "total": 100,
+                  "fraction": 0.0
+                },
+                "both_fully_reversed": {
+                  "count": 0,
+                  "total": 100,
+                  "fraction": 0.0
+                },
+                "other": {
+                  "count": 100,
+                  "total": 100,
+                  "fraction": 1.0
+                }
+              },
+              "surface_rule": {
+                "both_role_answers": {
+                  "count": 7,
+                  "total": 200,
+                  "fraction": 0.035
+                },
+                "actor_answer_is_first_mention": {
+                  "count": 103,
+                  "total": 200,
+                  "fraction": 0.515
+                },
+                "patient_answer_is_second_mention": {
+                  "count": 104,
+                  "total": 200,
+                  "fraction": 0.52
+                },
+                "both_members_follow_rule": {
+                  "count": 0,
+                  "total": 100,
+                  "fraction": 0.0
+                }
+              },
+              "distractor_role_answers": {
+                "count": 0,
+                "total": 400,
+                "fraction": 0.0
+              },
+              "lookup": {
+                "count": 200,
+                "total": 200,
+                "fraction": 1.0,
+                "by_target": {
+                  "actor": {
+                    "count": 36,
+                    "total": 36,
+                    "fraction": 1.0
+                  },
+                  "patient": {
+                    "count": 36,
+                    "total": 36,
+                    "fraction": 1.0
+                  },
+                  "distractor": {
+                    "count": 128,
+                    "total": 128,
+                    "fraction": 1.0
+                  }
+                }
+              },
+              "sentence_category_by_lookup_correctness": {
+                "semantic_correct": {
+                  "correct": 7,
+                  "wrong": 0
+                },
+                "fully_reversed": {
+                  "correct": 0,
+                  "wrong": 0
+                },
+                "same_person": {
+                  "correct": 193,
+                  "wrong": 0
+                },
+                "other": {
+                  "correct": 0,
+                  "wrong": 0
+                }
+              }
+            }
+          },
+          "transfer_comparisons": null,
+          "matched_examples": null,
+          "event_examples": {
+            "rule": "Smallest SHA-256(case_id) unconditionally and within each nonempty pair or member category.",
+            "case_count_by_filter": {
+              "unconditional": 100,
+              "both_semantic_correct": 0,
+              "both_fully_reversed": 0,
+              "other": 100,
+              "member_semantic_correct": 7,
+              "member_fully_reversed": 0,
+              "member_same_person": 100,
+              "member_other": 0
+            },
+            "case_id_by_filter": {
+              "unconditional": "e5d3e61a3938c3a46e2ebbaf70579706",
+              "both_semantic_correct": null,
+              "both_fully_reversed": null,
+              "other": "e5d3e61a3938c3a46e2ebbaf70579706",
+              "member_semantic_correct": "7feb6be4c64e3cc7716e37abd3410bda",
+              "member_fully_reversed": null,
+              "member_same_person": "e5d3e61a3938c3a46e2ebbaf70579706",
+              "member_other": null
+            },
+            "cases": {
+              "7feb6be4c64e3cc7716e37abd3410bda": {
+                "case_id_sha256": "4c8878b975ce5ebd406e826b2ffa16057470742a64bbea72edf8955474bcef18",
+                "members": [
+                  {
+                    "member": 0,
+                    "story": "Theo followed Omar.",
+                    "cast_by_digit": [
+                      "Theo",
+                      "Finn",
+                      "Omar",
+                      "Eli"
+                    ],
+                    "display_order": [
+                      "1",
+                      "0",
+                      "3",
+                      "2"
+                    ],
+                    "source_argument_order": [
+                      "Theo",
+                      "Omar"
+                    ],
+                    "item_ids": {
+                      "actor": "6a62fa1ed32cf5bcbbaa5db2c4fe0d00",
+                      "patient": "6e2104f06a2decdbcb801ac998b48ee1",
+                      "lookup": "4cde3de41e0720fe4cb6511368c2971f"
+                    },
+                    "gold_digits": {
+                      "actor": "0",
+                      "patient": "2",
+                      "lookup": "2"
+                    },
+                    "predicted_digits": {
+                      "actor": "0",
+                      "patient": "0",
+                      "lookup": "2"
+                    },
+                    "gold_names": {
+                      "actor": "Theo",
+                      "patient": "Omar",
+                      "lookup": "Omar"
+                    },
+                    "predicted_names": {
+                      "actor": "Theo",
+                      "patient": "Theo",
+                      "lookup": "Omar"
+                    },
+                    "semantic_category": "same_person",
+                    "matches_surface_rule": false,
+                    "actor_matches_first": true,
+                    "patient_matches_second": false,
+                    "distractor_choices": 0,
+                    "lookup_correct": true,
+                    "lookup_target_type": "patient"
+                  },
+                  {
+                    "member": 1,
+                    "story": "Omar followed Theo.",
+                    "cast_by_digit": [
+                      "Theo",
+                      "Finn",
+                      "Omar",
+                      "Eli"
+                    ],
+                    "display_order": [
+                      "1",
+                      "0",
+                      "3",
+                      "2"
+                    ],
+                    "source_argument_order": [
+                      "Omar",
+                      "Theo"
+                    ],
+                    "item_ids": {
+                      "actor": "f92cfc285212f65d2e4dbec07cb36272",
+                      "patient": "37b6b1d7e9e58c6440f9ce8ecb0ecb0e",
+                      "lookup": "636cb0e8642e50315ee23984e3cb617f"
+                    },
+                    "gold_digits": {
+                      "actor": "2",
+                      "patient": "0",
+                      "lookup": "2"
+                    },
+                    "predicted_digits": {
+                      "actor": "2",
+                      "patient": "0",
+                      "lookup": "2"
+                    },
+                    "gold_names": {
+                      "actor": "Omar",
+                      "patient": "Theo",
+                      "lookup": "Omar"
+                    },
+                    "predicted_names": {
+                      "actor": "Omar",
+                      "patient": "Theo",
+                      "lookup": "Omar"
+                    },
+                    "semantic_category": "semantic_correct",
+                    "matches_surface_rule": true,
+                    "actor_matches_first": true,
+                    "patient_matches_second": true,
+                    "distractor_choices": 0,
+                    "lookup_correct": true,
+                    "lookup_target_type": "actor"
+                  }
+                ],
+                "pair_category": "other"
+              },
+              "e5d3e61a3938c3a46e2ebbaf70579706": {
+                "case_id_sha256": "02fb31eaf79cba3b0c68f3c3e1a637d212dd4c62c04468f3b640af3be521e527",
+                "members": [
+                  {
+                    "member": 0,
+                    "story": "Finn called Milo.",
+                    "cast_by_digit": [
+                      "Liv",
+                      "Eli",
+                      "Finn",
+                      "Milo"
+                    ],
+                    "display_order": [
+                      "2",
+                      "1",
+                      "0",
+                      "3"
+                    ],
+                    "source_argument_order": [
+                      "Finn",
+                      "Milo"
+                    ],
+                    "item_ids": {
+                      "actor": "a9982bfd02f15c1fc9181fa4e846eac5",
+                      "patient": "ccfbec3056e05efcb1bf25fa5e9b7ab8",
+                      "lookup": "b7a04798cd0be9d4efabeed28d3a487d"
+                    },
+                    "gold_digits": {
+                      "actor": "2",
+                      "patient": "3",
+                      "lookup": "2"
+                    },
+                    "predicted_digits": {
+                      "actor": "3",
+                      "patient": "3",
+                      "lookup": "2"
+                    },
+                    "gold_names": {
+                      "actor": "Finn",
+                      "patient": "Milo",
+                      "lookup": "Finn"
+                    },
+                    "predicted_names": {
+                      "actor": "Milo",
+                      "patient": "Milo",
+                      "lookup": "Finn"
+                    },
+                    "semantic_category": "same_person",
+                    "matches_surface_rule": false,
+                    "actor_matches_first": false,
+                    "patient_matches_second": true,
+                    "distractor_choices": 0,
+                    "lookup_correct": true,
+                    "lookup_target_type": "actor"
+                  },
+                  {
+                    "member": 1,
+                    "story": "Milo called Finn.",
+                    "cast_by_digit": [
+                      "Liv",
+                      "Eli",
+                      "Finn",
+                      "Milo"
+                    ],
+                    "display_order": [
+                      "2",
+                      "1",
+                      "0",
+                      "3"
+                    ],
+                    "source_argument_order": [
+                      "Milo",
+                      "Finn"
+                    ],
+                    "item_ids": {
+                      "actor": "2d9d8bb2e667bea927949ffa5dc1548a",
+                      "patient": "5fa501408c78738153062814b0892ec0",
+                      "lookup": "e613aed5a43af88f4f28e1de3b1b37df"
+                    },
+                    "gold_digits": {
+                      "actor": "3",
+                      "patient": "2",
+                      "lookup": "2"
+                    },
+                    "predicted_digits": {
+                      "actor": "3",
+                      "patient": "3",
+                      "lookup": "2"
+                    },
+                    "gold_names": {
+                      "actor": "Milo",
+                      "patient": "Finn",
+                      "lookup": "Finn"
+                    },
+                    "predicted_names": {
+                      "actor": "Milo",
+                      "patient": "Milo",
+                      "lookup": "Finn"
+                    },
+                    "semantic_category": "same_person",
+                    "matches_surface_rule": false,
+                    "actor_matches_first": true,
+                    "patient_matches_second": false,
+                    "distractor_choices": 0,
+                    "lookup_correct": true,
+                    "lookup_target_type": "patient"
+                  }
+                ],
+                "pair_category": "other"
+              }
+            }
+          },
+          "verified_sha256": {
+            "summary.json": "d195d29f2860d143652228ca68a55249e6be5f58e2d418b039482ebb73f6610c",
+            "items.jsonl.gz": "94503a474c046fdb3de060f4494f7ffd33a5c25072df450b4200d6a36580fed5",
+            "cases.jsonl.gz": "ab14464564a3308f353835c41c725f1899fe0debb599f6c04c49f334825ab7e9"
+          }
+        },
+        "content-s73": {
+          "arm": "content",
+          "seed": 73,
+          "panels": {
+            "active": {
+              "cases": 100,
+              "sentences": {
+                "semantic_correct": {
+                  "count": 200,
+                  "total": 200,
+                  "fraction": 1.0
+                },
+                "fully_reversed": {
+                  "count": 0,
+                  "total": 200,
+                  "fraction": 0.0
+                },
+                "same_person": {
+                  "count": 0,
+                  "total": 200,
+                  "fraction": 0.0
+                },
+                "other": {
+                  "count": 0,
+                  "total": 200,
+                  "fraction": 0.0
+                }
+              },
+              "pairs": {
+                "both_semantic_correct": {
+                  "count": 100,
+                  "total": 100,
+                  "fraction": 1.0
+                },
+                "both_fully_reversed": {
+                  "count": 0,
+                  "total": 100,
+                  "fraction": 0.0
+                },
+                "other": {
+                  "count": 0,
+                  "total": 100,
+                  "fraction": 0.0
+                }
+              },
+              "surface_rule": {
+                "both_role_answers": {
+                  "count": 200,
+                  "total": 200,
+                  "fraction": 1.0
+                },
+                "actor_answer_is_first_mention": {
+                  "count": 200,
+                  "total": 200,
+                  "fraction": 1.0
+                },
+                "patient_answer_is_second_mention": {
+                  "count": 200,
+                  "total": 200,
+                  "fraction": 1.0
+                },
+                "both_members_follow_rule": {
+                  "count": 100,
+                  "total": 100,
+                  "fraction": 1.0
+                }
+              },
+              "distractor_role_answers": {
+                "count": 0,
+                "total": 400,
+                "fraction": 0.0
+              },
+              "lookup": {
+                "count": 200,
+                "total": 200,
+                "fraction": 1.0,
+                "by_target": {
+                  "actor": {
+                    "count": 36,
+                    "total": 36,
+                    "fraction": 1.0
+                  },
+                  "patient": {
+                    "count": 36,
+                    "total": 36,
+                    "fraction": 1.0
+                  },
+                  "distractor": {
+                    "count": 128,
+                    "total": 128,
+                    "fraction": 1.0
+                  }
+                }
+              },
+              "sentence_category_by_lookup_correctness": {
+                "semantic_correct": {
+                  "correct": 200,
+                  "wrong": 0
+                },
+                "fully_reversed": {
+                  "correct": 0,
+                  "wrong": 0
+                },
+                "same_person": {
+                  "correct": 0,
+                  "wrong": 0
+                },
+                "other": {
+                  "correct": 0,
+                  "wrong": 0
+                }
+              }
+            }
+          },
+          "transfer_comparisons": null,
+          "matched_examples": null,
+          "event_examples": {
+            "rule": "Smallest SHA-256(case_id) unconditionally and within each nonempty pair or member category.",
+            "case_count_by_filter": {
+              "unconditional": 100,
+              "both_semantic_correct": 100,
+              "both_fully_reversed": 0,
+              "other": 0,
+              "member_semantic_correct": 100,
+              "member_fully_reversed": 0,
+              "member_same_person": 0,
+              "member_other": 0
+            },
+            "case_id_by_filter": {
+              "unconditional": "e5d3e61a3938c3a46e2ebbaf70579706",
+              "both_semantic_correct": "e5d3e61a3938c3a46e2ebbaf70579706",
+              "both_fully_reversed": null,
+              "other": null,
+              "member_semantic_correct": "e5d3e61a3938c3a46e2ebbaf70579706",
+              "member_fully_reversed": null,
+              "member_same_person": null,
+              "member_other": null
+            },
+            "cases": {
+              "e5d3e61a3938c3a46e2ebbaf70579706": {
+                "case_id_sha256": "02fb31eaf79cba3b0c68f3c3e1a637d212dd4c62c04468f3b640af3be521e527",
+                "members": [
+                  {
+                    "member": 0,
+                    "story": "Finn called Milo.",
+                    "cast_by_digit": [
+                      "Liv",
+                      "Eli",
+                      "Finn",
+                      "Milo"
+                    ],
+                    "display_order": [
+                      "2",
+                      "1",
+                      "0",
+                      "3"
+                    ],
+                    "source_argument_order": [
+                      "Finn",
+                      "Milo"
+                    ],
+                    "item_ids": {
+                      "actor": "a9982bfd02f15c1fc9181fa4e846eac5",
+                      "patient": "ccfbec3056e05efcb1bf25fa5e9b7ab8",
+                      "lookup": "b7a04798cd0be9d4efabeed28d3a487d"
+                    },
+                    "gold_digits": {
+                      "actor": "2",
+                      "patient": "3",
+                      "lookup": "2"
+                    },
+                    "predicted_digits": {
+                      "actor": "2",
+                      "patient": "3",
+                      "lookup": "2"
+                    },
+                    "gold_names": {
+                      "actor": "Finn",
+                      "patient": "Milo",
+                      "lookup": "Finn"
+                    },
+                    "predicted_names": {
+                      "actor": "Finn",
+                      "patient": "Milo",
+                      "lookup": "Finn"
+                    },
+                    "semantic_category": "semantic_correct",
+                    "matches_surface_rule": true,
+                    "actor_matches_first": true,
+                    "patient_matches_second": true,
+                    "distractor_choices": 0,
+                    "lookup_correct": true,
+                    "lookup_target_type": "actor"
+                  },
+                  {
+                    "member": 1,
+                    "story": "Milo called Finn.",
+                    "cast_by_digit": [
+                      "Liv",
+                      "Eli",
+                      "Finn",
+                      "Milo"
+                    ],
+                    "display_order": [
+                      "2",
+                      "1",
+                      "0",
+                      "3"
+                    ],
+                    "source_argument_order": [
+                      "Milo",
+                      "Finn"
+                    ],
+                    "item_ids": {
+                      "actor": "2d9d8bb2e667bea927949ffa5dc1548a",
+                      "patient": "5fa501408c78738153062814b0892ec0",
+                      "lookup": "e613aed5a43af88f4f28e1de3b1b37df"
+                    },
+                    "gold_digits": {
+                      "actor": "3",
+                      "patient": "2",
+                      "lookup": "2"
+                    },
+                    "predicted_digits": {
+                      "actor": "3",
+                      "patient": "2",
+                      "lookup": "2"
+                    },
+                    "gold_names": {
+                      "actor": "Milo",
+                      "patient": "Finn",
+                      "lookup": "Finn"
+                    },
+                    "predicted_names": {
+                      "actor": "Milo",
+                      "patient": "Finn",
+                      "lookup": "Finn"
+                    },
+                    "semantic_category": "semantic_correct",
+                    "matches_surface_rule": true,
+                    "actor_matches_first": true,
+                    "patient_matches_second": true,
+                    "distractor_choices": 0,
+                    "lookup_correct": true,
+                    "lookup_target_type": "patient"
+                  }
+                ],
+                "pair_category": "both_semantic_correct"
+              }
+            }
+          },
+          "verified_sha256": {
+            "summary.json": "a75a974cb7d720ba369d76b3452823f5765c39d6cf94bcaedad3483a3b5ff308",
+            "items.jsonl.gz": "9bd1c1fead427e1ff3f423e08da31ce3afc9de4f0065de763a2bff872dbe46aa",
+            "cases.jsonl.gz": "e8fa3acc8fc7e587e3395d7e4e7dc238fa4ab4ef8fd3d0e1998b9a08b6e2667e"
+          }
+        },
+        "position-s17": {
+          "arm": "position",
+          "seed": 17,
+          "panels": {
+            "active": {
+              "cases": 100,
+              "sentences": {
+                "semantic_correct": {
+                  "count": 15,
+                  "total": 200,
+                  "fraction": 0.075
+                },
+                "fully_reversed": {
+                  "count": 6,
+                  "total": 200,
+                  "fraction": 0.03
+                },
+                "same_person": {
+                  "count": 104,
+                  "total": 200,
+                  "fraction": 0.52
+                },
+                "other": {
+                  "count": 75,
+                  "total": 200,
+                  "fraction": 0.375
+                }
+              },
+              "pairs": {
+                "both_semantic_correct": {
+                  "count": 0,
+                  "total": 100,
+                  "fraction": 0.0
+                },
+                "both_fully_reversed": {
+                  "count": 0,
+                  "total": 100,
+                  "fraction": 0.0
+                },
+                "other": {
+                  "count": 100,
+                  "total": 100,
+                  "fraction": 1.0
+                }
+              },
+              "surface_rule": {
+                "both_role_answers": {
+                  "count": 15,
+                  "total": 200,
+                  "fraction": 0.075
+                },
+                "actor_answer_is_first_mention": {
+                  "count": 75,
+                  "total": 200,
+                  "fraction": 0.375
+                },
+                "patient_answer_is_second_mention": {
+                  "count": 70,
+                  "total": 200,
+                  "fraction": 0.35
+                },
+                "both_members_follow_rule": {
+                  "count": 0,
+                  "total": 100,
+                  "fraction": 0.0
+                }
+              },
+              "distractor_role_answers": {
+                "count": 146,
+                "total": 400,
+                "fraction": 0.365
+              },
+              "lookup": {
+                "count": 82,
+                "total": 200,
+                "fraction": 0.41,
+                "by_target": {
+                  "actor": {
+                    "count": 15,
+                    "total": 36,
+                    "fraction": 0.4166666666666667
+                  },
+                  "patient": {
+                    "count": 15,
+                    "total": 36,
+                    "fraction": 0.4166666666666667
+                  },
+                  "distractor": {
+                    "count": 52,
+                    "total": 128,
+                    "fraction": 0.40625
+                  }
+                }
+              },
+              "sentence_category_by_lookup_correctness": {
+                "semantic_correct": {
+                  "correct": 4,
+                  "wrong": 11
+                },
+                "fully_reversed": {
+                  "correct": 3,
+                  "wrong": 3
+                },
+                "same_person": {
+                  "correct": 42,
+                  "wrong": 62
+                },
+                "other": {
+                  "correct": 33,
+                  "wrong": 42
+                }
+              }
+            }
+          },
+          "transfer_comparisons": null,
+          "matched_examples": null,
+          "event_examples": {
+            "rule": "Smallest SHA-256(case_id) unconditionally and within each nonempty pair or member category.",
+            "case_count_by_filter": {
+              "unconditional": 100,
+              "both_semantic_correct": 0,
+              "both_fully_reversed": 0,
+              "other": 100,
+              "member_semantic_correct": 15,
+              "member_fully_reversed": 6,
+              "member_same_person": 75,
+              "member_other": 58
+            },
+            "case_id_by_filter": {
+              "unconditional": "e5d3e61a3938c3a46e2ebbaf70579706",
+              "both_semantic_correct": null,
+              "both_fully_reversed": null,
+              "other": "e5d3e61a3938c3a46e2ebbaf70579706",
+              "member_semantic_correct": "e5d3e61a3938c3a46e2ebbaf70579706",
+              "member_fully_reversed": "d36a720a342b83fe025628d139ed6cdc",
+              "member_same_person": "e5d3e61a3938c3a46e2ebbaf70579706",
+              "member_other": "fe568418a375d89305df3f00a4f0210e"
+            },
+            "cases": {
+              "d36a720a342b83fe025628d139ed6cdc": {
+                "case_id_sha256": "26a90a97a166cb33cea2fdaf45b2f6805c74162e9615495f861a2e0f10def06e",
+                "members": [
+                  {
+                    "member": 0,
+                    "story": "Hugo followed Bea.",
+                    "cast_by_digit": [
+                      "Maya",
+                      "Bea",
+                      "Remy",
+                      "Hugo"
+                    ],
+                    "display_order": [
+                      "2",
+                      "0",
+                      "1",
+                      "3"
+                    ],
+                    "source_argument_order": [
+                      "Hugo",
+                      "Bea"
+                    ],
+                    "item_ids": {
+                      "actor": "64bcd0e5d1ddd8b6a96870bb18fd4358",
+                      "patient": "9da9b9f6adb8b1e2dffd843b97bc7d58",
+                      "lookup": "c57933c9e9997c5d8395a5fa1b924868"
+                    },
+                    "gold_digits": {
+                      "actor": "3",
+                      "patient": "1",
+                      "lookup": "2"
+                    },
+                    "predicted_digits": {
+                      "actor": "1",
+                      "patient": "1",
+                      "lookup": "3"
+                    },
+                    "gold_names": {
+                      "actor": "Hugo",
+                      "patient": "Bea",
+                      "lookup": "Remy"
+                    },
+                    "predicted_names": {
+                      "actor": "Bea",
+                      "patient": "Bea",
+                      "lookup": "Hugo"
+                    },
+                    "semantic_category": "same_person",
+                    "matches_surface_rule": false,
+                    "actor_matches_first": false,
+                    "patient_matches_second": true,
+                    "distractor_choices": 0,
+                    "lookup_correct": false,
+                    "lookup_target_type": "distractor"
+                  },
+                  {
+                    "member": 1,
+                    "story": "Bea followed Hugo.",
+                    "cast_by_digit": [
+                      "Maya",
+                      "Bea",
+                      "Remy",
+                      "Hugo"
+                    ],
+                    "display_order": [
+                      "2",
+                      "0",
+                      "1",
+                      "3"
+                    ],
+                    "source_argument_order": [
+                      "Bea",
+                      "Hugo"
+                    ],
+                    "item_ids": {
+                      "actor": "c4a82120dfeb20b8aa4c6af23ea936f4",
+                      "patient": "35abfa44bfb29f45a60ba318ec3096f3",
+                      "lookup": "7e6663f5b3e4d49b324b11e351860003"
+                    },
+                    "gold_digits": {
+                      "actor": "1",
+                      "patient": "3",
+                      "lookup": "2"
+                    },
+                    "predicted_digits": {
+                      "actor": "3",
+                      "patient": "1",
+                      "lookup": "3"
+                    },
+                    "gold_names": {
+                      "actor": "Bea",
+                      "patient": "Hugo",
+                      "lookup": "Remy"
+                    },
+                    "predicted_names": {
+                      "actor": "Hugo",
+                      "patient": "Bea",
+                      "lookup": "Hugo"
+                    },
+                    "semantic_category": "fully_reversed",
+                    "matches_surface_rule": false,
+                    "actor_matches_first": false,
+                    "patient_matches_second": false,
+                    "distractor_choices": 0,
+                    "lookup_correct": false,
+                    "lookup_target_type": "distractor"
+                  }
+                ],
+                "pair_category": "other"
+              },
+              "e5d3e61a3938c3a46e2ebbaf70579706": {
+                "case_id_sha256": "02fb31eaf79cba3b0c68f3c3e1a637d212dd4c62c04468f3b640af3be521e527",
+                "members": [
+                  {
+                    "member": 0,
+                    "story": "Finn called Milo.",
+                    "cast_by_digit": [
+                      "Liv",
+                      "Eli",
+                      "Finn",
+                      "Milo"
+                    ],
+                    "display_order": [
+                      "2",
+                      "1",
+                      "0",
+                      "3"
+                    ],
+                    "source_argument_order": [
+                      "Finn",
+                      "Milo"
+                    ],
+                    "item_ids": {
+                      "actor": "a9982bfd02f15c1fc9181fa4e846eac5",
+                      "patient": "ccfbec3056e05efcb1bf25fa5e9b7ab8",
+                      "lookup": "b7a04798cd0be9d4efabeed28d3a487d"
+                    },
+                    "gold_digits": {
+                      "actor": "2",
+                      "patient": "3",
+                      "lookup": "2"
+                    },
+                    "predicted_digits": {
+                      "actor": "2",
+                      "patient": "3",
+                      "lookup": "3"
+                    },
+                    "gold_names": {
+                      "actor": "Finn",
+                      "patient": "Milo",
+                      "lookup": "Finn"
+                    },
+                    "predicted_names": {
+                      "actor": "Finn",
+                      "patient": "Milo",
+                      "lookup": "Milo"
+                    },
+                    "semantic_category": "semantic_correct",
+                    "matches_surface_rule": true,
+                    "actor_matches_first": true,
+                    "patient_matches_second": true,
+                    "distractor_choices": 0,
+                    "lookup_correct": false,
+                    "lookup_target_type": "actor"
+                  },
+                  {
+                    "member": 1,
+                    "story": "Milo called Finn.",
+                    "cast_by_digit": [
+                      "Liv",
+                      "Eli",
+                      "Finn",
+                      "Milo"
+                    ],
+                    "display_order": [
+                      "2",
+                      "1",
+                      "0",
+                      "3"
+                    ],
+                    "source_argument_order": [
+                      "Milo",
+                      "Finn"
+                    ],
+                    "item_ids": {
+                      "actor": "2d9d8bb2e667bea927949ffa5dc1548a",
+                      "patient": "5fa501408c78738153062814b0892ec0",
+                      "lookup": "e613aed5a43af88f4f28e1de3b1b37df"
+                    },
+                    "gold_digits": {
+                      "actor": "3",
+                      "patient": "2",
+                      "lookup": "2"
+                    },
+                    "predicted_digits": {
+                      "actor": "3",
+                      "patient": "3",
+                      "lookup": "3"
+                    },
+                    "gold_names": {
+                      "actor": "Milo",
+                      "patient": "Finn",
+                      "lookup": "Finn"
+                    },
+                    "predicted_names": {
+                      "actor": "Milo",
+                      "patient": "Milo",
+                      "lookup": "Milo"
+                    },
+                    "semantic_category": "same_person",
+                    "matches_surface_rule": false,
+                    "actor_matches_first": true,
+                    "patient_matches_second": false,
+                    "distractor_choices": 0,
+                    "lookup_correct": false,
+                    "lookup_target_type": "patient"
+                  }
+                ],
+                "pair_category": "other"
+              },
+              "fe568418a375d89305df3f00a4f0210e": {
+                "case_id_sha256": "0671125adff22adc5ecf09e3871096ffd987aa7088d270045a69986bc2f38edd",
+                "members": [
+                  {
+                    "member": 0,
+                    "story": "Omar helped Liv.",
+                    "cast_by_digit": [
+                      "Liv",
+                      "Yara",
+                      "Omar",
+                      "Remy"
+                    ],
+                    "display_order": [
+                      "3",
+                      "2",
+                      "1",
+                      "0"
+                    ],
+                    "source_argument_order": [
+                      "Omar",
+                      "Liv"
+                    ],
+                    "item_ids": {
+                      "actor": "21406d3b0600a8ddab097b309c5b98fd",
+                      "patient": "836b1157166f9a2a317bac6ccdc863e5",
+                      "lookup": "39539faab7c048ee03f8fc0c984b990e"
+                    },
+                    "gold_digits": {
+                      "actor": "2",
+                      "patient": "0",
+                      "lookup": "0"
+                    },
+                    "predicted_digits": {
+                      "actor": "3",
+                      "patient": "1",
+                      "lookup": "0"
+                    },
+                    "gold_names": {
+                      "actor": "Omar",
+                      "patient": "Liv",
+                      "lookup": "Liv"
+                    },
+                    "predicted_names": {
+                      "actor": "Remy",
+                      "patient": "Yara",
+                      "lookup": "Liv"
+                    },
+                    "semantic_category": "other",
+                    "matches_surface_rule": false,
+                    "actor_matches_first": false,
+                    "patient_matches_second": false,
+                    "distractor_choices": 2,
+                    "lookup_correct": true,
+                    "lookup_target_type": "patient"
+                  },
+                  {
+                    "member": 1,
+                    "story": "Liv helped Omar.",
+                    "cast_by_digit": [
+                      "Liv",
+                      "Yara",
+                      "Omar",
+                      "Remy"
+                    ],
+                    "display_order": [
+                      "3",
+                      "2",
+                      "1",
+                      "0"
+                    ],
+                    "source_argument_order": [
+                      "Liv",
+                      "Omar"
+                    ],
+                    "item_ids": {
+                      "actor": "d9e1e12d21c5270c3be5027eb9757883",
+                      "patient": "02c617e4e396ee771244b841996c248c",
+                      "lookup": "6d1d3832db8d555247024007c3444dcb"
+                    },
+                    "gold_digits": {
+                      "actor": "0",
+                      "patient": "2",
+                      "lookup": "0"
+                    },
+                    "predicted_digits": {
+                      "actor": "0",
+                      "patient": "1",
+                      "lookup": "0"
+                    },
+                    "gold_names": {
+                      "actor": "Liv",
+                      "patient": "Omar",
+                      "lookup": "Liv"
+                    },
+                    "predicted_names": {
+                      "actor": "Liv",
+                      "patient": "Yara",
+                      "lookup": "Liv"
+                    },
+                    "semantic_category": "other",
+                    "matches_surface_rule": false,
+                    "actor_matches_first": true,
+                    "patient_matches_second": false,
+                    "distractor_choices": 1,
+                    "lookup_correct": true,
+                    "lookup_target_type": "actor"
+                  }
+                ],
+                "pair_category": "other"
+              }
+            }
+          },
+          "verified_sha256": {
+            "summary.json": "5afbf955eb014bf047525202e6b14397f32c9e168c311b5e16f0779c389cb5a5",
+            "items.jsonl.gz": "3d153ef71cd1164d8324ca0fb432ffa86253b52c5a9548696c2c8b2ae6f2bce5",
+            "cases.jsonl.gz": "b64e6617b0c4259a92699cf662cbf579021e36e46e3144d2711f9de520d7c21e"
+          }
+        },
+        "position-s41": {
+          "arm": "position",
+          "seed": 41,
+          "panels": {
+            "active": {
+              "cases": 100,
+              "sentences": {
+                "semantic_correct": {
+                  "count": 0,
+                  "total": 200,
+                  "fraction": 0.0
+                },
+                "fully_reversed": {
+                  "count": 0,
+                  "total": 200,
+                  "fraction": 0.0
+                },
+                "same_person": {
+                  "count": 198,
+                  "total": 200,
+                  "fraction": 0.99
+                },
+                "other": {
+                  "count": 2,
+                  "total": 200,
+                  "fraction": 0.01
+                }
+              },
+              "pairs": {
+                "both_semantic_correct": {
+                  "count": 0,
+                  "total": 100,
+                  "fraction": 0.0
+                },
+                "both_fully_reversed": {
+                  "count": 0,
+                  "total": 100,
+                  "fraction": 0.0
+                },
+                "other": {
+                  "count": 100,
+                  "total": 100,
+                  "fraction": 1.0
+                }
+              },
+              "surface_rule": {
+                "both_role_answers": {
+                  "count": 0,
+                  "total": 200,
+                  "fraction": 0.0
+                },
+                "actor_answer_is_first_mention": {
+                  "count": 56,
+                  "total": 200,
+                  "fraction": 0.28
+                },
+                "patient_answer_is_second_mention": {
+                  "count": 61,
+                  "total": 200,
+                  "fraction": 0.305
+                },
+                "both_members_follow_rule": {
+                  "count": 0,
+                  "total": 100,
+                  "fraction": 0.0
+                }
+              },
+              "distractor_role_answers": {
+                "count": 164,
+                "total": 400,
+                "fraction": 0.41
+              },
+              "lookup": {
+                "count": 76,
+                "total": 200,
+                "fraction": 0.38,
+                "by_target": {
+                  "actor": {
+                    "count": 15,
+                    "total": 36,
+                    "fraction": 0.4166666666666667
+                  },
+                  "patient": {
+                    "count": 13,
+                    "total": 36,
+                    "fraction": 0.3611111111111111
+                  },
+                  "distractor": {
+                    "count": 48,
+                    "total": 128,
+                    "fraction": 0.375
+                  }
+                }
+              },
+              "sentence_category_by_lookup_correctness": {
+                "semantic_correct": {
+                  "correct": 0,
+                  "wrong": 0
+                },
+                "fully_reversed": {
+                  "correct": 0,
+                  "wrong": 0
+                },
+                "same_person": {
+                  "correct": 75,
+                  "wrong": 123
+                },
+                "other": {
+                  "correct": 1,
+                  "wrong": 1
+                }
+              }
+            }
+          },
+          "transfer_comparisons": null,
+          "matched_examples": null,
+          "event_examples": {
+            "rule": "Smallest SHA-256(case_id) unconditionally and within each nonempty pair or member category.",
+            "case_count_by_filter": {
+              "unconditional": 100,
+              "both_semantic_correct": 0,
+              "both_fully_reversed": 0,
+              "other": 100,
+              "member_semantic_correct": 0,
+              "member_fully_reversed": 0,
+              "member_same_person": 100,
+              "member_other": 2
+            },
+            "case_id_by_filter": {
+              "unconditional": "e5d3e61a3938c3a46e2ebbaf70579706",
+              "both_semantic_correct": null,
+              "both_fully_reversed": null,
+              "other": "e5d3e61a3938c3a46e2ebbaf70579706",
+              "member_semantic_correct": null,
+              "member_fully_reversed": null,
+              "member_same_person": "e5d3e61a3938c3a46e2ebbaf70579706",
+              "member_other": "549f1229267e197f18d6ae87776388fb"
+            },
+            "cases": {
+              "549f1229267e197f18d6ae87776388fb": {
+                "case_id_sha256": "8add084342f96f3bf538796e80ea5c60c7776ef8e5ebeaa359f8d8e7ba71477b",
+                "members": [
+                  {
+                    "member": 0,
+                    "story": "Eva helped Liv.",
+                    "cast_by_digit": [
+                      "Finn",
+                      "Liv",
+                      "Omar",
+                      "Eva"
+                    ],
+                    "display_order": [
+                      "2",
+                      "0",
+                      "1",
+                      "3"
+                    ],
+                    "source_argument_order": [
+                      "Eva",
+                      "Liv"
+                    ],
+                    "item_ids": {
+                      "actor": "244f79ad84d8990fd852d11f747730f9",
+                      "patient": "fdce1d720a96eb35ca3fa8395639a8c3",
+                      "lookup": "b6f05b98e16db883ffe3f2a57456b2e6"
+                    },
+                    "gold_digits": {
+                      "actor": "3",
+                      "patient": "1",
+                      "lookup": "1"
+                    },
+                    "predicted_digits": {
+                      "actor": "0",
+                      "patient": "0",
+                      "lookup": "2"
+                    },
+                    "gold_names": {
+                      "actor": "Eva",
+                      "patient": "Liv",
+                      "lookup": "Liv"
+                    },
+                    "predicted_names": {
+                      "actor": "Finn",
+                      "patient": "Finn",
+                      "lookup": "Omar"
+                    },
+                    "semantic_category": "same_person",
+                    "matches_surface_rule": false,
+                    "actor_matches_first": false,
+                    "patient_matches_second": false,
+                    "distractor_choices": 2,
+                    "lookup_correct": false,
+                    "lookup_target_type": "patient"
+                  },
+                  {
+                    "member": 1,
+                    "story": "Liv helped Eva.",
+                    "cast_by_digit": [
+                      "Finn",
+                      "Liv",
+                      "Omar",
+                      "Eva"
+                    ],
+                    "display_order": [
+                      "2",
+                      "0",
+                      "1",
+                      "3"
+                    ],
+                    "source_argument_order": [
+                      "Liv",
+                      "Eva"
+                    ],
+                    "item_ids": {
+                      "actor": "841c1471129cfe948f28bce9b1f8f19f",
+                      "patient": "d7ae8ed84264fba61d50045e96206a9b",
+                      "lookup": "cc93e40b00c421a7160ed434f14bfe41"
+                    },
+                    "gold_digits": {
+                      "actor": "1",
+                      "patient": "3",
+                      "lookup": "1"
+                    },
+                    "predicted_digits": {
+                      "actor": "3",
+                      "patient": "0",
+                      "lookup": "2"
+                    },
+                    "gold_names": {
+                      "actor": "Liv",
+                      "patient": "Eva",
+                      "lookup": "Liv"
+                    },
+                    "predicted_names": {
+                      "actor": "Eva",
+                      "patient": "Finn",
+                      "lookup": "Omar"
+                    },
+                    "semantic_category": "other",
+                    "matches_surface_rule": false,
+                    "actor_matches_first": false,
+                    "patient_matches_second": false,
+                    "distractor_choices": 1,
+                    "lookup_correct": false,
+                    "lookup_target_type": "actor"
+                  }
+                ],
+                "pair_category": "other"
+              },
+              "e5d3e61a3938c3a46e2ebbaf70579706": {
+                "case_id_sha256": "02fb31eaf79cba3b0c68f3c3e1a637d212dd4c62c04468f3b640af3be521e527",
+                "members": [
+                  {
+                    "member": 0,
+                    "story": "Finn called Milo.",
+                    "cast_by_digit": [
+                      "Liv",
+                      "Eli",
+                      "Finn",
+                      "Milo"
+                    ],
+                    "display_order": [
+                      "2",
+                      "1",
+                      "0",
+                      "3"
+                    ],
+                    "source_argument_order": [
+                      "Finn",
+                      "Milo"
+                    ],
+                    "item_ids": {
+                      "actor": "a9982bfd02f15c1fc9181fa4e846eac5",
+                      "patient": "ccfbec3056e05efcb1bf25fa5e9b7ab8",
+                      "lookup": "b7a04798cd0be9d4efabeed28d3a487d"
+                    },
+                    "gold_digits": {
+                      "actor": "2",
+                      "patient": "3",
+                      "lookup": "2"
+                    },
+                    "predicted_digits": {
+                      "actor": "3",
+                      "patient": "3",
+                      "lookup": "2"
+                    },
+                    "gold_names": {
+                      "actor": "Finn",
+                      "patient": "Milo",
+                      "lookup": "Finn"
+                    },
+                    "predicted_names": {
+                      "actor": "Milo",
+                      "patient": "Milo",
+                      "lookup": "Finn"
+                    },
+                    "semantic_category": "same_person",
+                    "matches_surface_rule": false,
+                    "actor_matches_first": false,
+                    "patient_matches_second": true,
+                    "distractor_choices": 0,
+                    "lookup_correct": true,
+                    "lookup_target_type": "actor"
+                  },
+                  {
+                    "member": 1,
+                    "story": "Milo called Finn.",
+                    "cast_by_digit": [
+                      "Liv",
+                      "Eli",
+                      "Finn",
+                      "Milo"
+                    ],
+                    "display_order": [
+                      "2",
+                      "1",
+                      "0",
+                      "3"
+                    ],
+                    "source_argument_order": [
+                      "Milo",
+                      "Finn"
+                    ],
+                    "item_ids": {
+                      "actor": "2d9d8bb2e667bea927949ffa5dc1548a",
+                      "patient": "5fa501408c78738153062814b0892ec0",
+                      "lookup": "e613aed5a43af88f4f28e1de3b1b37df"
+                    },
+                    "gold_digits": {
+                      "actor": "3",
+                      "patient": "2",
+                      "lookup": "2"
+                    },
+                    "predicted_digits": {
+                      "actor": "0",
+                      "patient": "0",
+                      "lookup": "2"
+                    },
+                    "gold_names": {
+                      "actor": "Milo",
+                      "patient": "Finn",
+                      "lookup": "Finn"
+                    },
+                    "predicted_names": {
+                      "actor": "Liv",
+                      "patient": "Liv",
+                      "lookup": "Finn"
+                    },
+                    "semantic_category": "same_person",
+                    "matches_surface_rule": false,
+                    "actor_matches_first": false,
+                    "patient_matches_second": false,
+                    "distractor_choices": 2,
+                    "lookup_correct": true,
+                    "lookup_target_type": "patient"
+                  }
+                ],
+                "pair_category": "other"
+              }
+            }
+          },
+          "verified_sha256": {
+            "summary.json": "bb9cdec1a66fd36d7c577143d318c9c3e53ec9e2f4bc85fa0b57068bb389000b",
+            "items.jsonl.gz": "3a89df0117d60f3a8b7f1666d6fe4e35aa3fd8a96165fa3ba45329261b2d51ed",
+            "cases.jsonl.gz": "04977ccfb8c2736436efbab1dc7ffe3da94eff6a79d4b1fb63db1154cfbce3e4"
+          }
+        },
+        "position-s73": {
+          "arm": "position",
+          "seed": 73,
+          "panels": {
+            "active": {
+              "cases": 100,
+              "sentences": {
+                "semantic_correct": {
+                  "count": 11,
+                  "total": 200,
+                  "fraction": 0.055
+                },
+                "fully_reversed": {
+                  "count": 0,
+                  "total": 200,
+                  "fraction": 0.0
+                },
+                "same_person": {
+                  "count": 145,
+                  "total": 200,
+                  "fraction": 0.725
+                },
+                "other": {
+                  "count": 44,
+                  "total": 200,
+                  "fraction": 0.22
+                }
+              },
+              "pairs": {
+                "both_semantic_correct": {
+                  "count": 5,
+                  "total": 100,
+                  "fraction": 0.05
+                },
+                "both_fully_reversed": {
+                  "count": 0,
+                  "total": 100,
+                  "fraction": 0.0
+                },
+                "other": {
+                  "count": 95,
+                  "total": 100,
+                  "fraction": 0.95
+                }
+              },
+              "surface_rule": {
+                "both_role_answers": {
+                  "count": 11,
+                  "total": 200,
+                  "fraction": 0.055
+                },
+                "actor_answer_is_first_mention": {
+                  "count": 72,
+                  "total": 200,
+                  "fraction": 0.36
+                },
+                "patient_answer_is_second_mention": {
+                  "count": 74,
+                  "total": 200,
+                  "fraction": 0.37
+                },
+                "both_members_follow_rule": {
+                  "count": 5,
+                  "total": 100,
+                  "fraction": 0.05
+                }
+              },
+              "distractor_role_answers": {
+                "count": 126,
+                "total": 400,
+                "fraction": 0.315
+              },
+              "lookup": {
+                "count": 77,
+                "total": 200,
+                "fraction": 0.385,
+                "by_target": {
+                  "actor": {
+                    "count": 17,
+                    "total": 36,
+                    "fraction": 0.4722222222222222
+                  },
+                  "patient": {
+                    "count": 17,
+                    "total": 36,
+                    "fraction": 0.4722222222222222
+                  },
+                  "distractor": {
+                    "count": 43,
+                    "total": 128,
+                    "fraction": 0.3359375
+                  }
+                }
+              },
+              "sentence_category_by_lookup_correctness": {
+                "semantic_correct": {
+                  "correct": 3,
+                  "wrong": 8
+                },
+                "fully_reversed": {
+                  "correct": 0,
+                  "wrong": 0
+                },
+                "same_person": {
+                  "correct": 60,
+                  "wrong": 85
+                },
+                "other": {
+                  "correct": 14,
+                  "wrong": 30
+                }
+              }
+            }
+          },
+          "transfer_comparisons": null,
+          "matched_examples": null,
+          "event_examples": {
+            "rule": "Smallest SHA-256(case_id) unconditionally and within each nonempty pair or member category.",
+            "case_count_by_filter": {
+              "unconditional": 100,
+              "both_semantic_correct": 5,
+              "both_fully_reversed": 0,
+              "other": 95,
+              "member_semantic_correct": 6,
+              "member_fully_reversed": 0,
+              "member_same_person": 76,
+              "member_other": 25
+            },
+            "case_id_by_filter": {
+              "unconditional": "e5d3e61a3938c3a46e2ebbaf70579706",
+              "both_semantic_correct": "e5d3e61a3938c3a46e2ebbaf70579706",
+              "both_fully_reversed": null,
+              "other": "fe568418a375d89305df3f00a4f0210e",
+              "member_semantic_correct": "e5d3e61a3938c3a46e2ebbaf70579706",
+              "member_fully_reversed": null,
+              "member_same_person": "fe568418a375d89305df3f00a4f0210e",
+              "member_other": "811a9bd3945f6d9796d9ec5f7dfa099a"
+            },
+            "cases": {
+              "811a9bd3945f6d9796d9ec5f7dfa099a": {
+                "case_id_sha256": "08967ff2ab8a789b07dbd5ce77df20c36bf8ba2c033def9ea96c984d6e0c3d6a",
+                "members": [
+                  {
+                    "member": 0,
+                    "story": "Maya called Kai.",
+                    "cast_by_digit": [
+                      "Finn",
+                      "Kai",
+                      "Zoe",
+                      "Maya"
+                    ],
+                    "display_order": [
+                      "0",
+                      "1",
+                      "3",
+                      "2"
+                    ],
+                    "source_argument_order": [
+                      "Maya",
+                      "Kai"
+                    ],
+                    "item_ids": {
+                      "actor": "a3143180e3342e5fe2c8f89d8c44db68",
+                      "patient": "88fe49dea546df285d42136b756a985d",
+                      "lookup": "e3162bf355d802897ace98b048239c56"
+                    },
+                    "gold_digits": {
+                      "actor": "3",
+                      "patient": "1",
+                      "lookup": "2"
+                    },
+                    "predicted_digits": {
+                      "actor": "2",
+                      "patient": "0",
+                      "lookup": "1"
+                    },
+                    "gold_names": {
+                      "actor": "Maya",
+                      "patient": "Kai",
+                      "lookup": "Zoe"
+                    },
+                    "predicted_names": {
+                      "actor": "Zoe",
+                      "patient": "Finn",
+                      "lookup": "Kai"
+                    },
+                    "semantic_category": "other",
+                    "matches_surface_rule": false,
+                    "actor_matches_first": false,
+                    "patient_matches_second": false,
+                    "distractor_choices": 2,
+                    "lookup_correct": false,
+                    "lookup_target_type": "distractor"
+                  },
+                  {
+                    "member": 1,
+                    "story": "Kai called Maya.",
+                    "cast_by_digit": [
+                      "Finn",
+                      "Kai",
+                      "Zoe",
+                      "Maya"
+                    ],
+                    "display_order": [
+                      "0",
+                      "1",
+                      "3",
+                      "2"
+                    ],
+                    "source_argument_order": [
+                      "Kai",
+                      "Maya"
+                    ],
+                    "item_ids": {
+                      "actor": "7c716a93db5564cf82401ef29778a940",
+                      "patient": "e57daf73a727efbc888e6548bf415484",
+                      "lookup": "06da2cb4560b19799e8a7ff502e46435"
+                    },
+                    "gold_digits": {
+                      "actor": "1",
+                      "patient": "3",
+                      "lookup": "2"
+                    },
+                    "predicted_digits": {
+                      "actor": "0",
+                      "patient": "2",
+                      "lookup": "1"
+                    },
+                    "gold_names": {
+                      "actor": "Kai",
+                      "patient": "Maya",
+                      "lookup": "Zoe"
+                    },
+                    "predicted_names": {
+                      "actor": "Finn",
+                      "patient": "Zoe",
+                      "lookup": "Kai"
+                    },
+                    "semantic_category": "other",
+                    "matches_surface_rule": false,
+                    "actor_matches_first": false,
+                    "patient_matches_second": false,
+                    "distractor_choices": 2,
+                    "lookup_correct": false,
+                    "lookup_target_type": "distractor"
+                  }
+                ],
+                "pair_category": "other"
+              },
+              "e5d3e61a3938c3a46e2ebbaf70579706": {
+                "case_id_sha256": "02fb31eaf79cba3b0c68f3c3e1a637d212dd4c62c04468f3b640af3be521e527",
+                "members": [
+                  {
+                    "member": 0,
+                    "story": "Finn called Milo.",
+                    "cast_by_digit": [
+                      "Liv",
+                      "Eli",
+                      "Finn",
+                      "Milo"
+                    ],
+                    "display_order": [
+                      "2",
+                      "1",
+                      "0",
+                      "3"
+                    ],
+                    "source_argument_order": [
+                      "Finn",
+                      "Milo"
+                    ],
+                    "item_ids": {
+                      "actor": "a9982bfd02f15c1fc9181fa4e846eac5",
+                      "patient": "ccfbec3056e05efcb1bf25fa5e9b7ab8",
+                      "lookup": "b7a04798cd0be9d4efabeed28d3a487d"
+                    },
+                    "gold_digits": {
+                      "actor": "2",
+                      "patient": "3",
+                      "lookup": "2"
+                    },
+                    "predicted_digits": {
+                      "actor": "2",
+                      "patient": "3",
+                      "lookup": "2"
+                    },
+                    "gold_names": {
+                      "actor": "Finn",
+                      "patient": "Milo",
+                      "lookup": "Finn"
+                    },
+                    "predicted_names": {
+                      "actor": "Finn",
+                      "patient": "Milo",
+                      "lookup": "Finn"
+                    },
+                    "semantic_category": "semantic_correct",
+                    "matches_surface_rule": true,
+                    "actor_matches_first": true,
+                    "patient_matches_second": true,
+                    "distractor_choices": 0,
+                    "lookup_correct": true,
+                    "lookup_target_type": "actor"
+                  },
+                  {
+                    "member": 1,
+                    "story": "Milo called Finn.",
+                    "cast_by_digit": [
+                      "Liv",
+                      "Eli",
+                      "Finn",
+                      "Milo"
+                    ],
+                    "display_order": [
+                      "2",
+                      "1",
+                      "0",
+                      "3"
+                    ],
+                    "source_argument_order": [
+                      "Milo",
+                      "Finn"
+                    ],
+                    "item_ids": {
+                      "actor": "2d9d8bb2e667bea927949ffa5dc1548a",
+                      "patient": "5fa501408c78738153062814b0892ec0",
+                      "lookup": "e613aed5a43af88f4f28e1de3b1b37df"
+                    },
+                    "gold_digits": {
+                      "actor": "3",
+                      "patient": "2",
+                      "lookup": "2"
+                    },
+                    "predicted_digits": {
+                      "actor": "3",
+                      "patient": "2",
+                      "lookup": "2"
+                    },
+                    "gold_names": {
+                      "actor": "Milo",
+                      "patient": "Finn",
+                      "lookup": "Finn"
+                    },
+                    "predicted_names": {
+                      "actor": "Milo",
+                      "patient": "Finn",
+                      "lookup": "Finn"
+                    },
+                    "semantic_category": "semantic_correct",
+                    "matches_surface_rule": true,
+                    "actor_matches_first": true,
+                    "patient_matches_second": true,
+                    "distractor_choices": 0,
+                    "lookup_correct": true,
+                    "lookup_target_type": "patient"
+                  }
+                ],
+                "pair_category": "both_semantic_correct"
+              },
+              "fe568418a375d89305df3f00a4f0210e": {
+                "case_id_sha256": "0671125adff22adc5ecf09e3871096ffd987aa7088d270045a69986bc2f38edd",
+                "members": [
+                  {
+                    "member": 0,
+                    "story": "Omar helped Liv.",
+                    "cast_by_digit": [
+                      "Liv",
+                      "Yara",
+                      "Omar",
+                      "Remy"
+                    ],
+                    "display_order": [
+                      "3",
+                      "2",
+                      "1",
+                      "0"
+                    ],
+                    "source_argument_order": [
+                      "Omar",
+                      "Liv"
+                    ],
+                    "item_ids": {
+                      "actor": "21406d3b0600a8ddab097b309c5b98fd",
+                      "patient": "836b1157166f9a2a317bac6ccdc863e5",
+                      "lookup": "39539faab7c048ee03f8fc0c984b990e"
+                    },
+                    "gold_digits": {
+                      "actor": "2",
+                      "patient": "0",
+                      "lookup": "0"
+                    },
+                    "predicted_digits": {
+                      "actor": "2",
+                      "patient": "2",
+                      "lookup": "2"
+                    },
+                    "gold_names": {
+                      "actor": "Omar",
+                      "patient": "Liv",
+                      "lookup": "Liv"
+                    },
+                    "predicted_names": {
+                      "actor": "Omar",
+                      "patient": "Omar",
+                      "lookup": "Omar"
+                    },
+                    "semantic_category": "same_person",
+                    "matches_surface_rule": false,
+                    "actor_matches_first": true,
+                    "patient_matches_second": false,
+                    "distractor_choices": 0,
+                    "lookup_correct": false,
+                    "lookup_target_type": "patient"
+                  },
+                  {
+                    "member": 1,
+                    "story": "Liv helped Omar.",
+                    "cast_by_digit": [
+                      "Liv",
+                      "Yara",
+                      "Omar",
+                      "Remy"
+                    ],
+                    "display_order": [
+                      "3",
+                      "2",
+                      "1",
+                      "0"
+                    ],
+                    "source_argument_order": [
+                      "Liv",
+                      "Omar"
+                    ],
+                    "item_ids": {
+                      "actor": "d9e1e12d21c5270c3be5027eb9757883",
+                      "patient": "02c617e4e396ee771244b841996c248c",
+                      "lookup": "6d1d3832db8d555247024007c3444dcb"
+                    },
+                    "gold_digits": {
+                      "actor": "0",
+                      "patient": "2",
+                      "lookup": "0"
+                    },
+                    "predicted_digits": {
+                      "actor": "2",
+                      "patient": "2",
+                      "lookup": "2"
+                    },
+                    "gold_names": {
+                      "actor": "Liv",
+                      "patient": "Omar",
+                      "lookup": "Liv"
+                    },
+                    "predicted_names": {
+                      "actor": "Omar",
+                      "patient": "Omar",
+                      "lookup": "Omar"
+                    },
+                    "semantic_category": "same_person",
+                    "matches_surface_rule": false,
+                    "actor_matches_first": false,
+                    "patient_matches_second": true,
+                    "distractor_choices": 0,
+                    "lookup_correct": false,
+                    "lookup_target_type": "actor"
+                  }
+                ],
+                "pair_category": "other"
+              }
+            }
+          },
+          "verified_sha256": {
+            "summary.json": "7fc2c332941cabc672c9c4cb14cbac1958e2793fcdd2054dbfb76a31bb71e56a",
+            "items.jsonl.gz": "f9529bc141e67507d045f51701bb1ce9eaa14481e524b576d987779bc8834b67",
+            "cases.jsonl.gz": "5b2bffdf7eadd605bc144e928606c2ec4bdb3539dce42f74eb4766d2ce144463"
+          }
+        }
+      },
+      "decision_sha256": "395e81ae7adc2e1fef9ea03093b535b14a0bc88f2029f0cdd59bf7b37ac0a7f0"
+    },
+    "transfer": {
+      "status": "skipped_by_gate",
+      "runs": null,
+      "decision_sha256": "cc4725c2f55f5f31c455db545960d3a464dbc7451bb60bdd1cc7b55182149a70"
+    }
+  }
+}
