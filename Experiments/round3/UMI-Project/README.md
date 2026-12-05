@@ -4,7 +4,7 @@
 
 ## GitHub 公开版
 
-在本仓库的 Releases 中选择标签 `v0.1-research`，将本轮的最终权重压缩包解压到仓库根目录，即可运行下方推理示例。带优化器的恢复点另行打包。在仓库根目录运行 `python verify_public.py` 可核对公开文件和盲测分数。还原权重后，`python verify_public.py --checkpoints` 可核对模型文件。[公开版校验](../../../verify_public.py)
+本轮的最终权重和含优化器的恢复点同在 `umi-round3-checkpoints.zip`。下载该 ZIP 到 `downloads` 文件夹，从仓库根目录运行 `python verify_public.py --assets ./downloads --restore` 可核验并恢复本轮文件，然后可以运行下文的推理示例。单独运行 `python verify_public.py` 可核对公开文件和盲测分数。三轮全部解包后，可用 `python verify_public.py --checkpoints` 核验全部模型和恢复点。[下载本轮 ZIP](https://github.com/pancyyy83-maker/UMI-Base-0.1/releases/download/v0.1-research/umi-round3-checkpoints.zip) · [公开版校验](../../../verify_public.py)
 
 公开副本将 `Experiments/freeze.json` 和 `Reports/resources.json` 中的个人解释器路径写作 `python`。本目录的 `MANIFEST.sha256` 及既有权重、训练和评分凭据保留原始封存摘要。原冻结记录的 SHA-256 为 `72e805a83c8f09365382a148af16d4fe07025b51f5fe9bad726d64422a5a0145`，公开冻结记录的 SHA-256 为 `2db859ded670589726f80967efbdb6026780981178041373b4bf84bbfc96d7bf`。
 
