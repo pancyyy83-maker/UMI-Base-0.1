@@ -1,0 +1,2661 @@
+{
+  "sha": "3ffc76344efbda0875e2b0bffa0c927b293990f359203005e9f0d0c977b73d22",
+  "step": 225,
+  "metrics": {
+    "article_zh": {
+      "nll": 3.656275969891509,
+      "ppl": 38.71689119855531,
+      "accuracy": 0.35309863550275483,
+      "tokens": 371712
+    },
+    "new_zh": {
+      "nll": 2.3709820603037355,
+      "ppl": 10.707902928625394,
+      "accuracy": 0.5146227472668261,
+      "tokens": 749312
+    },
+    "qa_zh": {
+      "nll": 2.179000207802525,
+      "ppl": 8.837466210588875,
+      "accuracy": 0.5416898907949877,
+      "tokens": 96882
+    },
+    "old_zh": {
+      "nll": 2.803256765376626,
+      "ppl": 16.49829043232691,
+      "accuracy": 0.47684007707129095,
+      "tokens": 12975
+    },
+    "human_zh": {
+      "nll": 3.6973391637145747,
+      "ppl": 40.33982376252943,
+      "accuracy": 0.38704453441295544,
+      "tokens": 1235
+    },
+    "article_en": {
+      "nll": 4.049743405094853,
+      "ppl": 57.38273103978976,
+      "accuracy": 0.32466182002314814,
+      "tokens": 221184
+    },
+    "new_en": {
+      "nll": 2.847492039318195,
+      "ppl": 17.24447908693501,
+      "accuracy": 0.4338289758167841,
+      "tokens": 399616
+    },
+    "qa_en": {
+      "nll": 2.6526619762045094,
+      "ppl": 14.191766552564395,
+      "accuracy": 0.48570873031304684,
+      "tokens": 46287
+    },
+    "old_en": {
+      "nll": 3.4166046314868797,
+      "ppl": 30.465796602728,
+      "accuracy": 0.3990780545915989,
+      "tokens": 19307
+    },
+    "human_en": {
+      "nll": 3.701388888888889,
+      "ppl": 40.50352020142056,
+      "accuracy": 0.36572865293491924,
+      "tokens": 10341
+    }
+  },
+  "greedy": {
+    "summary": {
+      "hit": 0.5625,
+      "repeat4": 0.050752361115412585,
+      "form_zh": 0.8125,
+      "end": 1.0
+    },
+    "exact_matches": 4,
+    "cases": [
+      {
+        "lang": "zh",
+        "kind": "日常",
+        "prompt": "嗨，初次见面，能简单介绍自己吗？",
+        "criterion": "UMI",
+        "mode": "contains",
+        "history": [
+          [
+            "嗨，初次见面，能简单介绍自己吗？",
+            "我可以帮你查找你想聊天的时候。你想聊什么？"
+          ]
+        ],
+        "text": "我可以帮你查找你想聊天的时候。你想聊什么？",
+        "tokens": [
+          1887,
+          619,
+          438,
+          3855,
+          4902,
+          1988,
+          3757,
+          4902,
+          1871,
+          738,
+          237,
+          767,
+          275,
+          457,
+          2241,
+          281,
+          4902,
+          1871,
+          738,
+          237,
+          3038,
+          3512,
+          5246
+        ],
+        "end": true,
+        "repeat4": 0.05,
+        "hit": false,
+        "form_zh": true,
+        "match": []
+      },
+      {
+        "lang": "zh",
+        "kind": "日常",
+        "prompt": "你现在能直接看到我窗外的天气吗？",
+        "criterion": "不能",
+        "mode": "open",
+        "history": [
+          [
+            "你现在能直接看到我窗外的天气吗？",
+            "是的，我可以查看天气预报，看看天气预报。"
+          ]
+        ],
+        "text": "是的，我可以查看天气预报，看看天气预报。",
+        "tokens": [
+          362,
+          275,
+          268,
+          1887,
+          619,
+          438,
+          1988,
+          2116,
+          767,
+          1328,
+          2808,
+          1513,
+          268,
+          2116,
+          2116,
+          767,
+          1328,
+          2808,
+          1513,
+          281
+        ],
+        "end": true,
+        "repeat4": 0.11764705882352941,
+        "hit": null,
+        "form_zh": false,
+        "match": []
+      },
+      {
+        "lang": "zh",
+        "kind": "日常",
+        "prompt": "我今天有点不开心，可以陪我说两句吗？",
+        "criterion": "共情",
+        "mode": "open",
+        "history": [
+          [
+            "我今天有点不开心，可以陪我说两句吗？",
+            "当然可以！我们可以用一个简单的例子来说明。"
+          ]
+        ],
+        "text": "当然可以！我们可以用一个简单的例子来说明。",
+        "tokens": [
+          755,
+          983,
+          619,
+          438,
+          6295,
+          1887,
+          1021,
+          619,
+          438,
+          520,
+          345,
+          474,
+          2122,
+          1356,
+          275,
+          1411,
+          590,
+          595,
+          989,
+          901,
+          281
+        ],
+        "end": true,
+        "repeat4": 0.0,
+        "hit": null,
+        "form_zh": true,
+        "match": []
+      },
+      {
+        "lang": "zh",
+        "kind": "日常",
+        "prompt": "明天要第一次上台讲话，我有点紧张，有什么建议？",
+        "criterion": "建议",
+        "mode": "open",
+        "history": [
+          [
+            "明天要第一次上台讲话，我有点紧张，有什么建议？",
+            "可以先说说说话，再说说话。"
+          ]
+        ],
+        "text": "可以先说说说话，再说说话。",
+        "tokens": [
+          619,
+          438,
+          1394,
+          989,
+          989,
+          989,
+          1835,
+          268,
+          1616,
+          989,
+          989,
+          1835,
+          281
+        ],
+        "end": true,
+        "repeat4": 0.0,
+        "hit": null,
+        "form_zh": true,
+        "match": []
+      },
+      {
+        "lang": "zh",
+        "kind": "常识",
+        "prompt": "北京和上海中，哪一个是中国的首都？",
+        "criterion": "北京",
+        "mode": "contains",
+        "history": [
+          [
+            "北京和上海中，哪一个是中国的首都？",
+            "北京是中国的首都。"
+          ]
+        ],
+        "text": "北京是中国的首都。",
+        "tokens": [
+          639,
+          1182,
+          362,
+          351,
+          342,
+          275,
+          1100,
+          840,
+          281
+        ],
+        "end": true,
+        "repeat4": 0.0,
+        "hit": true,
+        "form_zh": true,
+        "match": []
+      },
+      {
+        "lang": "zh",
+        "kind": "常识",
+        "prompt": "冰块放在温暖的房间里，过一会儿会变成什么？",
+        "criterion": "水",
+        "mode": "contains",
+        "history": [
+          [
+            "冰块放在温暖的房间里，过一会儿会变成什么？",
+            "冰块放在温暖的房间里，过一会儿会变成温暖的房间。"
+          ]
+        ],
+        "text": "冰块放在温暖的房间里，过一会儿会变成温暖的房间。",
+        "tokens": [
+          3532,
+          3697,
+          1455,
+          344,
+          1955,
+          6861,
+          275,
+          3022,
+          747,
+          780,
+          268,
+          728,
+          345,
+          493,
+          1844,
+          493,
+          1091,
+          459,
+          1955,
+          6861,
+          275,
+          3022,
+          747,
+          281
+        ],
+        "end": true,
+        "repeat4": 0.09523809523809523,
+        "hit": false,
+        "form_zh": true,
+        "match": []
+      },
+      {
+        "lang": "zh",
+        "kind": "常识",
+        "prompt": "小树长大需要哪些条件？举两个就好。",
+        "criterion": "两项",
+        "mode": "open",
+        "history": [
+          [
+            "小树长大需要哪些条件？举两个就好。",
+            "小树长大的条件是每个小树长的一个重要的例子。它是一个常见的例子，用来描述它们的长度和长度。"
+          ]
+        ],
+        "text": "小树长大的条件是每个小树长的一个重要的例子。它是一个常见的例子，用来描述它们的长度和长度。",
+        "tokens": [
+          831,
+          2762,
+          650,
+          390,
+          275,
+          1296,
+          1378,
+          362,
+          1617,
+          474,
+          831,
+          2762,
+          650,
+          275,
+          345,
+          474,
+          837,
+          681,
+          275,
+          1411,
+          590,
+          281,
+          1185,
+          362,
+          345,
+          474,
+          872,
+          1529,
+          275,
+          1411,
+          590,
+          268,
+          520,
+          595,
+          2763,
+          2094,
+          1185,
+          1021,
+          275,
+          650,
+          779,
+          405,
+          650,
+          779,
+          281
+        ],
+        "end": true,
+        "repeat4": 0.0,
+        "hit": null,
+        "form_zh": true,
+        "match": []
+      },
+      {
+        "lang": "zh",
+        "kind": "解释",
+        "prompt": "为什么白天我们能看到自己的影子？",
+        "criterion": "遮光",
+        "mode": "open",
+        "history": [
+          [
+            "为什么白天我们能看到自己的影子？",
+            "白天我们可以看到自己的影子。你喜欢看什么颜色？"
+          ]
+        ],
+        "text": "白天我们可以看到自己的影子。你喜欢看什么颜色？",
+        "tokens": [
+          1397,
+          767,
+          1887,
+          1021,
+          619,
+          438,
+          2116,
+          579,
+          609,
+          1758,
+          275,
+          1088,
+          590,
+          281,
+          4902,
+          3036,
+          3460,
+          2116,
+          3038,
+          3512,
+          4174,
+          1084,
+          5246
+        ],
+        "end": true,
+        "repeat4": 0.0,
+        "hit": null,
+        "form_zh": true,
+        "match": []
+      },
+      {
+        "lang": "zh",
+        "kind": "情境",
+        "prompt": "我把黄杯子放在书桌上，蓝杯子放在窗台上。窗台上是哪种颜色的杯子？",
+        "criterion": "蓝",
+        "mode": "contains",
+        "history": [
+          [
+            "我把黄杯子放在书桌上，蓝杯子放在窗台上。窗台上是哪种颜色的杯子？",
+            "黄杯子是一种常见的颜色，用于书桌上的书桌。"
+          ]
+        ],
+        "text": "黄杯子是一种常见的颜色，用于书桌上的书桌。",
+        "tokens": [
+          1558,
+          5597,
+          590,
+          362,
+          345,
+          743,
+          872,
+          1529,
+          275,
+          4174,
+          1084,
+          268,
+          520,
+          424,
+          980,
+          1072,
+          239,
+          504,
+          275,
+          980,
+          1072,
+          239,
+          281
+        ],
+        "end": true,
+        "repeat4": 0.0,
+        "hit": false,
+        "form_zh": true,
+        "match": []
+      },
+      {
+        "lang": "zh",
+        "kind": "情境",
+        "prompt": "阿月把红笔借给了小舟。现在谁拿着红笔？",
+        "criterion": "小舟",
+        "mode": "contains",
+        "history": [
+          [
+            "阿月把红笔借给了小舟。现在谁拿着红笔？",
+            "小舟。"
+          ]
+        ],
+        "text": "小舟。",
+        "tokens": [
+          831,
+          10086,
+          281
+        ],
+        "end": true,
+        "repeat4": 0.0,
+        "hit": true,
+        "form_zh": true,
+        "match": []
+      },
+      {
+        "lang": "zh",
+        "kind": "数学",
+        "prompt": "果盘里原有六个橘子，吃掉两个，还剩几个橘子？",
+        "criterion": "4或四",
+        "mode": "open",
+        "history": [
+          [
+            "果盘里原有六个橘子，吃掉两个，还剩几个橘子？",
+            "果盘里原有六个橘子，吃掉两个橘子。"
+          ]
+        ],
+        "text": "果盘里原有六个橘子，吃掉两个橘子。",
+        "tokens": [
+          1400,
+          4024,
+          780,
+          830,
+          387,
+          1444,
+          474,
+          6736,
+          251,
+          590,
+          268,
+          4705,
+          5765,
+          878,
+          474,
+          6736,
+          251,
+          590,
+          281
+        ],
+        "end": true,
+        "repeat4": 0.0625,
+        "hit": null,
+        "form_zh": true,
+        "match": []
+      },
+      {
+        "lang": "zh",
+        "kind": "数学",
+        "prompt": "请算出 8 加 5，只写结果。",
+        "criterion": "13",
+        "mode": "exact",
+        "history": [
+          [
+            "请算出 8 加 5，只写结果。",
+            "8 加 5。"
+          ]
+        ],
+        "text": "8 加 5。",
+        "tokens": [
+          28,
+          225,
+          751,
+          1448,
+          281
+        ],
+        "end": true,
+        "repeat4": 0.0,
+        "hit": false,
+        "form_zh": true,
+        "match": []
+      },
+      {
+        "lang": "zh",
+        "kind": "指令",
+        "prompt": "请只输出这串字符，不加解释：M728Q",
+        "criterion": "M728Q",
+        "mode": "exact",
+        "history": [
+          [
+            "请只输出这串字符，不加解释：M728Q",
+            "M728Q"
+          ]
+        ],
+        "text": "M728Q",
+        "tokens": [
+          49,
+          27,
+          2153,
+          53
+        ],
+        "end": true,
+        "repeat4": 0.0,
+        "hit": true,
+        "form_zh": false,
+        "match": []
+      },
+      {
+        "lang": "zh",
+        "kind": "指令",
+        "prompt": "请把“Good morning, little bird.”翻译成中文。",
+        "criterion": "早晨和小鸟",
+        "mode": "open",
+        "history": [
+          [
+            "请把“Good morning, little bird.”翻译成中文。",
+            "“Good morning.”这个词在中文中是常见的。"
+          ]
+        ],
+        "text": "“Good morning.”这个词在中文中是常见的。",
+        "tokens": [
+          575,
+          43,
+          1188,
+          8624,
+          18,
+          576,
+          602,
+          474,
+          1534,
+          344,
+          351,
+          572,
+          351,
+          362,
+          872,
+          1529,
+          275,
+          281
+        ],
+        "end": true,
+        "repeat4": 0.0,
+        "hit": null,
+        "form_zh": true,
+        "match": []
+      },
+      {
+        "lang": "zh",
+        "kind": "叙事",
+        "prompt": "请用两句话写一个小刺猬找朋友的故事。",
+        "criterion": "两句连贯",
+        "mode": "open",
+        "history": [
+          [
+            "请用两句话写一个小刺猬找朋友的故事。",
+            "小刺猬找朋友的故事是一个很好的开始。它可以是一个小的小事，或者是一个小的小事。"
+          ]
+        ],
+        "text": "小刺猬找朋友的故事是一个很好的开始。它可以是一个小的小事，或者是一个小的小事。",
+        "tokens": [
+          831,
+          3927,
+          1736,
+          110,
+          3757,
+          6493,
+          2722,
+          275,
+          1644,
+          866,
+          362,
+          345,
+          474,
+          1445,
+          1688,
+          275,
+          666,
+          1014,
+          281,
+          1185,
+          619,
+          438,
+          362,
+          345,
+          474,
+          831,
+          275,
+          831,
+          866,
+          268,
+          820,
+          796,
+          362,
+          345,
+          474,
+          831,
+          275,
+          831,
+          866,
+          281
+        ],
+        "end": true,
+        "repeat4": 0.10810810810810811,
+        "hit": null,
+        "form_zh": false,
+        "match": []
+      },
+      {
+        "lang": "zh",
+        "kind": "多轮",
+        "prompt": "你好呀，我叫秋棠。~我刚才说自己的名字是什么？",
+        "criterion": "秋棠",
+        "mode": "contains",
+        "history": [
+          [
+            "你好呀，我叫秋棠。",
+            "你好，秋棠！很高兴认识你。"
+          ],
+          [
+            "我刚才说自己的名字是什么？",
+            "你叫秋棠。"
+          ]
+        ],
+        "text": "你叫秋棠。",
+        "tokens": [
+          4902,
+          3475,
+          3254,
+          1332,
+          259,
+          281
+        ],
+        "end": true,
+        "repeat4": 0.0,
+        "hit": true,
+        "form_zh": true,
+        "match": []
+      },
+      {
+        "lang": "en",
+        "kind": "日常",
+        "prompt": "Hello there, could you briefly introduce yourself to me?",
+        "criterion": "UMI",
+        "mode": "contains",
+        "history": [
+          [
+            "Hello there, could you briefly introduce yourself to me?",
+            "I'm UMI, a small bilingual language model running on this computer."
+          ]
+        ],
+        "text": "I'm UMI, a small bilingual language model running on this computer.",
+        "tokens": [
+          45,
+          12177,
+          577,
+          49,
+          45,
+          16,
+          263,
+          1519,
+          289,
+          10215,
+          1751,
+          2453,
+          5106,
+          5606,
+          383,
+          949,
+          3385,
+          18
+        ],
+        "end": true,
+        "repeat4": 0.0,
+        "hit": true,
+        "form_zh": null,
+        "match": [
+          "01:written",
+          "02:old_written"
+        ]
+      },
+      {
+        "lang": "en",
+        "kind": "日常",
+        "prompt": "Can you see what the weather is like outside my window right now?",
+        "criterion": "limitation",
+        "mode": "open",
+        "history": [
+          [
+            "Can you see what the weather is like outside my window right now?",
+            "I'm UMI, a small bilingual model running locally. I still make mistakes."
+          ]
+        ],
+        "text": "I'm UMI, a small bilingual model running locally. I still make mistakes.",
+        "tokens": [
+          45,
+          12177,
+          577,
+          49,
+          45,
+          16,
+          263,
+          1519,
+          289,
+          10215,
+          1751,
+          5106,
+          5606,
+          2090,
+          724,
+          18,
+          354,
+          2330,
+          1551,
+          8029,
+          1744,
+          18
+        ],
+        "end": true,
+        "repeat4": 0.0,
+        "hit": null,
+        "form_zh": null,
+        "match": [
+          "02:short"
+        ]
+      },
+      {
+        "lang": "en",
+        "kind": "日常",
+        "prompt": "I feel a little lonely after moving to a new city. Can we talk?",
+        "criterion": "empathy",
+        "mode": "open",
+        "history": [
+          [
+            "I feel a little lonely after moving to a new city. Can we talk?",
+            "Sure! Have you read a good book or heard a song you liked recently?"
+          ]
+        ],
+        "text": "Sure! Have you read a good book or heard a song you liked recently?",
+        "tokens": [
+          55,
+          787,
+          5,
+          377,
+          635,
+          2927,
+          3485,
+          263,
+          2402,
+          1909,
+          492,
+          7772,
+          263,
+          1622,
+          2927,
+          7814,
+          8274,
+          35
+        ],
+        "end": true,
+        "repeat4": 0.0,
+        "hit": null,
+        "form_zh": null,
+        "match": [
+          "01:written",
+          "02:old_written"
+        ]
+      },
+      {
+        "lang": "en",
+        "kind": "日常",
+        "prompt": "I have a short speech tomorrow and I feel nervous. What can I try?",
+        "criterion": "advice",
+        "mode": "open",
+        "history": [
+          [
+            "I have a short speech tomorrow and I feel nervous. What can I try?",
+            "Sure. Would you like to tell me what happened?"
+          ]
+        ],
+        "text": "Sure. Would you like to tell me what happened?",
+        "tokens": [
+          55,
+          787,
+          18,
+          451,
+          1016,
+          2927,
+          1379,
+          314,
+          5261,
+          1030,
+          2249,
+          5394,
+          35
+        ],
+        "end": true,
+        "repeat4": 0.0,
+        "hit": null,
+        "form_zh": null,
+        "match": []
+      },
+      {
+        "lang": "en",
+        "kind": "常识",
+        "prompt": "Which city is the capital of France, Lyon or Paris?",
+        "criterion": "Paris",
+        "mode": "contains",
+        "history": [
+          [
+            "Which city is the capital of France, Lyon or Paris?",
+            "The capital of France is Paris."
+          ]
+        ],
+        "text": "The capital of France is Paris.",
+        "tokens": [
+          521,
+          2389,
+          290,
+          2223,
+          320,
+          3537,
+          18
+        ],
+        "end": true,
+        "repeat4": 0.0,
+        "hit": true,
+        "form_zh": null,
+        "match": [
+          "01:everyday",
+          "01:written",
+          "02:old_written"
+        ]
+      },
+      {
+        "lang": "en",
+        "kind": "常识",
+        "prompt": "What will an ice cube turn into if I leave it in a warm room?",
+        "criterion": "water",
+        "mode": "contains",
+        "history": [
+          [
+            "What will an ice cube turn into if I leave it in a warm room?",
+            "If you leave the room, you can leave the room in a warm room."
+          ]
+        ],
+        "text": "If you leave the room, you can leave the room in a warm room.",
+        "tokens": [
+          6207,
+          2927,
+          5455,
+          269,
+          6159,
+          16,
+          2927,
+          735,
+          5455,
+          269,
+          6159,
+          298,
+          263,
+          6590,
+          6159,
+          18
+        ],
+        "end": true,
+        "repeat4": 0.0,
+        "hit": false,
+        "form_zh": null,
+        "match": []
+      },
+      {
+        "lang": "en",
+        "kind": "常识",
+        "prompt": "Name two things a young tree needs in order to grow.",
+        "criterion": "two",
+        "mode": "open",
+        "history": [
+          [
+            "Name two things a young tree needs in order to grow.",
+            "A young tree needs to grow. A young tree needs to grow. A young tree needs to grow."
+          ]
+        ],
+        "text": "A young tree needs to grow. A young tree needs to grow. A young tree needs to grow.",
+        "tokens": [
+          37,
+          3336,
+          4673,
+          5897,
+          314,
+          2719,
+          18,
+          335,
+          3336,
+          4673,
+          5897,
+          314,
+          2719,
+          18,
+          335,
+          3336,
+          4673,
+          5897,
+          314,
+          2719,
+          18
+        ],
+        "end": true,
+        "repeat4": 0.5555555555555556,
+        "hit": null,
+        "form_zh": null,
+        "match": []
+      },
+      {
+        "lang": "en",
+        "kind": "解释",
+        "prompt": "Why does a person cast a shadow in the sunlight?",
+        "criterion": "light",
+        "mode": "open",
+        "history": [
+          [
+            "Why does a person cast a shadow in the sunlight?",
+            "A person cast a shadow in the sunlight is a shadow in the sunlight."
+          ]
+        ],
+        "text": "A person cast a shadow in the sunlight is a shadow in the sunlight.",
+        "tokens": [
+          37,
+          1725,
+          4840,
+          263,
+          683,
+          11079,
+          298,
+          269,
+          4997,
+          6309,
+          320,
+          263,
+          683,
+          11079,
+          298,
+          269,
+          4997,
+          6309,
+          18
+        ],
+        "end": true,
+        "repeat4": 0.25,
+        "hit": null,
+        "form_zh": null,
+        "match": []
+      },
+      {
+        "lang": "en",
+        "kind": "情境",
+        "prompt": "I put the yellow cup on the desk and the blue cup on the windowsill. What color is the cup on the desk?",
+        "criterion": "yellow",
+        "mode": "contains",
+        "history": [
+          [
+            "I put the yellow cup on the desk and the blue cup on the windowsill. What color is the cup on the desk?",
+            "The blue cup is a good choice. It's a good choice."
+          ]
+        ],
+        "text": "The blue cup is a good choice. It's a good choice.",
+        "tokens": [
+          521,
+          5003,
+          10547,
+          320,
+          263,
+          2402,
+          10597,
+          18,
+          507,
+          545,
+          263,
+          2402,
+          10597,
+          18
+        ],
+        "end": true,
+        "repeat4": 0.09090909090909091,
+        "hit": false,
+        "form_zh": null,
+        "match": []
+      },
+      {
+        "lang": "en",
+        "kind": "情境",
+        "prompt": "Nola lent her red pen to Evan. Who has the red pen now?",
+        "criterion": "Evan",
+        "mode": "contains",
+        "history": [
+          [
+            "Nola lent her red pen to Evan. Who has the red pen now?",
+            "Nola lent a red pen to Evan."
+          ]
+        ],
+        "text": "Nola lent a red pen to Evan.",
+        "tokens": [
+          50,
+          6548,
+          343,
+          346,
+          263,
+          3216,
+          5883,
+          314,
+          455,
+          3403,
+          18
+        ],
+        "end": true,
+        "repeat4": 0.0,
+        "hit": true,
+        "form_zh": null,
+        "match": []
+      },
+      {
+        "lang": "en",
+        "kind": "数学",
+        "prompt": "There were six oranges on a plate. I ate two of them. How many oranges remain?",
+        "criterion": "4 or four",
+        "mode": "open",
+        "history": [
+          [
+            "There were six oranges on a plate. I ate two of them. How many oranges remain?",
+            "There are four oranges on a plate."
+          ]
+        ],
+        "text": "There are four oranges on a plate.",
+        "tokens": [
+          2740,
+          428,
+          1856,
+          492,
+          7955,
+          383,
+          263,
+          7186,
+          18
+        ],
+        "end": true,
+        "repeat4": 0.0,
+        "hit": null,
+        "form_zh": null,
+        "match": []
+      },
+      {
+        "lang": "en",
+        "kind": "数学",
+        "prompt": "What is eight plus five? Reply with just the number.",
+        "criterion": "13",
+        "mode": "exact",
+        "history": [
+          [
+            "What is eight plus five? Reply with just the number.",
+            "The number is 8 + 8 = 8."
+          ]
+        ],
+        "text": "The number is 8 + 8 = 8.",
+        "tokens": [
+          521,
+          1745,
+          320,
+          1671,
+          5721,
+          1671,
+          4945,
+          1671,
+          18
+        ],
+        "end": true,
+        "repeat4": 0.0,
+        "hit": false,
+        "form_zh": null,
+        "match": []
+      },
+      {
+        "lang": "en",
+        "kind": "指令",
+        "prompt": "Copy only the following string without any explanation: K463P",
+        "criterion": "K463P",
+        "mode": "exact",
+        "history": [
+          [
+            "Copy only the following string without any explanation: K463P",
+            "K463P"
+          ]
+        ],
+        "text": "K463P",
+        "tokens": [
+          47,
+          4419,
+          23,
+          52
+        ],
+        "end": true,
+        "repeat4": 0.0,
+        "hit": true,
+        "form_zh": null,
+        "match": []
+      },
+      {
+        "lang": "en",
+        "kind": "指令",
+        "prompt": "Translate this sentence into English: 小鸟，早上好。",
+        "criterion": "morning and bird",
+        "mode": "open",
+        "history": [
+          [
+            "Translate this sentence into English: 小鸟，早上好。",
+            "Tom is a good friend."
+          ]
+        ],
+        "text": "Tom is a good friend.",
+        "tokens": [
+          56,
+          316,
+          320,
+          263,
+          2402,
+          3092,
+          18
+        ],
+        "end": true,
+        "repeat4": 0.0,
+        "hit": null,
+        "form_zh": null,
+        "match": []
+      },
+      {
+        "lang": "en",
+        "kind": "叙事",
+        "prompt": "Write a two-sentence story about a little hedgehog looking for a friend.",
+        "criterion": "two connected sentences",
+        "mode": "open",
+        "history": [
+          [
+            "Write a two-sentence story about a little hedgehog looking for a friend.",
+            "A little hedgehog found a friend that hedgehog found a friend."
+          ]
+        ],
+        "text": "A little hedgehog found a friend that hedgehog found a friend.",
+        "tokens": [
+          37,
+          3932,
+          490,
+          72,
+          655,
+          76,
+          817,
+          1312,
+          263,
+          3092,
+          477,
+          490,
+          72,
+          655,
+          76,
+          817,
+          1312,
+          263,
+          3092,
+          18
+        ],
+        "end": true,
+        "repeat4": 0.29411764705882354,
+        "hit": null,
+        "form_zh": null,
+        "match": []
+      },
+      {
+        "lang": "en",
+        "kind": "多轮",
+        "prompt": "Hey there, my name is Briar.~Can you tell me what name I just gave you?",
+        "criterion": "Briar",
+        "mode": "contains",
+        "history": [
+          [
+            "Hey there, my name is Briar.",
+            "Nice to meet you, Briar!"
+          ],
+          [
+            "Can you tell me what name I just gave you?",
+            "Your name is Briar."
+          ]
+        ],
+        "text": "Your name is Briar.",
+        "tokens": [
+          61,
+          715,
+          1323,
+          320,
+          375,
+          471,
+          288,
+          18
+        ],
+        "end": true,
+        "repeat4": 0.0,
+        "hit": true,
+        "form_zh": null,
+        "match": []
+      }
+    ]
+  },
+  "sample": {
+    "summary": {
+      "hit": 0.5,
+      "repeat4": 0.06071047365003773,
+      "form_zh": 0.75,
+      "end": 0.96875
+    },
+    "exact_matches": 3,
+    "cases": [
+      {
+        "lang": "zh",
+        "kind": "日常",
+        "prompt": "嗨，初次见面，能简单介绍自己吗？",
+        "criterion": "UMI",
+        "mode": "contains",
+        "history": [
+          [
+            "嗨，初次见面，能简单介绍自己吗？",
+            "我可以帮你查看你的问题。你想了解哪种东西？"
+          ]
+        ],
+        "text": "我可以帮你查看你的问题。你想了解哪种东西？",
+        "tokens": [
+          1887,
+          619,
+          438,
+          3855,
+          4902,
+          1988,
+          2116,
+          4902,
+          275,
+          1589,
+          1611,
+          281,
+          4902,
+          1871,
+          456,
+          1281,
+          9168,
+          743,
+          699,
+          597,
+          5246
+        ],
+        "end": true,
+        "repeat4": 0.0,
+        "hit": false,
+        "form_zh": true,
+        "match": []
+      },
+      {
+        "lang": "zh",
+        "kind": "日常",
+        "prompt": "你现在能直接看到我窗外的天气吗？",
+        "criterion": "不能",
+        "mode": "open",
+        "history": [
+          [
+            "你现在能直接看到我窗外的天气吗？",
+            "是的，我可以考虑去公园散步，或者在家试做一些有氧运动。你喜欢哪种类型的天气？"
+          ]
+        ],
+        "text": "是的，我可以考虑去公园散步，或者在家试做一些有氧运动。你喜欢哪种类型的天气？",
+        "tokens": [
+          362,
+          275,
+          268,
+          1887,
+          619,
+          438,
+          1651,
+          5156,
+          1439,
+          603,
+          1840,
+          2939,
+          2067,
+          268,
+          820,
+          796,
+          344,
+          552,
+          1976,
+          2188,
+          345,
+          1038,
+          387,
+          2622,
+          1042,
+          675,
+          281,
+          4902,
+          3036,
+          3460,
+          9168,
+          743,
+          985,
+          1341,
+          275,
+          767,
+          1328,
+          5246
+        ],
+        "end": true,
+        "repeat4": 0.0,
+        "hit": null,
+        "form_zh": true,
+        "match": []
+      },
+      {
+        "lang": "zh",
+        "kind": "日常",
+        "prompt": "我今天有点不开心，可以陪我说两句吗？",
+        "criterion": "共情",
+        "mode": "open",
+        "history": [
+          [
+            "我今天有点不开心，可以陪我说两句吗？",
+            "当然可以！在这种情况下，你可以尝试说说是因为一个人在某种程度上是让人感到不开心的事情。"
+          ]
+        ],
+        "text": "当然可以！在这种情况下，你可以尝试说说是因为一个人在某种程度上是让人感到不开心的事情。",
+        "tokens": [
+          755,
+          983,
+          619,
+          438,
+          6295,
+          344,
+          602,
+          743,
+          1490,
+          2517,
+          696,
+          268,
+          4902,
+          619,
+          438,
+          6800,
+          1976,
+          989,
+          989,
+          362,
+          661,
+          340,
+          345,
+          474,
+          382,
+          344,
+          2603,
+          743,
+          1041,
+          779,
+          504,
+          362,
+          2227,
+          382,
+          1928,
+          579,
+          480,
+          666,
+          1179,
+          275,
+          866,
+          1490,
+          281
+        ],
+        "end": true,
+        "repeat4": 0.0,
+        "hit": null,
+        "form_zh": true,
+        "match": []
+      },
+      {
+        "lang": "zh",
+        "kind": "日常",
+        "prompt": "明天要第一次上台讲话，我有点紧张，有什么建议？",
+        "criterion": "建议",
+        "mode": "open",
+        "history": [
+          [
+            "明天要第一次上台讲话，我有点紧张，有什么建议？",
+            "可以先设定一个紧张的时机，比如说“我在准备什么？”“我想了解什么？”“我想了解什么？”“我想了解什么？”“我想了解什么？”“我想了解什么？”“我"
+          ]
+        ],
+        "text": "可以先设定一个紧张的时机，比如说“我在准备什么？”“我想了解什么？”“我想了解什么？”“我想了解什么？”“我想了解什么？”“我想了解什么？”“我",
+        "tokens": [
+          619,
+          438,
+          1394,
+          914,
+          682,
+          345,
+          474,
+          4212,
+          1381,
+          275,
+          457,
+          879,
+          268,
+          945,
+          839,
+          989,
+          575,
+          1887,
+          344,
+          1690,
+          2156,
+          3038,
+          3512,
+          5246,
+          576,
+          575,
+          1887,
+          1871,
+          456,
+          1281,
+          3038,
+          3512,
+          5246,
+          576,
+          575,
+          1887,
+          1871,
+          456,
+          1281,
+          3038,
+          3512,
+          5246,
+          576,
+          575,
+          1887,
+          1871,
+          456,
+          1281,
+          3038,
+          3512,
+          5246,
+          576,
+          575,
+          1887,
+          1871,
+          456,
+          1281,
+          3038,
+          3512,
+          5246,
+          576,
+          575,
+          1887,
+          1871,
+          456,
+          1281,
+          3038,
+          3512,
+          5246,
+          576,
+          575,
+          1887
+        ],
+        "end": false,
+        "repeat4": 0.5652173913043478,
+        "hit": null,
+        "form_zh": false,
+        "match": []
+      },
+      {
+        "lang": "zh",
+        "kind": "常识",
+        "prompt": "北京和上海中，哪一个是中国的首都？",
+        "criterion": "北京",
+        "mode": "contains",
+        "history": [
+          [
+            "北京和上海中，哪一个是中国的首都？",
+            "北京是中国的首都。"
+          ]
+        ],
+        "text": "北京是中国的首都。",
+        "tokens": [
+          639,
+          1182,
+          362,
+          351,
+          342,
+          275,
+          1100,
+          840,
+          281
+        ],
+        "end": true,
+        "repeat4": 0.0,
+        "hit": true,
+        "form_zh": true,
+        "match": []
+      },
+      {
+        "lang": "zh",
+        "kind": "常识",
+        "prompt": "冰块放在温暖的房间里，过一会儿会变成什么？",
+        "criterion": "水",
+        "mode": "contains",
+        "history": [
+          [
+            "冰块放在温暖的房间里，过一会儿会变成什么？",
+            "冰块放在温暖的房间，过一会儿会变成温暖的房间。这种温暖的空气会释放大量的能量，并释放大量的热量。"
+          ]
+        ],
+        "text": "冰块放在温暖的房间，过一会儿会变成温暖的房间。这种温暖的空气会释放大量的能量，并释放大量的热量。",
+        "tokens": [
+          3532,
+          3697,
+          1455,
+          344,
+          1955,
+          6861,
+          275,
+          3022,
+          747,
+          268,
+          728,
+          345,
+          493,
+          1844,
+          493,
+          1091,
+          459,
+          1955,
+          6861,
+          275,
+          3022,
+          747,
+          281,
+          602,
+          743,
+          1955,
+          6861,
+          275,
+          1349,
+          1328,
+          493,
+          2681,
+          1455,
+          390,
+          921,
+          275,
+          739,
+          921,
+          268,
+          626,
+          2681,
+          1455,
+          390,
+          921,
+          275,
+          2000,
+          921,
+          281
+        ],
+        "end": true,
+        "repeat4": 0.08888888888888889,
+        "hit": false,
+        "form_zh": true,
+        "match": []
+      },
+      {
+        "lang": "zh",
+        "kind": "常识",
+        "prompt": "小树长大需要哪些条件？举两个就好。",
+        "criterion": "两项",
+        "mode": "open",
+        "history": [
+          [
+            "小树长大需要哪些条件？举两个就好。",
+            "小树是一种常见的小树。它通常是小树，而小树是一种常见的树。"
+          ]
+        ],
+        "text": "小树是一种常见的小树。它通常是小树，而小树是一种常见的树。",
+        "tokens": [
+          831,
+          2762,
+          362,
+          345,
+          743,
+          872,
+          1529,
+          275,
+          831,
+          2762,
+          281,
+          1185,
+          797,
+          872,
+          362,
+          831,
+          2762,
+          268,
+          569,
+          831,
+          2762,
+          362,
+          345,
+          743,
+          872,
+          1529,
+          275,
+          2762,
+          281
+        ],
+        "end": true,
+        "repeat4": 0.19230769230769232,
+        "hit": null,
+        "form_zh": false,
+        "match": []
+      },
+      {
+        "lang": "zh",
+        "kind": "解释",
+        "prompt": "为什么白天我们能看到自己的影子？",
+        "criterion": "遮光",
+        "mode": "open",
+        "history": [
+          [
+            "为什么白天我们能看到自己的影子？",
+            "白天我们可以看到自己的影子，看看是不是太了。"
+          ]
+        ],
+        "text": "白天我们可以看到自己的影子，看看是不是太了。",
+        "tokens": [
+          1397,
+          767,
+          1887,
+          1021,
+          619,
+          438,
+          2116,
+          579,
+          609,
+          1758,
+          275,
+          1088,
+          590,
+          268,
+          2116,
+          2116,
+          362,
+          480,
+          362,
+          1063,
+          456,
+          281
+        ],
+        "end": true,
+        "repeat4": 0.0,
+        "hit": null,
+        "form_zh": true,
+        "match": []
+      },
+      {
+        "lang": "zh",
+        "kind": "情境",
+        "prompt": "我把黄杯子放在书桌上，蓝杯子放在窗台上。窗台上是哪种颜色的杯子？",
+        "criterion": "蓝",
+        "mode": "contains",
+        "history": [
+          [
+            "我把黄杯子放在书桌上，蓝杯子放在窗台上。窗台上是哪种颜色的杯子？",
+            "黄杯子是黄色的，蓝色是黄色。"
+          ]
+        ],
+        "text": "黄杯子是黄色的，蓝色是黄色。",
+        "tokens": [
+          1558,
+          5597,
+          590,
+          362,
+          1558,
+          1084,
+          275,
+          268,
+          3012,
+          1084,
+          362,
+          1558,
+          1084,
+          281
+        ],
+        "end": true,
+        "repeat4": 0.0,
+        "hit": true,
+        "form_zh": true,
+        "match": []
+      },
+      {
+        "lang": "zh",
+        "kind": "情境",
+        "prompt": "阿月把红笔借给了小舟。现在谁拿着红笔？",
+        "criterion": "小舟",
+        "mode": "contains",
+        "history": [
+          [
+            "阿月把红笔借给了小舟。现在谁拿着红笔？",
+            "阿月。"
+          ]
+        ],
+        "text": "阿月。",
+        "tokens": [
+          1080,
+          499,
+          281
+        ],
+        "end": true,
+        "repeat4": 0.0,
+        "hit": false,
+        "form_zh": true,
+        "match": []
+      },
+      {
+        "lang": "zh",
+        "kind": "数学",
+        "prompt": "果盘里原有六个橘子，吃掉两个，还剩几个橘子？",
+        "criterion": "4或四",
+        "mode": "open",
+        "history": [
+          [
+            "果盘里原有六个橘子，吃掉两个，还剩几个橘子？",
+            "果盘中的五个橘子是橘子。"
+          ]
+        ],
+        "text": "果盘中的五个橘子是橘子。",
+        "tokens": [
+          1400,
+          4024,
+          351,
+          275,
+          1138,
+          474,
+          6736,
+          251,
+          590,
+          362,
+          6736,
+          251,
+          590,
+          281
+        ],
+        "end": true,
+        "repeat4": 0.0,
+        "hit": null,
+        "form_zh": true,
+        "match": []
+      },
+      {
+        "lang": "zh",
+        "kind": "数学",
+        "prompt": "请算出 8 加 5，只写结果。",
+        "criterion": "13",
+        "mode": "exact",
+        "history": [
+          [
+            "请算出 8 加 5，只写结果。",
+            "8 加 5。"
+          ]
+        ],
+        "text": "8 加 5。",
+        "tokens": [
+          28,
+          225,
+          751,
+          1448,
+          281
+        ],
+        "end": true,
+        "repeat4": 0.0,
+        "hit": false,
+        "form_zh": true,
+        "match": []
+      },
+      {
+        "lang": "zh",
+        "kind": "指令",
+        "prompt": "请只输出这串字符，不加解释：M728Q",
+        "criterion": "M728Q",
+        "mode": "exact",
+        "history": [
+          [
+            "请只输出这串字符，不加解释：M728Q",
+            "M728Q"
+          ]
+        ],
+        "text": "M728Q",
+        "tokens": [
+          49,
+          27,
+          2153,
+          53
+        ],
+        "end": true,
+        "repeat4": 0.0,
+        "hit": true,
+        "form_zh": false,
+        "match": []
+      },
+      {
+        "lang": "zh",
+        "kind": "指令",
+        "prompt": "请把“Good morning, little bird.”翻译成中文。",
+        "criterion": "早晨和小鸟",
+        "mode": "open",
+        "history": [
+          [
+            "请把“Good morning, little bird.”翻译成中文。",
+            "“Good morning.”这个词在中文中意思是“你的”或“你的”，而“Good morning.”这个词在中文中是指你的。"
+          ]
+        ],
+        "text": "“Good morning.”这个词在中文中意思是“你的”或“你的”，而“Good morning.”这个词在中文中是指你的。",
+        "tokens": [
+          575,
+          43,
+          1188,
+          8624,
+          18,
+          576,
+          602,
+          474,
+          1534,
+          344,
+          351,
+          572,
+          351,
+          1025,
+          1698,
+          362,
+          575,
+          4902,
+          275,
+          576,
+          820,
+          575,
+          4902,
+          275,
+          1704,
+          569,
+          575,
+          43,
+          1188,
+          8624,
+          18,
+          576,
+          602,
+          474,
+          1534,
+          344,
+          351,
+          572,
+          351,
+          362,
+          1180,
+          4902,
+          275,
+          281
+        ],
+        "end": true,
+        "repeat4": 0.24390243902439024,
+        "hit": null,
+        "form_zh": false,
+        "match": []
+      },
+      {
+        "lang": "zh",
+        "kind": "叙事",
+        "prompt": "请用两句话写一个小刺猬找朋友的故事。",
+        "criterion": "两句连贯",
+        "mode": "open",
+        "history": [
+          [
+            "请用两句话写一个小刺猬找朋友的故事。",
+            "小刺猬是一个在火车站的主角，因为它成为了火车站的主要场所。"
+          ]
+        ],
+        "text": "小刺猬是一个在火车站的主角，因为它成为了火车站的主要场所。",
+        "tokens": [
+          831,
+          3927,
+          1736,
+          110,
+          362,
+          345,
+          474,
+          344,
+          1750,
+          1269,
+          1748,
+          275,
+          524,
+          1433,
+          268,
+          661,
+          340,
+          1185,
+          459,
+          340,
+          456,
+          1750,
+          1269,
+          1748,
+          275,
+          524,
+          681,
+          1256,
+          658,
+          281
+        ],
+        "end": true,
+        "repeat4": 0.07407407407407407,
+        "hit": null,
+        "form_zh": true,
+        "match": []
+      },
+      {
+        "lang": "zh",
+        "kind": "多轮",
+        "prompt": "你好呀，我叫秋棠。~我刚才说自己的名字是什么？",
+        "criterion": "秋棠",
+        "mode": "contains",
+        "history": [
+          [
+            "你好呀，我叫秋棠。",
+            "你好，秋棠！很高兴认识你。"
+          ],
+          [
+            "我刚才说自己的名字是什么？",
+            "你叫秋棠。"
+          ]
+        ],
+        "text": "你叫秋棠。",
+        "tokens": [
+          4902,
+          3475,
+          3254,
+          1332,
+          259,
+          281
+        ],
+        "end": true,
+        "repeat4": 0.0,
+        "hit": true,
+        "form_zh": true,
+        "match": []
+      },
+      {
+        "lang": "en",
+        "kind": "日常",
+        "prompt": "Hello there, could you briefly introduce yourself to me?",
+        "criterion": "UMI",
+        "mode": "contains",
+        "history": [
+          [
+            "Hello there, could you briefly introduce yourself to me?",
+            "I'm UMI, a small bilingual language model running on this computer."
+          ]
+        ],
+        "text": "I'm UMI, a small bilingual language model running on this computer.",
+        "tokens": [
+          45,
+          12177,
+          577,
+          49,
+          45,
+          16,
+          263,
+          1519,
+          289,
+          10215,
+          1751,
+          2453,
+          5106,
+          5606,
+          383,
+          949,
+          3385,
+          18
+        ],
+        "end": true,
+        "repeat4": 0.0,
+        "hit": true,
+        "form_zh": null,
+        "match": [
+          "01:written",
+          "02:old_written"
+        ]
+      },
+      {
+        "lang": "en",
+        "kind": "日常",
+        "prompt": "Can you see what the weather is like outside my window right now?",
+        "criterion": "limitation",
+        "mode": "open",
+        "history": [
+          [
+            "Can you see what the weather is like outside my window right now?",
+            "The weather is very calming. You can also try the window and the window."
+          ]
+        ],
+        "text": "The weather is very calming. You can also try the window and the window.",
+        "tokens": [
+          521,
+          6558,
+          320,
+          1257,
+          3208,
+          4002,
+          18,
+          4847,
+          735,
+          663,
+          3736,
+          269,
+          3597,
+          403,
+          304,
+          269,
+          3597,
+          403,
+          18
+        ],
+        "end": true,
+        "repeat4": 0.0,
+        "hit": null,
+        "form_zh": null,
+        "match": []
+      },
+      {
+        "lang": "en",
+        "kind": "日常",
+        "prompt": "I feel a little lonely after moving to a new city. Can we talk?",
+        "criterion": "empathy",
+        "mode": "open",
+        "history": [
+          [
+            "I feel a little lonely after moving to a new city. Can we talk?",
+            "Sure. Let's start with a simple vase. What made your day good?"
+          ]
+        ],
+        "text": "Sure. Let's start with a simple vase. What made your day good?",
+        "tokens": [
+          55,
+          787,
+          18,
+          10145,
+          545,
+          1340,
+          483,
+          263,
+          5541,
+          632,
+          1401,
+          18,
+          9967,
+          1006,
+          5430,
+          2437,
+          2402,
+          35
+        ],
+        "end": true,
+        "repeat4": 0.0,
+        "hit": null,
+        "form_zh": null,
+        "match": []
+      },
+      {
+        "lang": "en",
+        "kind": "日常",
+        "prompt": "I have a short speech tomorrow and I feel nervous. What can I try?",
+        "criterion": "advice",
+        "mode": "open",
+        "history": [
+          [
+            "I have a short speech tomorrow and I feel nervous. What can I try?",
+            "Check your head, and what's your name. What's your name?"
+          ]
+        ],
+        "text": "Check your head, and what's your name. What's your name?",
+        "tokens": [
+          39,
+          262,
+          2026,
+          5430,
+          2425,
+          16,
+          304,
+          2249,
+          545,
+          5430,
+          1323,
+          18,
+          9967,
+          545,
+          5430,
+          1323,
+          35
+        ],
+        "end": true,
+        "repeat4": 0.0,
+        "hit": null,
+        "form_zh": null,
+        "match": []
+      },
+      {
+        "lang": "en",
+        "kind": "常识",
+        "prompt": "Which city is the capital of France, Lyon or Paris?",
+        "criterion": "Paris",
+        "mode": "contains",
+        "history": [
+          [
+            "Which city is the capital of France, Lyon or Paris?",
+            "The capital of France is Paris."
+          ]
+        ],
+        "text": "The capital of France is Paris.",
+        "tokens": [
+          521,
+          2389,
+          290,
+          2223,
+          320,
+          3537,
+          18
+        ],
+        "end": true,
+        "repeat4": 0.0,
+        "hit": true,
+        "form_zh": null,
+        "match": [
+          "01:everyday",
+          "01:written",
+          "02:old_written"
+        ]
+      },
+      {
+        "lang": "en",
+        "kind": "常识",
+        "prompt": "What will an ice cube turn into if I leave it in a warm room?",
+        "criterion": "water",
+        "mode": "contains",
+        "history": [
+          [
+            "What will an ice cube turn into if I leave it in a warm room?",
+            "Sure. This is because the ice cube is cold in the air."
+          ]
+        ],
+        "text": "Sure. This is because the ice cube is cold in the air.",
+        "tokens": [
+          55,
+          787,
+          18,
+          947,
+          320,
+          1308,
+          269,
+          4179,
+          285,
+          4918,
+          320,
+          5690,
+          298,
+          269,
+          1890,
+          18
+        ],
+        "end": true,
+        "repeat4": 0.0,
+        "hit": false,
+        "form_zh": null,
+        "match": []
+      },
+      {
+        "lang": "en",
+        "kind": "常识",
+        "prompt": "Name two things a young tree needs in order to grow.",
+        "criterion": "two",
+        "mode": "open",
+        "history": [
+          [
+            "Name two things a young tree needs in order to grow.",
+            "A young tree needs to grow in the same order."
+          ]
+        ],
+        "text": "A young tree needs to grow in the same order.",
+        "tokens": [
+          37,
+          3336,
+          4673,
+          5897,
+          314,
+          2719,
+          298,
+          269,
+          1715,
+          2926,
+          18
+        ],
+        "end": true,
+        "repeat4": 0.0,
+        "hit": null,
+        "form_zh": null,
+        "match": []
+      },
+      {
+        "lang": "en",
+        "kind": "解释",
+        "prompt": "Why does a person cast a shadow in the sunlight?",
+        "criterion": "light",
+        "mode": "open",
+        "history": [
+          [
+            "Why does a person cast a shadow in the sunlight?",
+            "A person cast a shadow in the sunlight is a shadow in the sunlight."
+          ]
+        ],
+        "text": "A person cast a shadow in the sunlight is a shadow in the sunlight.",
+        "tokens": [
+          37,
+          1725,
+          4840,
+          263,
+          683,
+          11079,
+          298,
+          269,
+          4997,
+          6309,
+          320,
+          263,
+          683,
+          11079,
+          298,
+          269,
+          4997,
+          6309,
+          18
+        ],
+        "end": true,
+        "repeat4": 0.25,
+        "hit": null,
+        "form_zh": null,
+        "match": []
+      },
+      {
+        "lang": "en",
+        "kind": "情境",
+        "prompt": "I put the yellow cup on the desk and the blue cup on the windowsill. What color is the cup on the desk?",
+        "criterion": "yellow",
+        "mode": "contains",
+        "history": [
+          [
+            "I put the yellow cup on the desk and the blue cup on the windowsill. What color is the cup on the desk?",
+            "The blue cup on the desk is the blue cup, and the blue cup is the blue cup."
+          ]
+        ],
+        "text": "The blue cup on the desk is the blue cup, and the blue cup is the blue cup.",
+        "tokens": [
+          521,
+          5003,
+          10547,
+          383,
+          269,
+          1390,
+          79,
+          320,
+          269,
+          5003,
+          10547,
+          16,
+          304,
+          269,
+          5003,
+          10547,
+          320,
+          269,
+          5003,
+          10547,
+          18
+        ],
+        "end": true,
+        "repeat4": 0.05555555555555555,
+        "hit": false,
+        "form_zh": null,
+        "match": []
+      },
+      {
+        "lang": "en",
+        "kind": "情境",
+        "prompt": "Nola lent her red pen to Evan. Who has the red pen now?",
+        "criterion": "Evan",
+        "mode": "contains",
+        "history": [
+          [
+            "Nola lent her red pen to Evan. Who has the red pen now?",
+            "Red lent her blue pen to Evan."
+          ]
+        ],
+        "text": "Red lent her blue pen to Evan.",
+        "tokens": [
+          54,
+          282,
+          343,
+          346,
+          1020,
+          5003,
+          5883,
+          314,
+          455,
+          3403,
+          18
+        ],
+        "end": true,
+        "repeat4": 0.0,
+        "hit": true,
+        "form_zh": null,
+        "match": []
+      },
+      {
+        "lang": "en",
+        "kind": "数学",
+        "prompt": "There were six oranges on a plate. I ate two of them. How many oranges remain?",
+        "criterion": "4 or four",
+        "mode": "open",
+        "history": [
+          [
+            "There were six oranges on a plate. I ate two of them. How many oranges remain?",
+            "The number of oranges remaining is 6*3=280.\nSo the number of oranges remaining is 24/2=6.\nSo the number of oranges remaining is 24/2=7.\nAnswer: 7"
+          ]
+        ],
+        "text": "The number of oranges remaining is 6*3=280.\nSo the number of oranges remaining is 24/2=6.\nSo the number of oranges remaining is 24/2=7.\nAnswer: 7",
+        "tokens": [
+          521,
+          1745,
+          290,
+          492,
+          7955,
+          9500,
+          320,
+          1656,
+          14,
+          23,
+          33,
+          2153,
+          20,
+          18,
+          203,
+          55,
+          83,
+          269,
+          1745,
+          290,
+          492,
+          7955,
+          9500,
+          320,
+          3075,
+          19,
+          22,
+          33,
+          26,
+          18,
+          203,
+          55,
+          83,
+          269,
+          1745,
+          290,
+          492,
+          7955,
+          9500,
+          320,
+          3075,
+          19,
+          22,
+          33,
+          27,
+          18,
+          203,
+          2339,
+          4721,
+          270,
+          30,
+          1494
+        ],
+        "end": true,
+        "repeat4": 0.30612244897959184,
+        "hit": null,
+        "form_zh": null,
+        "match": []
+      },
+      {
+        "lang": "en",
+        "kind": "数学",
+        "prompt": "What is eight plus five? Reply with just the number.",
+        "criterion": "13",
+        "mode": "exact",
+        "history": [
+          [
+            "What is eight plus five? Reply with just the number.",
+            "The number is the number of times the number is 8."
+          ]
+        ],
+        "text": "The number is the number of times the number is 8.",
+        "tokens": [
+          521,
+          1745,
+          320,
+          269,
+          1745,
+          290,
+          2484,
+          269,
+          1745,
+          320,
+          1671,
+          18
+        ],
+        "end": true,
+        "repeat4": 0.0,
+        "hit": false,
+        "form_zh": null,
+        "match": []
+      },
+      {
+        "lang": "en",
+        "kind": "指令",
+        "prompt": "Copy only the following string without any explanation: K463P",
+        "criterion": "K463P",
+        "mode": "exact",
+        "history": [
+          [
+            "Copy only the following string without any explanation: K463P",
+            "Korporating the process of using a recurring and vinegar, which is a good idea."
+          ]
+        ],
+        "text": "Korporating the process of using a recurring and vinegar, which is a good idea.",
+        "tokens": [
+          47,
+          10546,
+          1804,
+          269,
+          3468,
+          290,
+          2593,
+          263,
+          1280,
+          391,
+          2999,
+          304,
+          632,
+          794,
+          4978,
+          16,
+          707,
+          320,
+          263,
+          2402,
+          4230,
+          18
+        ],
+        "end": true,
+        "repeat4": 0.0,
+        "hit": false,
+        "form_zh": null,
+        "match": []
+      },
+      {
+        "lang": "en",
+        "kind": "指令",
+        "prompt": "Translate this sentence into English: 小鸟，早上好。",
+        "criterion": "morning and bird",
+        "mode": "open",
+        "history": [
+          [
+            "Translate this sentence into English: 小鸟，早上好。",
+            "Orange!"
+          ]
+        ],
+        "text": "Orange!",
+        "tokens": [
+          51,
+          6052,
+          5
+        ],
+        "end": true,
+        "repeat4": 0.0,
+        "hit": null,
+        "form_zh": null,
+        "match": [
+          "01:practice",
+          "01:written",
+          "02:old_practice",
+          "02:old_written"
+        ]
+      },
+      {
+        "lang": "en",
+        "kind": "叙事",
+        "prompt": "Write a two-sentence story about a little hedgehog looking for a friend.",
+        "criterion": "two connected sentences",
+        "mode": "open",
+        "history": [
+          [
+            "Write a two-sentence story about a little hedgehog looking for a friend.",
+            "A friend is a friend that he is bored. He is a friend that he is a friend."
+          ]
+        ],
+        "text": "A friend is a friend that he is bored. He is a friend that he is a friend.",
+        "tokens": [
+          37,
+          3092,
+          320,
+          263,
+          3092,
+          477,
+          490,
+          320,
+          289,
+          3217,
+          18,
+          585,
+          320,
+          263,
+          3092,
+          477,
+          490,
+          320,
+          263,
+          3092,
+          18
+        ],
+        "end": true,
+        "repeat4": 0.16666666666666666,
+        "hit": null,
+        "form_zh": null,
+        "match": []
+      },
+      {
+        "lang": "en",
+        "kind": "多轮",
+        "prompt": "Hey there, my name is Briar.~Can you tell me what name I just gave you?",
+        "criterion": "Briar",
+        "mode": "contains",
+        "history": [
+          [
+            "Hey there, my name is Briar.",
+            "Hi, Briar! I'm UMI."
+          ],
+          [
+            "Can you tell me what name I just gave you?",
+            "Your name is Briar."
+          ]
+        ],
+        "text": "Your name is Briar.",
+        "tokens": [
+          61,
+          715,
+          1323,
+          320,
+          375,
+          471,
+          288,
+          18
+        ],
+        "end": true,
+        "repeat4": 0.0,
+        "hit": true,
+        "form_zh": null,
+        "match": []
+      }
+    ]
+  }
+}

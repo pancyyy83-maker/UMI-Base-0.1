@@ -1,0 +1,142 @@
+{
+  "python": "3.13.14",
+  "os": "Windows-11-10.0.26300-SP0",
+  "torch": "2.9.1+cu128",
+  "cuda": "12.8",
+  "driver": "577.05",
+  "gpu": "NVIDIA GeForce RTX 5060 Laptop GPU",
+  "capability": [
+    12,
+    0
+  ],
+  "free_total_bytes": [
+    7283408896,
+    8546484224
+  ],
+  "ram": 33752932352,
+  "disk_free": 237271982080,
+  "plugged": true,
+  "test": "BF16 autocast, AdamW FP32 master, clip 1, random full softmax",
+  "runs": [
+    {
+      "cfg": {
+        "architecture": "gpt",
+        "vocab_size": 12288,
+        "width": 512,
+        "heads": 8,
+        "ff_gpt": 2048,
+        "layers": 8,
+        "context": 256
+      },
+      "batch": 8,
+      "parameters": 31605760,
+      "measured_steps": 18,
+      "tokens_s": 69156,
+      "elapsed_s": 0.5330527999904007,
+      "peak_allocated_mib": 983,
+      "peak_reserved_mib": 1048,
+      "free_mib": 5862,
+      "finite": true
+    },
+    {
+      "cfg": {
+        "architecture": "gpt",
+        "vocab_size": 12288,
+        "width": 512,
+        "heads": 8,
+        "ff_gpt": 2048,
+        "layers": 8,
+        "context": 256
+      },
+      "batch": 16,
+      "parameters": 31605760,
+      "measured_steps": 18,
+      "tokens_s": 78649,
+      "elapsed_s": 0.9374285000376403,
+      "peak_allocated_mib": 1515,
+      "peak_reserved_mib": 1802,
+      "free_mib": 5108,
+      "finite": true
+    },
+    {
+      "cfg": {
+        "architecture": "gpt",
+        "vocab_size": 12288,
+        "width": 512,
+        "heads": 8,
+        "ff_gpt": 2048,
+        "layers": 8,
+        "context": 256
+      },
+      "batch": 32,
+      "parameters": 31605760,
+      "measured_steps": 18,
+      "tokens_s": 83182,
+      "elapsed_s": 1.772695199935697,
+      "peak_allocated_mib": 2585,
+      "peak_reserved_mib": 2976,
+      "free_mib": 3934,
+      "finite": true
+    },
+    {
+      "cfg": {
+        "architecture": "gpt",
+        "vocab_size": 12288,
+        "width": 640,
+        "heads": 10,
+        "ff_gpt": 2560,
+        "layers": 12,
+        "context": 256
+      },
+      "batch": 8,
+      "parameters": 67042560,
+      "measured_steps": 18,
+      "tokens_s": 33652,
+      "elapsed_s": 1.0954584999708459,
+      "peak_allocated_mib": 1716,
+      "peak_reserved_mib": 1868,
+      "free_mib": 5042,
+      "finite": true
+    },
+    {
+      "cfg": {
+        "architecture": "gpt",
+        "vocab_size": 12288,
+        "width": 640,
+        "heads": 10,
+        "ff_gpt": 2560,
+        "layers": 12,
+        "context": 256
+      },
+      "batch": 16,
+      "parameters": 67042560,
+      "measured_steps": 18,
+      "tokens_s": 39062,
+      "elapsed_s": 1.8874513999326155,
+      "peak_allocated_mib": 2504,
+      "peak_reserved_mib": 2726,
+      "free_mib": 4184,
+      "finite": true
+    },
+    {
+      "cfg": {
+        "architecture": "gpt",
+        "vocab_size": 12288,
+        "width": 640,
+        "heads": 10,
+        "ff_gpt": 2560,
+        "layers": 12,
+        "context": 256
+      },
+      "batch": 32,
+      "parameters": 67042560,
+      "measured_steps": 18,
+      "tokens_s": 42340,
+      "elapsed_s": 3.482648200006224,
+      "peak_allocated_mib": 4085,
+      "peak_reserved_mib": 4574,
+      "free_mib": 2336,
+      "finite": true
+    }
+  ]
+}

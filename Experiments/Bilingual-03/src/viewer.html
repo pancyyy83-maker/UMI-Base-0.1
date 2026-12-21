@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'">
+<title>关系绑定逐题对照 · UMI 03</title>
+<style>
+*{box-sizing:border-box}body{--navy:#14374b;--teal:#086c65;--line:#d7e1e4;margin:0;background:#f4f6f5;color:var(--navy);font:15px/1.65 'Microsoft YaHei',sans-serif}main{max-width:1170px;margin:auto;padding:26px 32px 54px}
+header,nav,.top,.two,.tools{display:flex;align-items:center;justify-content:space-between;gap:12px}header{font-weight:700;letter-spacing:2px;font-size:13px;color:var(--teal);border-bottom:1px solid #b1c8c9;padding-bottom:13px}a{color:var(--teal);letter-spacing:0;text-decoration:none}
+h1{font-size:clamp(24px,3.8vw,38px);margin:18px 0 0;letter-spacing:-1px}p{margin:6px 0 12px}.dim,small{color:#506975}nav{justify-content:flex-start;flex-wrap:wrap;gap:4px;margin:20px 0 14px}
+button,select,input{color:inherit;background:white;border:1px solid #cad7db;border-radius:6px;padding:7px 12px;font:inherit;font-size:14px}button,select{cursor:pointer}button:hover{border-color:var(--teal);color:var(--teal)}button[aria-pressed=true]{color:white;background:var(--navy);border-color:var(--navy)}input{width:67px;padding:6px;text-align:center}
+.top,.tools{flex-wrap:wrap;gap:8px}.tools{justify-content:flex-start}#num{font-variant-numeric:tabular-nums}
+#intro{border-left:4px solid #11877d;background:#e1f0ee;margin:15px 0;padding:11px 16px}.two{align-items:stretch;gap:16px}.side{flex:1;min-width:0;border:1px solid var(--line);padding:18px 21px;background:white;border-radius:9px}
+h2{font-size:14px;margin:0;letter-spacing:1px;color:var(--teal)}#names{font-size:14px;line-height:1.7;color:#406273;text-align:center;margin:16px auto 10px;word-spacing:8px}.text{font-size:17px;line-height:1.85;min-height:104px;overflow-wrap:anywhere;margin:8px 0}
+.row{display:grid;grid-template-columns:minmax(116px,1.2fr) 1fr;gap:6px;padding:5px 0;border-bottom:1px solid #edf1f3;font-size:14px}.row span:last-child{text-align:right;font-weight:600;overflow-wrap:anywhere}.gold{font-size:16px;background:#eef4f4;border:0;padding:6px 9px;margin-bottom:5px}.good{color:#006e55}.bad{color:#ad4221}.free{margin:16px 0;padding-top:12px;border-top:2px solid #bfd4d6;font-size:14px}.raw{background:#f1f3f3;padding:9px;overflow-wrap:anywhere;margin:5px 0 10px}footer{color:#516975;margin:18px 0;font-size:13px}
+@media(max-width:760px){main{padding:18px 12px}.two{display:block}.side{margin-bottom:12px;padding:14px}nav button{padding:6px 9px}.text{min-height:0}header{letter-spacing:0}select{padding:6px}h1{margin-top:10px}}
+</style></head>
+<body><main>
+<header><div>UMI　/　双语 03　　逐题对照</div><a href="results.png">查看总成绩 ↗</a></header>
+<h1>模型跟着谁走？</h1>
+<p class="dim">左右两题的词元和出现次数完全相同，正确人名不同。两题都答对才计一对。</p>
+<nav id="tabs" aria-label="题型"></nav>
+<div class="top"><div class="tools"><label>语言 <select id="lang"><option value="0">中文</option><option value="1">English</option></select></label>
+<label>种子 <select id="seed"><option>17</option><option>41</option><option>73</option></select></label></div>
+<div class="tools"><button id="back">上一对</button><label>第 <input type="number" id="num" min="1" max="80" value="1"> / 80 对</label><button id="next">下一对</button></div></div>
+<div id="intro"></div><div id="names"></div>
+<div class="two"><article class="side" id="left"></article><article class="side" id="right"></article></div>
+<footer>页面只读取内嵌的实测记录，不联网、不运行新推理。除原训练外，神经网络各行使用方向题训练。“冻结”只更新两个投影。固定规则在并列时选最小编号。自由回答使用无名单、无方括号的正文，最多生成 24 个词元，可能被截断。冻结版本的语言骨干等同于混合指令起点。</footer>
+</main><script>
+const {data,free}=__ARCHIVE__;
+const $=s=>document.getElementById(s);
+const el=(parent,tag,txt,c)=>{const n=document.createElement(tag);n.textContent=txt;n.className=c||'';parent.append(n);return n};
+const panels={role:['主动句','同一人既帮助别人，也被别人帮助，或参与其他方向相反的动作。切换到被动句，观察两题各自的正确答案是否保留。'],plain:['去括号','与主动句逐题对齐，只去掉正文和问题中的人名括号，题首仍有候选名单。'],passive:['被动句','前两件事改写成被动句，含义和正确人名与主动句相同。若答案互换，模型可能跟着语序走。'],verb:['换动词','同一人对两人做了不同的事。左右两题只交换动词，检查模型能否用问题选中正确事件。'],first:['换前段','交换第一段的两位中间人，要更新后面指向谁。'],second:['换后段','第一段保持原样，只交换后面事件的对象。'],direct:['单跳','只追踪一个直接关系，考察未参与适配的人名和未见动词组合。']};
+let active='role';
+const rows=[['direction-gpt','普通 GPT'],['direction-local','局部读出'],['direction-marginal','只保留边缘'],['original-join','共享连接 · 原训练'],['direction-join','共享连接 · 方向题'],['cut-direction','推理时切断配对'],['frozen/join','共享连接 · 冻结'],['fixed','重复词规则'],['prefix','加句首限制'],['lexical','再加提问词匹配']];
+for(const [key,[title]] of Object.entries(panels)){let b=el($('tabs'),'button',title);b.dataset.tab=key;b.onclick=()=>{active=key;draw()}}
+function draw(){
+ const s=$('seed').value;const k=Math.max(1,Math.min(80,Math.trunc(+$('num').value)||1));$('num').value=k;
+ const pair=2*(k-1)+Number($('lang').value);const t=data[active];
+ for(const b of $('tabs').children)b.setAttribute('aria-pressed',b.dataset.tab===active?'true':'false');
+ $('intro').textContent=panels[active][1];$('names').textContent='候选名单　'+t.samples[2*pair][0];
+ for(const [j,id] of ['left','right'].entries()){
+  let ix=pair*2+j;const root=$(id);root.replaceChildren();
+  const [head,text]=t.samples[ix],names=Array.from(head.matchAll(/\[([^\]]+)\]/g),m=>m[1]);
+  el(root,'h2',j?'题目 B':'题目 A');el(root,'p',text,'text');
+  const gold=t.labels[ix];
+  function line(label,answer,truth){const a=el(root,'div','','row'+(truth?' gold':''));el(a,'span',label);el(a,'span',(truth?'':answer===gold?'✓  ':'✕  ')+names[answer],truth?'':answer===gold?'good':'bad')}
+  line('正确人名',gold,true);
+  for(const [k,n] of rows)line(n,(t.models[k]||t.models[k+'-'+s])[ix]);
+  const group=['first','role','passive','verb'].indexOf(active);
+  if(group>=0&&pair<32){
+   el(root,'h2','同题自由回答 · 不给名单','free');
+   for(const [tag,lab] of [['short','原聊天模型'],['mix','混合指令起点'],['original-join-'+s,'原训练后的语言骨干'],['direction-join-'+s,'方向题训练后的语言骨干']]){
+    el(root,'small',lab);el(root,'div',free[tag][64*group+ix]||'（空）','raw')
+   }
+  }else el(root,'p','本题没有采集自由回答。','dim');
+ }
+}
+$('lang').onchange=$('seed').onchange=$('num').onchange=draw;
+$('back').onclick=()=>{$('num').value=(+$('num').value+78)%80+1;draw()};
+$('next').onclick=()=>{$('num').value=(+$('num').value)%80+1;draw()};draw()
+</script></body></html>

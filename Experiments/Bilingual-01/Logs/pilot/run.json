@@ -1,0 +1,34 @@
+{
+  "cfg": {
+    "phase": "pilot",
+    "model": {
+      "architecture": "gpt",
+      "vocab_size": 12288,
+      "width": 512,
+      "heads": 8,
+      "ff_gpt": 2048,
+      "layers": 8,
+      "context": 256
+    },
+    "seed": 317017,
+    "batch": 32,
+    "micro": 32,
+    "zh_rows": 20,
+    "weight_decay": 0.1,
+    "peak_lr": 0.0008,
+    "min_lr": 8e-05,
+    "clip": 1,
+    "log_every": 10,
+    "eval_every": 50,
+    "warmup": 20,
+    "steps": 150
+  },
+  "fingerprints": {
+    "Data/tokens/tokenizer.json": "bb74a042197f14076e47d049ca2e47dbef231e7ba3066a3c648266643da8faa8",
+    "Data/tokens/manifest.json": "89c2d14766f834e2402d06eb152ffe08fee075469f2af49186e17559bb1e96ec",
+    "src/network.py": "1a758d907e13695261937fa428e2710db008462ad9c42693e573f1bbe26fcdfa",
+    "src/model.py": "367c35ce14501c1f5feffd1ee7035ceb854bea406c621729ceab86acb3528c21",
+    "src/streams.py": "1f12cd2ad4a3ce3042e0e04eb652d8447ac971292e5e026a01f30cc27c8887ac",
+    "src/train.py": "0e6c482e950d5193a872215fb6df6c48e903401bacea44b45be553c1c1a7634b"
+  }
+}

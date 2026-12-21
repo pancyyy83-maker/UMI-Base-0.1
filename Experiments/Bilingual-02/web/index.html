@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f5f7fb">
+<title>UMI 02 · 本地对话</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/style.css">
+<script defer src="/chat.js"></script>
+</head>
+<body>
+<header>
+  <div class="brand"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>UMI</div>
+  <div class="status" id="status">正在连接本机</div>
+  <button class="new" id="new" type="button"><span aria-hidden="true">＋</span> 新对话</button>
+</header>
+<main id="workspace" class="empty">
+  <section id="intro">
+    <canvas id="weave" width="660" height="224" aria-hidden="true"></canvas>
+    <h1>今天想聊点什么？</h1>
+    <p id="identity">UMI 双语 02</p>
+  </section>
+  <div class="scroll" id="scroll"><section id="messages" aria-label="对话记录" role="log"></section></div>
+  <div class="entry">
+    <div id="problems" role="alert" hidden></div>
+    <form id="composer">
+      <textarea autofocus disabled rows="2" id="draft" aria-label="输入消息" maxlength="1600" placeholder="用中文或英文和 UMI 聊聊…"></textarea>
+      <div class="tools">
+        <button id="tune" aria-label="设置生成参数" aria-expanded="false" type="button">
+          <span class="knobs" aria-hidden="true"><i></i><i></i></span>生成设置
+        </button>
+        <div id="settings" hidden>
+          <label for="temp">采样温度 <output id="tempValue">0.50</output></label>
+          <input type="range" id="temp" min="0" max="1.2" value="0.50" step="0.05">
+          <label for="limit">回复上限 <output id="limitValue">72 token</output></label>
+          <input type="range" id="limit" min="16" max="144" value="72" step="8">
+          <p>温度为 0 时始终选择概率最高的词元。问题、历史和回答共用 256 个位置。</p>
+          <p id="device"></p>
+          <button type="button" id="shutdown">关闭本机服务</button>
+        </div>
+        <span id="feedback">Enter 发送</span>
+        <button disabled id="send" type="submit" aria-label="发送消息"><span aria-hidden="true">↑</span></button>
+      </div>
+    </form>
+    <div id="suggestions" aria-label="示例问题">
+      <button type="button">介绍一下自己吧</button>
+      <button type="button">为什么会下雨？</button>
+      <button type="button" lang="en">Tell me a short story.</button>
+    </div>
+    <p class="foot">实验模型可能答错。对话仅保留在当前页面。</p>
+  </div>
+</main>
+</body>
+</html>
